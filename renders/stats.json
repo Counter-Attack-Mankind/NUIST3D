@@ -1,0 +1,33 @@
+{
+  "version": "4.3.2",
+  "buildings": 126,
+  "roads": 61,
+  "objects": 1645,
+  "unique_mesh_faces": 27661,
+  "scene_faces": 157561,
+  "bytes": 492789,
+  "collections": {
+    "Buildings_Central": 154,
+    "Buildings_East": 40,
+    "Buildings_West": 58,
+    "Cameras": 7,
+    "Facilities": 5,
+    "Greenery": 1304,
+    "Lighting": 1,
+    "Roads": 63,
+    "Sports": 6,
+    "Terrain": 3,
+    "Water": 4
+  },
+  "invalid": [],
+  "engine": "CYCLES",
+  "render_seconds": {
+    "Overview": 17.57,
+    "West": 17.79,
+    "Central": 18.84,
+    "East": 17.33,
+    "Library": 18.48,
+    "EastWalk": 13.86,
+    "WestField": 13.75
+  }
+}

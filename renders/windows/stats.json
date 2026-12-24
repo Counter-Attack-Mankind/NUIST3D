@@ -1,0 +1,33 @@
+{
+  "version": "5.3.1",
+  "buildings": 126,
+  "roads": 61,
+  "objects": 1645,
+  "unique_mesh_faces": 27661,
+  "scene_faces": 157561,
+  "bytes": 492789,
+  "collections": {
+    "Buildings_Central": 154,
+    "Buildings_East": 40,
+    "Buildings_West": 58,
+    "Cameras": 7,
+    "Facilities": 5,
+    "Greenery": 1304,
+    "Lighting": 1,
+    "Roads": 63,
+    "Sports": 6,
+    "Terrain": 3,
+    "Water": 4
+  },
+  "invalid": [],
+  "engine": "BLENDER_EEVEE",
+  "render_seconds": {
+    "Overview": 4.55,
+    "West": 0.61,
+    "Central": 0.61,
+    "East": 0.6,
+    "Library": 0.55,
+    "EastWalk": 0.55,
+    "WestField": 0.54
+  }
+}
