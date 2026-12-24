@@ -1,0 +1,29 @@
+{
+ "objects": 2365,
+ "preserved_buildings": 140,
+ "facilities": 25,
+ "faces": 351219,
+ "detail_faces": 11451,
+ "size": 2632712,
+ "invalid": [],
+ "outline_error_m": 3.858657827666062e-05,
+ "cleared": [
+  "Tree 1.765",
+  "Tree 1.766",
+  "Tree 1.767",
+  "Tree 1.768"
+ ],
+ "seconds": {
+  "Ding": 2.889,
+  "Library": 0.543,
+  "Wenyuan": 0.514,
+  "Service": 0.548,
+  "Tu": 0.522,
+  "Meteorology": 0.534,
+  "Wende": 0.547,
+  "Lake": 0.534,
+  "Juxian": 0.543,
+  "River": 0.506,
+  "Overview": 0.421
+ }
+}
