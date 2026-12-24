@@ -1,0 +1,74 @@
+{
+  "before_pair_m2": 3090847.7606,
+  "after_pair_m2": 0.0,
+  "wy_solid_m2": 0.0,
+  "wy_access_m": [
+    6.99,
+    6.69
+  ],
+  "through": true,
+  "terrace_grass_m2": 52.6,
+  "verge_m2": 113.5,
+  "road_m2": 6633.1,
+  "trunks_on_avenues": [],
+  "consumed": [
+    "R682188149_0 service",
+    "R682188173_0 service",
+    "R971602090_0 service",
+    "R971606043_0 service"
+  ],
+  "layers": 306,
+  "duplicate_faces": 1175,
+  "other_entrances_unconfirmed": [
+    "WY11-12-stairs",
+    "WY1-2-stairs",
+    "WY19-3-stairs",
+    "WY3-4-stairs",
+    "WY5-6-stairs",
+    "WY6-7-stairs",
+    "WY8-9-stairs",
+    "WY13-14-stairs",
+    "WY15-16-stairs",
+    "WY16-17-stairs"
+  ],
+  "trees": 1107,
+  "before": {
+    "objects": 3174,
+    "unique": 705,
+    "instances": 2469,
+    "faces": 800840,
+    "unique_faces": 463175
+  },
+  "after": {
+    "objects": 3182,
+    "unique": 718,
+    "instances": 2464,
+    "faces": 951025,
+    "unique_faces": 534089
+  },
+  "seconds": {
+    "campus": 5.98,
+    "West": 0.64,
+    "street": 0.56,
+    "square": 0.5,
+    "linjiang": 0.49,
+    "wy-east": 0.5,
+    "wy-west": 0.51,
+    "avenue": 0.53,
+    "avenue-cycles": 2.92
+  },
+  "previous_seconds": 2.74,
+  "reopen": {
+    "packed": [
+      "forest.exr",
+      "logo.png"
+    ],
+    "invalid": [],
+    "degenerate": {},
+    "blender": "5.3.1"
+  },
+  "source": "e9b6aff2ffe2cf195adb017356e9acc9dfe2cc50",
+  "source_bytes": 8567352,
+  "bytes": 11700378,
+  "sha256": "6bfcc2d7f197d7250461a10aad7648c31e30bdc4da69cec164fe020a5e6a10c0"
+}

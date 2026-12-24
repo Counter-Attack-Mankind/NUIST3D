@@ -1,0 +1,47 @@
+﻿"""Reopen the actual saved blend. Verify visible meshes, packed inputs and local transforms."""
+import bpy,json,sys,math
+from pathlib import Path
+from mathutils import Vector
+root=Path(__file__).resolve().parents[1]
+s=bpy.context.scene
+published=Path(bpy.data.filepath).resolve()==root/'NUIST.blend'
+qa=json.loads((root/('data/verification.json' if published else '.work/result.json')).read_bytes())
+if published:
+    import hashlib
+    assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()==qa['sha256']
+os=[o for o in s.objects if o.type=='MESH' and not o.hide_render]
+meshes=set(o.data for o in os)
+assert len(os)==qa['after']['objects'] and len(meshes)==qa['after']['unique']
+assert all(math.isfinite(c) for m in meshes for v in m.vertices for c in v.co)
+assert s.render.engine=='BLENDER_EEVEE' and s.camera.data.clip_start>=9
+assert s.objects['WY9-10-stairs'].data==s.objects['WY9-10 · 西门与三级台阶'].data
+assert s.objects['WY9-10-stairs']['steps']==3
+for name in ['WY9-10-stairs','WY9-10 · 西门与三级台阶']:
+    o=s.objects[name]
+    assert abs((o.matrix_world@Vector((0,-2.445,.207))).z-.207)<.0001
+    assert o['connected_ids']==s.objects['WY9-10-stairs']['connected_ids']
+assert any(o.name.startswith('1316148870') and '待核' in o.name for o in os)
+assert s.objects['CC · 大黄蜂街头雕塑'].dimensions.z>6
+assert s.objects['香樟路 · 下层灌木']['clusters']>0
+ids=[o.get('id') for o in os if any(c.name.startswith('Buildings_') for c in o.users_collection)]
+ids=[k for k in ids if k]
+expected={x['id'] for x in json.loads((root/'data/campus/buildings.json').read_bytes()) if x['active']}
+assert len(ids)==len(set(ids)) and set(ids)==expected, (set(ids)-expected,expected-set(ids))
+print('Building IDs',len(ids),'Shrub groups',s.objects['香樟路 · 下层灌木']['clusters'])
+assert len([o for o in os if o.get('species_variant') is not None])==qa['trees']
+assert len([o for o in os if o.get('id') and any(c.name=='Buildings_West' for c in o.users_collection)])==28
+packed=[i.name for i in bpy.data.images if i.packed_file]
+assert 'forest.exr' in packed
+if s['branding']!='omitted':assert 'logo.png' in packed
+else:assert 'logo.png' not in packed
+invalid=[];zero={}
+for m in meshes:
+    if m.validate(verbose=False):invalid.append(m.name)
+    n=sum(p.area<=1e-10 for p in m.polygons)
+    if n:zero[m.name]=n
+print('checked',len(os),packed,'invalid',invalid[:10],'zero',sum(zero.values()),list(zero.items())[:10])
+qa['reopen']=dict(packed=packed,invalid=invalid,degenerate=zero,blender=bpy.app.version_string)
+if not published:(root/'.work/reopened.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
+assert not invalid and not zero
+
+

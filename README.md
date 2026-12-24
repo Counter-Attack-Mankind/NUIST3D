@@ -1,43 +1,32 @@
-﻿# NUIST3D V0.4 · 南京信息工程大学南京本部
+﻿# NUIST3D · 南京本部 2024–2025
 
-**V0.5.3-West 西苑实景对齐**　[候选模型](detail_recon/west/NUIST-West.blend) · [西苑鸟瞰](detail_recon/west/renders/053/West.png) · [复核报告、地面图与复现](detail_recon/west/REPORT.md)。根目录 NUIST.blend 仍为 V0.4。
+[打开主工程](NUIST.blend) · [西苑复核记录](REPORT.md) · [量化验收](data/verification.json) · [人工修正](data/west/corrections.json)
 
-在 Blender 中打开 [NUIST.blend](NUIST.blend)。本版保留 2025 年末校园白模的 140 个建筑主对象，在三苑增加局部细节。单位为米，X 向东、Y 向北。模型可离线使用，外观、设施年代和尺寸仍有待核项。
+![西苑鸟瞰](renders/West.png)
 
-![图书馆南广场](v04/renders/Library.png)
+## 运行
 
-[方鼎特写](v04/renders/Ding.png) · [文园场地](v04/renders/Wenyuan.png) · [服务楼](v04/renders/Service.png) · [气象楼](v04/renders/Meteorology.png) · [文德楼](v04/renders/Wende.png) · [涂长望雕像](v04/renders/Tu.png) · [音乐台](v04/renders/Lake.png) · [聚贤桥](v04/renders/Juxian.png) · [群英河](v04/renders/River.png) · [全校](v04/renders/Overview.png)
+直接用 Blender 5.3.1 打开根目录 NUIST.blend，或在 Windows 双击 Install_and_Open.cmd。模型采用米制局部坐标。使用材质预览或 EEVEE 渲染查看程序化材质。视口近裁剪为 0.5 米，贴近物体检查时可临时缩小。
 
-## 编辑与资料
-
-在 Blender 大纲中搜索 **04 ·**。道路及步行、雕塑与景观、公共设施、建筑附件、场地和桥岸可独立显示。按 detail_id 定位对象，例如 LIB-SOUTH 为鼎，1316148870 为原场地轮廓。25 个细节对象按构件组组织，包含多个可编辑网格部分。
-
-- [现场修正](v04/manual.json)单独保存。V0.4 覆盖西苑场地的篮球用途和图书馆南广场的旗杆，历史快照维持原样。
-- [细节数据库](v04/details.json) · [验证与来源](v04/REPORT.md) · [网格统计](v04/quality.json) · [接地检查](v04/contacts.json)
-- [原建筑数据库](v03/data/buildings.json) · [道路](v03/data/roads.json) · [官方工程资料](data/raw/engineering.csv) · [V0.3 说明](README-v03.md) · [V0.2 说明](README-v02.md)
-
-## 复建
-
-Windows 环境采用 Blender 5.3.1 和系统 Python 3.12。默认从 V0.3 数据与脚本生成临时底版，再应用 V0.4 模块。普通复建更新细节数据、报告统计和渲染，候选工程写入 v04/local/candidate.blend。以下命令在仓库根目录运行。
+重建使用系统 Python 3.12、Shapely 2.1 以上、Blender 和 Git。验证环境使用 Shapely 2.2。设置 BLENDER 环境变量或传入 --blender 指定可执行文件。以下命令从仓库根目录运行。
 
 ```powershell
-python -m pip install "shapely>=2.1,<3"
-python -B v04/rebuild.py
+python scripts/campus.py
+python scripts/campus.py --unbranded
+python scripts/campus.py --publish
+E:/blender/blender.exe -b NUIST.blend --python-exit-code 1 -P scripts/check_scene.py
+E:/blender/blender.exe -b NUIST.blend --python-exit-code 1 -P scripts/inspect_views.py
 ```
 
-使用 --blender 指定 Blender 路径，默认 E:\blender\blender.exe。使用 --base 指向独立的 V0.3 文件可保留原版局部编辑。加 --publish 会在验证通过、确认主文件未变并校验备份后替换 NUIST.blend。V0.3 的旧复建命令只用于回溯，运行旧版 --publish 会退回旧场景。
+前两条分别生成本地研究版和省略临江楼校标校名的候选，写入 .work/ready.blend 与 .work/preview。每次运行替换上一次临时结果。第三条通过重新打开检查后更新根目录主工程，并在 backup 中按 V1、V2 顺序保存改动前的 Blender 文件，相同的最近备份不重复写入。它只操作本地文件。后两条分别复核交付文件和生成微移机位测试帧。
 
-```powershell
-python -B v04/rebuild.py --base local-backup/pre04/NUIST.blend --publish
-```
+增量重建从 Git 提交 e9b6aff2ffe2cf195adb017356e9acc9dfe2cc50 的 detail_recon/west/NUIST-West.blend 取数，核对 SHA-256 后缓存到 .work。浅克隆和 ZIP 若没有该提交，需通过 --source 指定该版本的原始西苑候选。历史各阶段的完整生成器、试验、旧报告及对比图保留在该提交，可用 git show 查看。当前入口只重建该基线之后的修正。请勿把在根目录手动编辑的内容当作下次构建的输入。
 
-单独复验主工程并重新渲染可执行以下命令。
+首次带校标构建会请求官网标识，文件哈希变化时停止。离线可用 --unbranded。主工程已嵌入标识与 HDRI，打开时不依赖网络。**未获得学校或其他权利人对标识、雕塑等的公开再分发授权**。发布前请另行确认权限。去除校标选项仅去除临江楼顶部组合标识。本项目为非官方校园复原。
 
-```powershell
-E:\blender\blender.exe -b NUIST.blend --python-exit-code 1 -P v04/verify.py
-python -B v04/contacts.py
-```
+## 目录
 
-## 回退与许可
-
-本机旧文件在 local-backup/pre04/NUIST.blend。另可使用 `git worktree add --detach ..\NUIST3D-v03 8c13d44` 在独立目录查看原版。网页截图和视频抽帧仅作本地判读，未嵌入工程。全部新增几何由脚本独立生成。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，OSM 数据及其衍生数据库按 ODbL 1.0 提供。Contains modified Copernicus Sentinel data (2025).
+- scripts/campus.py 串联 Blender 提取、Shapely 裁剪、建模、渲染与复核。geometry.py 延续原 Mesh、Detail、Kit 构件，west.py 管理西苑特有结构，surfaces.py、foliage.py、finish.py 分管地面、植被与材质。
+- data/raw、data/processed 存放原始资料和初期处理记录。data/campus 保留全校建筑 ID、道路及环境基线，data/registration 保存先期配准。data/details 与 data/west 保留证据、手工修正及历次判读。历史记录内的旧路径对应 e9b6aff。重建直接使用 campus/roads.json、west/links.json、west/corrections.json，校验对照 campus/buildings.json。
+- assets 保留 [HDRI 许可](assets/HDRI-license.txt)。renders 保留九张代表图。可用 python scripts/views.py --capture 通过 Playwright 和 Chrome 获取少量公开全景，生成本地 renders/local/review.html。截图、缓存、测试帧及历史备份不入库。python scripts/capture.py sector 可单独复查分区地图。
+- 地理数据 © OpenStreetMap contributors，依据 [ODbL](https://www.openstreetmap.org/copyright) 使用。详见[历史来源](references/2025.md)和[原始资料说明](references/SOURCES.md)。
