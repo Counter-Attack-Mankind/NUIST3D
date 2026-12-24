@@ -16,42 +16,42 @@
 ## 实施顺序
 
 1. 阅读 [公开来源登记](sources.json) 并针对目标区域补充 2024–2025 年历史来源。请优先找多位置连续移动拍摄的素材，标注内容出现年份与可信依据，排除 2026 新改建。
-2. 在获得许可后，将自有或获授权的本地视频/照片放入 **detail_recon/local/**（本目录不入库），用 \`frames\` 提取筛选帧；请记录来源、拍摄时间、许可及镜头是否移动。
-3. 对照来源和现实构件建立控制点 CSV：至少两对非重合的同一地面特征点。用 \`align\` 做**二维相似变换**并报告 RMSE；它只校正平面位置，**不能凭它恢复台阶高度**。
+2. 在获得许可后，将自有或获授权的本地视频/照片放入 **detail_recon/local/**（本目录不入库），用 `frames` 提取筛选帧；请记录来源、拍摄时间、许可及镜头是否移动。
+3. 对照来源和现实构件建立控制点 CSV：至少三组不共线的同名控制点。用 `align` 做**二维相似变换**并报告 RMSE；它只校正平面位置，**不能凭它恢复台阶高度**。
 4. 先尝试 COLMAP 判断是否真的可恢复相机。若失败，退回**有明确可信度标签的人工参数化重建**，不得凭 AI 幻觉补尺寸。稠密重建仅在成功完成 SfM 后运行。
-5. Blender 局部重建只接收已确认来源的参数；结果生成到独立 \`candidate.blend\`。与 NUIST.blend 并排检查并通过人工确认后，才能合并。
+5. Blender 局部重建只接收已确认来源的参数；结果生成到独立 `candidate.blend`。与 NUIST.blend 并排检查并通过人工确认后，才能合并。
 6. 逐区推广：图书馆南广场 → 文德楼与气象楼入口 → 西苑步行网络 → 中苑、东苑。
 
 ## 直接可运行的命令
 
 在仓库根目录使用系统 Python（不需要新增虚拟环境）：
 
-\`\`\`powershell
+```powershell
 python -B detail_recon/pipeline.py audit
 python -B detail_recon/pipeline.py frames --input "本地获授权的步行视频.mp4" --out detail_recon/local/library_frames --fps 0.5
 python -B detail_recon/pipeline.py align --anchors detail_recon/examples/synthetic_anchors.csv --out detail_recon/local/synthetic_transform.json
-\`\`\`
+```
 
 第三条仅验证算法，示例 CSV 是**虚构坐标**，绝不能当作真实校园配准点。
 
 Blender 5.3.1 示例（默认不会创建未核实几何）：
 
-\`\`\`powershell
+```powershell
 E:\blender\blender.exe -b NUIST.blend --python-exit-code 1 -P detail_recon/blender_detail.py -- --features detail_recon/examples/synthetic_features.json --out detail_recon/local/candidate.blend
-\`\`\`
+```
 
-如需检验示例几何，加 \`--allow-synthetic\`。示例位姿完全虚构，不可合入校园主模型。
+如需检验示例几何，加 `--allow-synthetic`。示例位姿完全虚构，不可合入校园主模型。
 
 ## 真实构件的数据格式
 
-见 \`examples/synthetic_features.json\`。新增真实条目应写入本机独立 JSON，字段包含 \`id/type/status/enabled/sources/measurements\`，坐标单位为米、XY 与 NUIST V0.4 一致，Z 为项目局部标高。支撑证据需在 \`sources.json\` 中有对应 ID。
+见 `examples/synthetic_features.json`。新增真实条目应写入本机独立 JSON，字段包含 `id/type/status/enabled/sources/measurements`，坐标单位为米、XY 与 NUIST V0.4 一致，Z 为项目局部标高。支撑证据需在 `sources.json` 中有对应 ID。
 
-- \`status=supported\`：由同年代可靠多视角或工程资料支持；可生成，但精度仍需注明。
-- \`status=estimated\`：有实景确认结构，但数字由推定/规范经验得到；可生成黄色提示对象，**不能声称实测**。
-- \`status=unknown\`：仅保留缺口记录，不生成。
-- \`status=synthetic\`：测试专用，默认不生成。
+- `status=supported`：由同年代可靠多视角或工程资料支持；可生成，但精度仍需注明。
+- `status=estimated`：有实景确认结构，但数字由推定/规范经验得到；可生成黄色提示对象，**不能声称实测**。
+- `status=unknown`：仅保留缺口记录，不生成。
+- `status=synthetic`：测试专用，默认不生成。
 
-支持 \`stairs\`（宽、踏步数、踏步高、踏步深）、\`platform\`（长宽、标高、厚度）、\`ramp\`（长度、宽、起终点标高、厚度）。**这些参数是受证据约束的人工标注，而非模型自行识别的尺寸。**
+支持 `stairs`（宽、踏步数、踏步高、踏步深）、`platform`（长宽、标高、厚度）、`ramp`（长度、宽、起终点标高、厚度）。**这些参数是受证据约束的人工标注，而非模型自行识别的尺寸。**
 
 ## 验收与限制
 
