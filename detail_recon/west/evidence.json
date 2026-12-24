@@ -1,0 +1,296 @@
+{
+  "period": "2024–2025",
+  "zone": "West",
+  "sources": [
+    {
+      "id": "WALK24",
+      "url": "https://gh.nuist.edu.cn/2024/0319/c2331a239375/page.htm",
+      "year": "2024",
+      "fact": "文园10栋北—食堂西围墙—阅江楼—滨江楼",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "WALK25",
+      "url": "https://gh.nuist.edu.cn/2025/0314/c2331a283623/page.htm",
+      "year": "2025",
+      "fact": "同一路线独立年度确认",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "ENTRY25",
+      "url": "https://app.gaokaozhitongche.com/newsguide/h/rgL8Opkg",
+      "year": "2025",
+      "fact": "香樟路、天鹅湖路、滨江楼东路、南北门",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "VISIT25",
+      "url": "https://webs.nuist.edu.cn/_s17/2025/0217/c1133a282129/page.psp",
+      "year": "2025",
+      "fact": "新食堂、一站式社区",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "FOODNEW24",
+      "url": "https://www.ejy365.com/info/ejy168310",
+      "year": "2024",
+      "fact": "一二楼经营面积各约2300平方米，非建筑占地",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "FOODOLD24",
+      "url": "https://www.ejy365.com/info/ejy168312",
+      "year": "2024",
+      "fact": "三楼经营面积约2500平方米，非建筑占地",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "LAN25",
+      "url": "https://webs.nuist.edu.cn/_s66/2025/1229/c5808a293862/page.psp",
+      "year": "2025",
+      "fact": "揽江楼南门存在",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "ROUTE21",
+      "url": "https://nuist110.nuist.edu.cn/2021/0930/c3247a183217/pagem.psp",
+      "year": "2021",
+      "fact": "正气路、天鹅湖西路、万象桥；历史参考",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "SPORT22",
+      "url": "https://www.sohu.com/a/583222271_121117482",
+      "year": "2022",
+      "fact": "网球排球场、天鹅湖；历史参考",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "EXCLUDE26A",
+      "url": "https://njna.nanjing.gov.cn/njsjbxqglwyh/202612/t20261217_6067782.html",
+      "year": "2026",
+      "fact": "排除新宿舍规划",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "EXCLUDE26B",
+      "url": "https://njna.nanjing.gov.cn/njsjbxqglwyh/202604/t20260413_5822540.html",
+      "year": "2026",
+      "fact": "排除新文园规划",
+      "license": "reference only; imagery reuse unverified"
+    },
+    {
+      "id": "P204",
+      "url": "https://map.nuist.edu.cn/qj/nxd304/index.html",
+      "year": null,
+      "fact": "阅江楼，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "宽阶、柱列及向内院开敞的门廊"
+    },
+    {
+      "id": "P460",
+      "url": "https://map.nuist.edu.cn/qj/nxd298/index.html",
+      "year": null,
+      "fact": "揽江楼，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "宽台阶、挑檐拉杆和两侧阶梯式绿化"
+    },
+    {
+      "id": "P203",
+      "url": "https://map.nuist.edu.cn/qj/nxd295/index.html",
+      "year": null,
+      "fact": "滨江楼，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "入口两侧高柱、横向格栅、内退连廊和前广场"
+    },
+    {
+      "id": "P228",
+      "url": "https://map.nuist.edu.cn/qj/nxd254/index.html",
+      "year": null,
+      "fact": "临江楼，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "竖向窗格、玻璃门、侧栏杆及近路入口"
+    },
+    {
+      "id": "P206",
+      "url": "https://map.nuist.edu.cn/qj/nxd315/index.html",
+      "year": null,
+      "fact": "西苑老食堂，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "沿墙外梯、倾斜罩棚及转角门面"
+    },
+    {
+      "id": "P207",
+      "url": "https://map.nuist.edu.cn/qj/nxd348/index.html",
+      "year": null,
+      "fact": "西苑新食堂，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "高圆柱、条形顶格栅及一端圆洞"
+    },
+    {
+      "id": "P461",
+      "url": "https://map.nuist.edu.cn/qj/nxd334/index.html",
+      "year": null,
+      "fact": "西苑北门，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "门卫房、开敞栅门"
+    },
+    {
+      "id": "P201",
+      "url": "https://map.nuist.edu.cn/qj/nxd290/index.html",
+      "year": null,
+      "fact": "西苑南门，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "分列门房及车道分隔"
+    },
+    {
+      "id": "P205",
+      "url": "https://map.nuist.edu.cn/qj/nxd307/index.html",
+      "year": null,
+      "fact": "西苑运动场，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "运动场及足球门"
+    },
+    {
+      "id": "P505",
+      "url": "https://map.nuist.edu.cn/qj/nxd340/index.html",
+      "year": null,
+      "fact": "西苑“长望西街”街区，官网全景可见形态，拍摄年代待核",
+      "license": "reference only"
+    },
+    {
+      "id": "P503",
+      "url": "https://map.nuist.edu.cn/qj/nxd388/index.html",
+      "year": null,
+      "fact": "西苑文创街区，官网全景可见形态，拍摄年代待核",
+      "license": "reference only"
+    },
+    {
+      "id": "P475",
+      "url": "https://map.nuist.edu.cn/qj/nxd396/index.html",
+      "year": null,
+      "fact": "文园宿舍群，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "宿舍沿街重复开窗和楼间铺地"
+    },
+    {
+      "id": "P510",
+      "url": "https://map.nuist.edu.cn/qj/DJI0333/index.html",
+      "year": null,
+      "fact": "文园宿舍群，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "成组宿舍屋面、楼间通道和文园北侧绿地"
+    },
+    {
+      "id": "P209",
+      "url": "https://map.nuist.edu.cn/qj/nxd352/index.html",
+      "year": null,
+      "fact": "滨江服务楼，官网全景可见形态，拍摄年代待核",
+      "license": "reference only",
+      "observed": "服务楼沿街门面、台阶和遮阳构件"
+    },
+    {
+      "id": "LIN25",
+      "url": "https://imic.nuist.edu.cn/xsjl/aim2025/jtzy.htm",
+      "year": "2025",
+      "fact": "临江楼 D 区报告厅",
+      "license": "reference only"
+    },
+    {
+      "id": "TRACK25",
+      "url": "https://news.nuist.edu.cn/info/1006/125092.htm",
+      "year": "2025",
+      "fact": "西苑运动场活动",
+      "license": "reference only"
+    },
+    {
+      "id": "SPORTMAP",
+      "url": "https://www.nuist.edu.cn/images/59461d9.jpg",
+      "year": null,
+      "fact": "西苑场地划线与路径组团，拍摄日期不明",
+      "license": "reference only"
+    }
+  ],
+  "groups": [
+    {
+      "id": "W1",
+      "name": "教学科研",
+      "ids": [
+        "W685183294",
+        "W862959375",
+        "W1114843833",
+        "W1245445293"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "文园宿舍",
+      "name_prefix": "文园",
+      "exclude": [
+        "A02"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "餐饮服务",
+      "ids": [
+        "W862959377",
+        "W1114843839",
+        "A02"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "运动景观",
+      "preserve_detail_ids": [
+        "1316148870",
+        "WY-01",
+        "WY-02",
+        "WY-07"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "道路通行"
+    }
+  ],
+  "confirmed_entrances": [
+    {
+      "building_id": "W685183294",
+      "side": "south",
+      "sources": [
+        "LAN25"
+      ],
+      "status": "existence_only",
+      "height": null,
+      "step_count": null
+    }
+  ],
+  "route_checks": [
+    {
+      "id": "WALK-WEST",
+      "sources": [
+        "WALK24",
+        "WALK25"
+      ],
+      "sequence": [
+        "W862959372",
+        "W862959377",
+        "W1114843833",
+        "W862959375"
+      ],
+      "note": "食堂为区域代表点，非精确入口；不能据此添加直线道路"
+    }
+  ],
+  "preserve": [
+    "1316148870",
+    "WY-01",
+    "WY-02",
+    "WY-03",
+    "WY-04",
+    "WY-05",
+    "WY-06",
+    "WY-07"
+  ],
+  "caveat": "全景年份未知。门洞和踏步按图面估读，层高与绝对标高未经测绘。"
+}

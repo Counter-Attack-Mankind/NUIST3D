@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "target_years": [
+    2024,
+    2025
+  ],
+  "sources": [
+    {
+      "id": "NUIST-OFFICIAL-MAP",
+      "title": "南京信息工程大学官方校园地图",
+      "url": "https://map.nuist.edu.cn/",
+      "kind": "rendered_map_pano",
+      "year": null,
+      "period_note": "2026版地图可作结构参考；单个建筑在2024–2025年的状态需核查",
+      "use": "building_shape_and_landmark_reference",
+      "license": "reference_only_unverified",
+      "geometry_limit": "非公开可复用建筑网格；全景缺少平移视差"
+    },
+    {
+      "id": "NUIST-CAMPUS-MAP",
+      "title": "南京信息工程大学校官网校园地图",
+      "url": "https://www.nuist.edu.cn/xxgk/xydt.htm",
+      "kind": "campus_map",
+      "year": null,
+      "period_note": "发布页面与影像拍摄时间不能混同",
+      "use": "campus_layout_reference",
+      "license": "reference_only_unverified",
+      "geometry_limit": "不能测量局部台阶高差"
+    },
+    {
+      "id": "NUIST-2024-GUIDE",
+      "title": "2024后勤迎新导览",
+      "url": "https://hqzgs.nuist.edu.cn/2024/0906/c9578a271542/page.htm",
+      "kind": "official_map",
+      "year": 2024,
+      "period_note": "对应2024年历史参考",
+      "use": "historical_building_presence",
+      "license": "reference_only_unverified",
+      "geometry_limit": "主要为平面图"
+    },
+    {
+      "id": "NUIST-2025-LIB-SQUARE",
+      "title": "2025实验室安全宣传资料（图书馆南广场活动）",
+      "url": "https://www.nuist.edu.cn/wj/2025shiyan.pdf",
+      "kind": "official_pdf",
+      "year": 2025,
+      "period_note": "含2025年10月图书馆南广场活动记录；仅验证区域历史状态",
+      "use": "historical_square_context",
+      "license": "reference_only_unverified",
+      "geometry_limit": "不是测绘图，也不证明台阶尺寸"
+    },
+    {
+      "id": "NUIST-LIB-PANO",
+      "title": "图书馆固定机位全景",
+      "url": "https://map.nuist.edu.cn/qj/nxd394/index.html",
+      "kind": "fixed_panorama",
+      "year": null,
+      "period_note": "拍摄年代未知，需同2024–2025影像交叉核验",
+      "use": "facade_steps_shape_hint",
+      "license": "reference_only_unverified",
+      "geometry_limit": "不能作为有视差的摄影测量序列"
+    },
+    {
+      "id": "NUIST-METEOROLOGY-PANO",
+      "title": "气象楼固定机位全景",
+      "url": "https://map.nuist.edu.cn/qj/nxd115/index.html",
+      "kind": "fixed_panorama",
+      "year": null,
+      "period_note": "拍摄年代未知",
+      "use": "entrance_shape_hint",
+      "license": "reference_only_unverified",
+      "geometry_limit": "不提供独立外参或可复用网格"
+    },
+    {
+      "id": "NUIST-WENDE-PANO",
+      "title": "文德楼固定机位全景",
+      "url": "https://map.nuist.edu.cn/qj/nxd82/index.html",
+      "kind": "fixed_panorama",
+      "year": null,
+      "period_note": "拍摄年代未知",
+      "use": "entrance_shape_hint",
+      "license": "reference_only_unverified",
+      "geometry_limit": "单点全景不构成多视图摄影测量"
+    },
+    {
+      "id": "NUIST-CAMPUS-WALK",
+      "title": "详拍大学校园·南京信息工程大学（上）",
+      "url": "https://www.bilibili.com/video/BV13u4y1A7BL/",
+      "kind": "public_video",
+      "year": 2023,
+      "period_note": "较早校园视频；须逐帧核对2024–2025场景，使用与下载许可另行核实",
+      "use": "ground_route_reference",
+      "license": "reference_only_unverified",
+      "geometry_limit": "镜头连续移动及匹配质量尚未验证；不得声称SfM可行"
+    },
+    {
+      "id": "NUIST-ADMISSIONS",
+      "title": "招生网校园风光",
+      "url": "https://zs.nuist.edu.cn/xyfc/xyfg.htm",
+      "kind": "historical_photos",
+      "year": null,
+      "period_note": "混合年代，需逐页记录",
+      "use": "landmark_photos",
+      "license": "reference_only_unverified",
+      "geometry_limit": "同一对象多视角重叠未知"
+    },
+    {
+      "id": "NUIST-VIDEO-INDEX",
+      "title": "校官网视频资源列表",
+      "url": "https://www.nuist.edu.cn/index/ysxd/xysp.htm",
+      "kind": "video_index",
+      "year": null,
+      "period_note": "按2024–2025年过滤单个视频",
+      "use": "find_public_walking_footage",
+      "license": "reference_only_unverified",
+      "geometry_limit": "目录页不是可直接重建的影像"
+    }
+  ],
+  "targets": [
+    {
+      "id": "LIB-SOUTH",
+      "label": "图书馆南广场与方鼎",
+      "building_id": "W862952701",
+      "required": [
+        "平台标高",
+        "台阶数量和方向",
+        "入口坡道",
+        "广场铺装与道路连续"
+      ],
+      "status": "evidence_incomplete"
+    },
+    {
+      "id": "MET-ENTRY",
+      "label": "气象楼入口",
+      "building_id": "W478390591",
+      "required": [
+        "入口高差",
+        "台阶",
+        "雨棚",
+        "坡道"
+      ],
+      "status": "evidence_incomplete"
+    },
+    {
+      "id": "WENDE-ENTRY",
+      "label": "文德楼入口",
+      "building_id": "W478391045",
+      "required": [
+        "门廊台阶",
+        "中庭通路",
+        "入口高差"
+      ],
+      "status": "evidence_incomplete"
+    },
+    {
+      "id": "WEST-ROUTE",
+      "label": "西苑步行网络",
+      "building_id": null,
+      "required": [
+        "步行路网宽度",
+        "路缘石",
+        "局部地面高差"
+      ],
+      "status": "evidence_incomplete"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 ﻿# NUIST3D V0.4 · 南京信息工程大学南京本部
 
+**V0.5.1-West 独立候选版**　[Blender 文件](detail_recon/west/NUIST-West.blend) · [西苑鸟瞰](detail_recon/west/renders/West.png) · [六组前后对比、地面视图、验证与复现](detail_recon/west/REPORT.md)。只调整西苑，新增构件尺寸均为估算。根目录仍保留 V0.4。
+
 在 Blender 中打开 [NUIST.blend](NUIST.blend)。本版保留 2025 年末校园白模的 140 个建筑主对象，在三苑增加局部细节。单位为米，X 向东、Y 向北。模型可离线使用，外观、设施年代和尺寸仍有待核项。
 
 ![图书馆南广场](v04/renders/Library.png)

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "note": "仅测试用，所有坐标和尺寸均虚构，不得用于真实南信大场景",
+  "features": [
+    {
+      "id": "SYNTH-TEST-STAIRS",
+      "type": "stairs",
+      "enabled": true,
+      "status": "synthetic",
+      "sources": [],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "heading_deg": 0,
+      "z0": 0,
+      "width_m": 2.4,
+      "count": 8,
+      "riser_m": 0.15,
+      "tread_m": 0.3,
+      "measurement_method": "synthetic demonstration"
+    },
+    {
+      "id": "SYNTH-TEST-PLATFORM",
+      "type": "platform",
+      "enabled": true,
+      "status": "synthetic",
+      "sources": [],
+      "origin_xy": [
+        0,
+        3
+      ],
+      "heading_deg": 0,
+      "z0": 1.2,
+      "width_m": 3,
+      "depth_m": 1.8,
+      "thickness_m": 0.2,
+      "measurement_method": "synthetic demonstration"
+    },
+    {
+      "id": "SYNTH-TEST-RAMP",
+      "type": "ramp",
+      "enabled": true,
+      "status": "synthetic",
+      "sources": [],
+      "origin_xy": [
+        5,
+        0
+      ],
+      "heading_deg": 0,
+      "z0": 0,
+      "z1": 1.2,
+      "width_m": 1.5,
+      "length_m": 9,
+      "thickness_m": 0.2,
+      "measurement_method": "synthetic demonstration"
+    }
+  ]
+}
