@@ -1,4 +1,4 @@
-﻿"""Run from the repository root. The Blender master is read only."""
+"""Run from the repository root. The Blender master is read only."""
 from pathlib import Path
 from hashlib import sha256
 import argparse,os,sys,subprocess,shutil,json
@@ -9,7 +9,7 @@ L=D.parent/'local/west'
 R=D/'renders'
 master=ROOT/'NUIST.blend'
 candidate=L/'candidate.blend'
-target=D/'NUIST-West.blend'
+target=L/'NUIST-West-051.blend'
 def digest(p):return sha256(p.read_bytes()).hexdigest()
 def compare():
     labels={'YUE':'阅江楼','LAN':'揽江楼','BIN':'滨江楼','LIN':'临江楼','NEW':'西苑新食堂','OLD':'西苑老食堂'}
@@ -26,7 +26,7 @@ def compare():
 def main():
     a=argparse.ArgumentParser()
     a.add_argument('--blender',default=shutil.which('blender') or 'E:/blender/blender.exe')
-    a.add_argument('--release',action='store_true',help='copy validated model into west/, backing up any previous candidate')
+    a.add_argument('--release',action='store_true',help='keep the validated legacy build in local/west/')
     args=a.parse_args()
     if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):raise RuntimeError('Run with assertions enabled')
     expected='77C84435754FD6B57067319F3676B471E7682F097C0D37AA9D26674595465890'.lower()

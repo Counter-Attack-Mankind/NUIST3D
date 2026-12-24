@@ -1,0 +1,186 @@
+{
+  "stairs": {
+    "WY11-12": {
+      "risers": 2,
+      "samples": 12,
+      "errors": []
+    },
+    "WY1-2": {
+      "risers": 2,
+      "samples": 12,
+      "errors": []
+    },
+    "WY19-3": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    },
+    "WY3-4": {
+      "risers": 2,
+      "samples": 12,
+      "errors": []
+    },
+    "WY5-6": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    },
+    "WY6-7": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    },
+    "WY8-9": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    },
+    "WY9-10": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    },
+    "WY13-14": {
+      "risers": 2,
+      "samples": 12,
+      "errors": []
+    },
+    "WY15-16": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    },
+    "WY16-17": {
+      "risers": 3,
+      "samples": 15,
+      "errors": []
+    }
+  },
+  "objects": 3786,
+  "new_objects": 84,
+  "faces": 863728,
+  "unchanged": 3663,
+  "glyphs": [
+    "长望西街",
+    "美食广场",
+    "联想百应",
+    "中国电信",
+    "恒好餐厅",
+    "军歌餐饮·三楼",
+    "西苑食堂",
+    "信大藕遇  文创街区",
+    "购好超市",
+    "秋夫汉堡",
+    "滨江楼",
+    "教师教育学院",
+    "揽江楼",
+    "临江楼"
+  ],
+  "invalid": [],
+  "entrances": {
+    "total": 1464,
+    "failures": []
+  },
+  "bytes": 8567352,
+  "walk_before_m2": 21.372566839227144,
+  "walk_after_m2": 0.0,
+  "road_after_m2": 0.0,
+  "sidewalk_after_m2": 0.0,
+  "width_before_m": 3.5910482278198765,
+  "width_after_m": 9.944437579644156,
+  "links": {
+    "WY11-12": {
+      "stair_gap_m": 0.0246,
+      "floor_contact_m2": [
+        13.827,
+        17.933
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY1-2": {
+      "stair_gap_m": 0.0206,
+      "floor_contact_m2": [
+        9.712,
+        11.56
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY19-3": {
+      "stair_gap_m": 0.015,
+      "floor_contact_m2": [
+        26.668,
+        18.461
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY3-4": {
+      "stair_gap_m": 0.0184,
+      "floor_contact_m2": [
+        21.41,
+        7.346
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY5-6": {
+      "stair_gap_m": 0.0259,
+      "floor_contact_m2": [
+        28.048,
+        8.319
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY6-7": {
+      "stair_gap_m": 0.0222,
+      "floor_contact_m2": [
+        18.387,
+        11.91
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY8-9": {
+      "stair_gap_m": 0.0139,
+      "floor_contact_m2": [
+        24.029,
+        10.012
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY9-10": {
+      "stair_gap_m": 0.0121,
+      "floor_contact_m2": [
+        19.995,
+        13.563
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY13-14": {
+      "stair_gap_m": 0.0248,
+      "floor_contact_m2": [
+        17.956,
+        19.71
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY15-16": {
+      "stair_gap_m": 0.0196,
+      "floor_contact_m2": [
+        24.908,
+        16.648
+      ],
+      "step_to_body_m": 0.0
+    },
+    "WY16-17": {
+      "stair_gap_m": 0.0143,
+      "floor_contact_m2": [
+        19.839,
+        15.611
+      ],
+      "step_to_body_m": 0.0
+    }
+  },
+  "tree_conflicts": [],
+  "components": 1,
+  "lanes": 34,
+  "wall_m": 1515.5889365396074,
+  "lane20_before_m2": 1.8919291516219248
+}

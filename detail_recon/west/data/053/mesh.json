@@ -1,0 +1,85 @@
+{
+ "stairs": {
+  "WY11-12": {
+   "risers": 2,
+   "samples": 12,
+   "errors": []
+  },
+  "WY1-2": {
+   "risers": 2,
+   "samples": 12,
+   "errors": []
+  },
+  "WY19-3": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  },
+  "WY3-4": {
+   "risers": 2,
+   "samples": 12,
+   "errors": []
+  },
+  "WY5-6": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  },
+  "WY6-7": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  },
+  "WY8-9": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  },
+  "WY9-10": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  },
+  "WY13-14": {
+   "risers": 2,
+   "samples": 12,
+   "errors": []
+  },
+  "WY15-16": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  },
+  "WY16-17": {
+   "risers": 3,
+   "samples": 15,
+   "errors": []
+  }
+ },
+ "objects": 3786,
+ "new_objects": 84,
+ "faces": 863728,
+ "unchanged": 3663,
+ "glyphs": [
+  "长望西街",
+  "美食广场",
+  "联想百应",
+  "中国电信",
+  "恒好餐厅",
+  "军歌餐饮·三楼",
+  "西苑食堂",
+  "信大藕遇  文创街区",
+  "购好超市",
+  "秋夫汉堡",
+  "滨江楼",
+  "教师教育学院",
+  "揽江楼",
+  "临江楼"
+ ],
+ "invalid": [],
+ "entrances": {
+  "total": 1464,
+  "failures": []
+ },
+ "bytes": 8567352
+}
