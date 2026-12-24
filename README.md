@@ -1,49 +1,60 @@
-﻿# 南京信息工程大学南京本部 · NUIST3D V0.2
+﻿# NUIST3D V0.3 · 南京信息工程大学南京本部
 
-场景时间为北京时间 2025 年 12 月 31 日结束时。打开 [NUIST.blend](NUIST.blend) 即可查看，白模无需外部素材。以米为单位，X 向东、Y 向北，地形简化为平面。本版用于空间研究，楼高、门位和通行条件仍需实测。
+打开 [NUIST.blend](NUIST.blend) 查看 2025 年 12 月 31 日的校园白模复原。Blender 工程使用米制局部坐标，X 向东、Y 向北。可离线打开，无外链模型或贴图。复原含估算和待核项，不适用于测量、施工或通行判断。
 
-![校园鸟瞰](renders/Overview.png)
+![全校园鸟瞰](v03/renders/Overview.png)
 
-[西苑](renders/West.png) · [中苑](renders/Central.png) · [东苑](renders/East.png) · [临江楼](renders/WestField.png) · [图书馆](renders/Library.png) · [文德楼](renders/EastWalk.png) · [地下通道](renders/Tunnel.png)
+[西苑](v03/renders/West.png) · [中苑](v03/renders/Central.png) · [东苑](v03/renders/East.png) · [图书馆](v03/renders/Library.png) · [东苑步行视角](v03/renders/EastWalk.png) · [临江楼](v03/renders/WestField.png) · [地下通道](v03/renders/Tunnel.png)
 
-## 数据入口
+## 这版校正了什么
 
-| 内容 | 文件 |
+复核 V0.2 的 142 条记录，115 条保留参考外环，22 条重读或拆分，5 条保留档案暂不生成，另增 3 条。场景有 140 个建筑主对象、9 处门区。134 个单元关联官网标签，包含别名、组团和候选关系。仅沁园 41 栋的楼高有高可信工程值。详见[验证报告及资料说明](v03/REPORT.md)。
+
+| 查阅目的 | 文件 |
 |---|---|
-| 可导入 GIS 的 371 个要素，经度、纬度 | [campus2025.geojson](data/processed/campus2025.geojson) |
-| 逐栋记录、局部坐标及字段可信度 | [buildings.json](data/processed/buildings.json) |
-| 道路、边界、场地、出入口、桥梁索引 | [道路](data/processed/roads.json) · [环境](data/processed/environment.json) · [索引](data/processed/features.json) |
-| 工程项目及日期 | [工程汇总 CSV](data/raw/engineering.csv) · [结构化记录](data/processed/engineering.json) |
-| 旧版全部 126 项与新版空间对应 | [尺寸差异](data/processed/differences.csv) · [遗漏与疑点](data/processed/omissions.csv) · [交叠明细](data/processed/conflicts.csv) |
-| 交叉检查 | [地图与白模](renders/Overlay.png) · [卫星影像与白模](renders/Satellite.png) · [配准](data/processed/registration.json) |
-| 来源、获取故障、建模判断 | [2025 证据记录](references/2025.md) · [历史快照](data/raw/osm2025.json) |
-| 验证 | [统计](data/processed/summary.json) · [平面检查](data/processed/audit.json) · [道路网格](data/processed/mesh_audit.json) · [Blender 重开结果](renders/stats.json) |
+| 建筑轮廓、内环、经纬度、楼层、高度、工程面积、可信度 | [建筑数据库](v03/data/buildings.json) · [工程资料原表](data/raw/engineering.csv) |
+| 官网 ID、旧名称、估读位移及遗漏 | [匹配表](v03/data/match.csv) · [复核清单](v03/data/review.csv) |
+| 几何变化 | [相对 V0.2](v03/data/differences.csv) · [模型接地与参考轮廓](v03/data/built.csv) |
+| 道路和环境 | [道路轴线及路面](v03/data/roads.json) · [场地水系和出入口](v03/data/environment.json) · [路宽检查](v03/data/road_contacts.csv) |
+| Blender 重开与验证 | [场景统计](v03/data/mesh.json) · [地面相交](v03/data/contacts.json) · [配准与连通](v03/data/quality.json) |
+| 重点对象对比 | [四向图目录](v03/renders/changes/) · [气象楼](v03/renders/changes/W478390591.png) · [文德楼](v03/renders/changes/W478391045.png) · [图书馆](v03/renders/changes/W862952701.png) · [临江楼](v03/renders/changes/W1245445293.png) |
 
-## 读图和局限
+官网参考只留本机。采集工作区内可打开 [二维叠加](v03/local/PlanOverlay.png)、[东苑](v03/local/CompareEast.png)、[中苑](v03/local/CompareCentral.png)、[西苑](v03/local/CompareWest.png) 和 v03/local/Reference-建筑ID.png。公开仓库不附这些含校方底图的文件。模型侧的相同方向渲染另存为 v03/renders/Map*.png。
 
-- 142 个建筑对象中，110 个保留历史 OSM 外环，32 个依据校图、航片及组团形态估计。127 项有名称或组团名，共 109 种名称。92 个 OSM 建筑面本身带名称。其余身份包含候选。同一组团名称不能确认楼号。
-- 仅沁园 41 栋的 20.85 m 有对应的工程高度证据。楼层数来自工程 3 项、OSM 12 项、校图或人工判读 61 项、类型估算 66 项。信息科技大楼按 19 层主楼和 6 层裙楼分体，77 m 和 24 m 均为建模估值。
-- 局部数据库的 footprint_m2 为外环减去估计内院的投影面积。工程记录分别存 total_m2、above_m2、below_m2、unspecified_area_m2。缺值留空，组团数据不分摊。completion 仅收有建成或竣工依据的日期，使用和交付事件另见 official。字段可信度与建筑身份对应可信度应一起阅读。
-- 旧 ID 只用于对照。尺寸按最小旋转包围矩形，差值为新版减旧版。匹配依平面交并比排序，超过 0.01 才列候选，低于 0.25 标为低重合。87 条普通空间候选、16 条低重合、6 条多对一、17 条无相交候选。空间对应不代表名称相同。
-- 33 处估计路宽接触、8 处轴线穿过补绘建筑、1 处建筑交叠。后者涉及双创街区 4 号楼候选和医务室，交叠约 136 ㎡。保留了来源位置。平面检查另计运动场包含关系及接触，网格检查按路面四边形计数，不能相加。道路带宽相交检查给出 4 组，不能据此推断实际可通行性。
-- 复验使用 data/raw/review.json 对照已列出的冲突及连接分组，变化会停止构建。通过仅表示与该记录相符。更新几何时先审阅新旧 audit.json 和 mesh_audit.json 的差异，分别核实后再更新 plan 和 surface。网格检查另行验证实体闭合、正体积、唯一 ID、底面顶点、最大高度及通道断面。
+## 离线复建与复验
 
-## 本地复建
-
-使用 Python 3.12 和 Blender 5.3.1 验证。准备脚本运行在系统 Python，建模和渲染使用 Blender 内置 Python。下列命令会覆盖生成物和主场景，手工场景请先另存。已有原始数据可离线复建，制图使用 Windows 微软雅黑。
+在 Windows、Python 3.12、Blender 5.3.1 上验证。保留 data/processed、pilot/solids.json 和 v03/links.csv 即可使用现有输入，完整工程无需重新抓取地图。Blender 使用自带 Python。系统 Python 安装依赖后，在项目根目录运行以下命令。
 
 ```powershell
-Set-Location E:\NUIST3D
-python -m pip install "shapely>=2.1,<3" pillow pyproj numpy
-python -B scripts/prepare.py
-python -B scripts/export_geo.py
-python -B scripts/overlay.py
-python -B scripts/audit.py
-$bl = 'E:\blender\blender.exe'
-& $bl -b --factory-startup --python-exit-code 1 -P scripts/build_campus.py
-& $bl -b NUIST.blend --python-exit-code 1 -P scripts/render.py
+python -m pip install "shapely>=2.1,<3" numpy pillow
+python -B v03/rebuild.py
 ```
 
-可选的联网复取命令为 `python scripts/historical.py` 和 `python scripts/sentinel.py`。前者优先使用临时目录 nuist02 中对应范围的历史响应，后者仅取指定场景的两个压缩块。旧版 blocks.txt、模板和网格只为生成差异表保留。Install_and_Open.cmd 仍可在 Windows 重开、复验并输出到 renders/windows。
+默认调用 E:\blender\blender.exe，可用 --blender 指定其他路径。命令更新 v03/data 和 v03/renders，在 v03/candidate.blend 生成独立候选，重开渲染并复查实际网格。加 --publish 会在检查通过后按文件哈希备份原主文件，再更新根目录工程。若只复验已交付文件，运行以下命令。
 
-地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，OSM 数据及其衍生数据库按 ODbL 1.0 提供。Contains modified Copernicus Sentinel data (2025). 校方资料仅作核对，未附原图，公开再利用前请核实相关许可。
+```powershell
+E:\blender\blender.exe -b NUIST.blend --python-exit-code 1 -P v03/render.py
+python -B v03/ground.py
+```
+
+生成对照页另需 Chrome 和 Python playwright 包。使用已有截图时全程离线。下列命令中的基线路径可替换为任意独立的 V0.2 原版文件。
+
+```powershell
+python -m pip install playwright
+E:\blender\blender.exe -b NUIST.blend --python-exit-code 1 -P v03/render.py -- plates local-backup/pre03/tracked/NUIST.blend
+python -B v03/compare.py
+```
+
+v03/capture.py、views.py 是可选的联网参考采集脚本。网页视口或制图版本变化后应重新核定配准点。link.py 使用当次本机标签重新生成 links.csv，会改动关联输入。历史资料与前期验证见 [V0.2 数据说明](references/2025.md) 和 [官网技术分析](pilot/REPORT.md)。
+
+## 回退
+
+本机 local-backup/pre03/NUIST.blend 是修改前的工作区文件，local-backup/pre03/tracked/NUIST.blend 是 Git 中的 V0.2。两者均已校验。关闭 Blender，保存好当前版本后可将所选文件复制为根目录 NUIST.blend。也可在新目录检出历史提交，连同当时的脚本一起使用。
+
+```powershell
+git worktree add --detach ..\NUIST3D-v02 69331ab
+```
+
+[旧版 README](README-v02.md) 仅供追溯。当前 scripts/build_campus.py 保留旧建模入口，另存为 NUIST-v02.blend。新版本请使用 v03/rebuild.py。
+
+地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，OSM 数据及其衍生数据库按 ODbL 1.0 提供。Contains modified Copernicus Sentinel data (2025). 校方素材的公开复用权限未确认。

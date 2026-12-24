@@ -1,0 +1,250 @@
+{
+  "study": {
+    "responses": 636,
+    "mime": {
+      "text/html": 4,
+      "text/css": 14,
+      "image/png": 23,
+      "text/javascript": 27,
+      "font/woff2": 4,
+      "application/javascript": 1,
+      "application/json": 6,
+      "application/octet-stream": 3,
+      "image/jpeg": 445,
+      "image/gif": 5,
+      "text/xml": 104
+    },
+    "status": {
+      "200": 636
+    },
+    "examples": {
+      "/js/inc/api/maps.8vsadw4csb.js": [
+        "/js/inc/api/maps.8vsadw4csb.js",
+        200,
+        "text/javascript",
+        "Wed, 09 Dec 2026 08:36:14 GMT"
+      ],
+      "/js/inc/api/JSLibrary.js": [
+        "/js/inc/api/JSLibrary.js",
+        200,
+        "text/javascript",
+        "Wed, 09 Dec 2026 08:36:14 GMT"
+      ],
+      "/js/inc/api/a.js": [
+        "/js/inc/api/a.js",
+        200,
+        "text/javascript",
+        "Wed, 09 Dec 2026 08:36:15 GMT"
+      ],
+      "/js/inc/api/h.js": [
+        "/js/inc/api/h.js",
+        200,
+        "text/javascript",
+        "Wed, 09 Dec 2026 08:36:15 GMT"
+      ],
+      "/js/inc/api/hc.js": [
+        "/js/inc/api/hc.js",
+        200,
+        "text/javascript",
+        "Wed, 09 Dec 2026 08:36:15 GMT"
+      ],
+      "/js/inc/api/fs.js": [
+        "/js/inc/api/fs.js",
+        200,
+        "text/javascript",
+        "Wed, 09 Dec 2026 08:36:15 GMT"
+      ],
+      "/japi/xml_index": [
+        "/japi/xml_index",
+        200,
+        "application/json; charset=utf-8",
+        ""
+      ],
+      "/images/api/openhand.cur": [
+        "/images/api/openhand.cur",
+        200,
+        "application/octet-stream",
+        "Tue, 26 Aug 2014 08:35:14 GMT"
+      ],
+      "/japi/media_list": [
+        "/japi/media_list",
+        200,
+        "application/json; charset=utf-8",
+        ""
+      ],
+      "/mapdata/zoom3/x_y.jpg": [
+        "/mapdata/zoom3/26_37.jpg",
+        200,
+        "image/jpeg",
+        "Tue, 10 Nov 2026 02:13:22 GMT"
+      ],
+      "/mapdata/eyemap/zoom3/x_y.jpg": [
+        "/mapdata/eyemap/zoom3/6_8.jpg",
+        200,
+        "image/jpeg",
+        "Tue, 10 Nov 2026 02:11:12 GMT"
+      ],
+      "/xml/gadgets/3/x_y.xml": [
+        "/xml/gadgets/3/22_32.xml",
+        200,
+        "text/xml",
+        "Wed, 02 Sep 2026 06:11:06 GMT"
+      ],
+      "/mapdata/zoom2/x_y.jpg": [
+        "/mapdata/zoom2/12_16.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 17:52:05 GMT"
+      ],
+      "/pois": [
+        "/pois",
+        200,
+        "application/json; charset=utf-8",
+        ""
+      ],
+      "/tab2": [
+        "/tab2",
+        200,
+        "text/html; charset=utf-8",
+        ""
+      ],
+      "/xml/tips/1/x_y.xml": [
+        "/xml/tips/1/90_132.xml",
+        200,
+        "text/xml",
+        "Sat, 10 Oct 2026 01:51:47 GMT"
+      ],
+      "/images/api/closedhand.cur": [
+        "/images/api/closedhand.cur",
+        200,
+        "application/octet-stream",
+        "Tue, 26 Aug 2014 08:35:14 GMT"
+      ]
+    }
+  },
+  "maps3": {
+    "responses": 53,
+    "mime": {
+      "text/html": 1,
+      "text/css": 1,
+      "text/javascript": 1,
+      "image/jpeg": 48,
+      "image/png": 2
+    },
+    "status": {
+      "200": 53
+    },
+    "examples": {
+      "/maps/assets/index.1285dd87.css": [
+        "/maps/assets/index.1285dd87.css",
+        200,
+        "text/css",
+        "Thu, 05 Nov 2026 13:57:00 GMT"
+      ],
+      "/maps/assets/index.d462a772.js": [
+        "/maps/assets/index.d462a772.js",
+        200,
+        "text/javascript",
+        "Thu, 05 Nov 2026 13:57:00 GMT"
+      ],
+      "/maps/maps/2d/3/x_y.jpg": [
+        "/maps/maps/2d/3/7_10.jpg",
+        200,
+        "image/jpeg",
+        "Thu, 05 Nov 2026 08:58:08 GMT"
+      ],
+      "/maps/maps/3d/3/x_y.jpg": [
+        "/maps/maps/3d/3/5_10.jpg",
+        200,
+        "image/jpeg",
+        "Thu, 05 Nov 2026 09:14:44 GMT"
+      ]
+    }
+  },
+  "pano": {
+    "responses": 12,
+    "mime": {
+      "text/html": 1,
+      "text/javascript": 2,
+      "text/xml": 1,
+      "image/jpeg": 8
+    },
+    "status": {
+      "200": 12
+    },
+    "examples": {
+      "/qj/nxd115/index.html": [
+        "/qj/nxd115/index.html",
+        200,
+        "text/html",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/pano2vr_player.js": [
+        "/qj/nxd115/pano2vr_player.js",
+        200,
+        "text/javascript",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/skin.js": [
+        "/qj/nxd115/skin.js",
+        200,
+        "text/javascript",
+        "Mon, 31 Aug 2026 02:57:57 GMT"
+      ],
+      "/qj/nxd115/pano.xml": [
+        "/qj/nxd115/pano.xml",
+        200,
+        "text/xml",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/images/ht_preview_nodeimage_node10.jpg": [
+        "/qj/nxd115/images/ht_preview_nodeimage_node10.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:57 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_6/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_6/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_4/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_4/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_1/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_1/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_2/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_2/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_0/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_0/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_3/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_3/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ],
+      "/qj/nxd115/tiles/node10/cf_5/l_0/c_0/tile_0.jpg": [
+        "/qj/nxd115/tiles/node10/cf_5/l_0/c_0/tile_0.jpg",
+        200,
+        "image/jpeg",
+        "Mon, 31 Aug 2026 02:57:59 GMT"
+      ]
+    }
+  }
+}

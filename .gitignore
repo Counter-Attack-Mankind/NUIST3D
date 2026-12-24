@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 /local-backup/
+/pilot/local/
+/v03/local/
+/v03/candidate.blend
+/v03/renders/windows/
+/NUIST-v02.blend
+/pilot/*.blend1

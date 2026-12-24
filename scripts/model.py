@@ -130,13 +130,16 @@ def surfaces():
         if 'bridge' in r['tags']:
             q.strip(p,w+.65,z+.015,'Trim')
             z+=.03
-        q.strip(p,w,z,'Road' if w>4 else 'Walk')
+        if 'surface' in r:
+            for g in r['surface']:q.prism(g['outer'],z,0,'Road' if w>4 else 'Walk',g['holes'])
+        else:q.strip(p,w,z,'Road' if w>4 else 'Walk')
         if w>=9:
             for a,b in seg(list(map(Vector,p))):
                 d=(b-a).normalized()
                 for j in range(7,int((b-a).length)-6,9):
                     q.strip([a+j*d,a+(j+3)*d],.24,z+.01,'Trim')
-        o=q.finish(r['id']+' '+r['name'],'Roads',p[0]);o['width_m']=w
+        o=q.finish(r['id']+' '+r['name'],'Roads',p[0]);o['width_m']=w;o['source']=r['source'];o['status']=r['status']
+    if E.get('custom_gates'):return
     for n,p in E['gates'].items():
         q=Mesh()
         for i in (range(-4,5) if n=='东苑东门' else (-1,1)):
@@ -174,7 +177,9 @@ def venues():
         p=s['ring']
         centre=[sum(v)/len(p) for v in zip(*p)]
         if s['track']:
-            q.prism(p,.005,0,'Lawn')
+            if 'grass_patches' in s:
+                for g in s['grass_patches']:q.prism(g['outer'],.005,0,'Lawn',g['holes'])
+            else:q.prism(p,.005,0,'Lawn')
             if s['id']=='1057165401':centre=local(G['offset'],300*G['scale'],-354*G['scale'])
             q.prism(oval(centre,43),.01,0,'Track')
             q.prism(oval(centre,35),.02,0,'Pitch')
@@ -196,15 +201,21 @@ def venues():
                 def interp(u,v):
                     return [sum(t*w for t,w in zip(axis,[(1-u)*(1-v),u*(1-v),u*v,(1-u)*v])) for axis in zip(*p)]
                 nx,ny=[max(1,int(dist(p[0],p[i])/22)) for i in (1,3)]
+                nx,ny=s.get('grid',(nx,ny))
                 for x in range(nx):
                     for y in range(ny):
                         corners=[interp((x+u)/nx,(y+v)/ny) for u,v in ((.1,.08),(.9,.08),(.9,.92),(.1,.92))]
                         q.strip(corners,.2,.06,'Trim',True)
-                        q.strip([interp((x+.5)/nx,(y+v)/ny) for v in (.08,.92)],.2,.06,'Trim')
+                        if 'grid' in s and dist(p[0],p[1])/nx<dist(p[0],p[3])/ny:
+                            q.strip([interp((x+v)/nx,(y+.5)/ny) for v in (.08,.92)],.2,.06,'Trim')
+                        else:q.strip([interp((x+.5)/nx,(y+v)/ny) for v in (.08,.92)],.2,.06,'Trim')
+                        if s.get('grid')==[3,3]:
+                            for t in (.24,.76):q.strip([interp((x+t)/nx,(y+v)/ny) for v in (.19,.81)],.16,.06,'Trim')
         q.finish(s['name']+' '+s['id'],'Sports',centre)
 def trees():
     rng=random.Random(37)
     obstacles=[b['footprint'] for b in B]+[A[k] for k in ['Lake','Pond','Canal','Pool','Stream','Library plaza','East plaza','Site42','Site43']]+sports
+    obstacles.extend(A[n] for n in E.get('clear',[]))
     zones=[(*box(p),p) for p in obstacles]
     edges=[(a,b,r['width_m']/2+2.5) for r in R for a,b in seg(r['line'])]
     pts=[]

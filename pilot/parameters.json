@@ -1,0 +1,5 @@
+﻿{
+  "met":{"name":"气象楼","id":"W478390591","tower_width":61,"tower_depth":20,"wing_h":8.2,"roof":46.6,"radome_r":5.1,"scale":144,"target_z":26},
+  "wen":{"name":"文德楼","id":"W478391045","wing_h":23.6,"roof":27.6,"link_h":19.8,"court_wall":12.8,"scale":223,"target_z":15},
+  "lib":{"name":"图书馆","id":"W862952701","recess":14,"wing_h":26.4,"roof":27.6,"cap_h":6.3,"scale":150,"target_z":16}
+}
