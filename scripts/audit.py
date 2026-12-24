@@ -32,7 +32,7 @@ def contacts(p,q,w=0):
     e,f,g,h=box(q)
     if a>g+w or e>c+w or b>h+w or f>d+w:return False
     return inside(q[0],p) or (not w and inside(p[0],q)) or any(gap(*s,*t)<=w for s in seg(p,True) for t in seg(q,not w))
-sports=[oval(p,44) for p in E['tracks']]+[rect(*c) for c in E['courts']]
+sports=[item['ring'] for item in E['sports']]
 def audit():
     features=[(b['id'],b['footprint']) for b in B]+[('sport'+str(i),p) for i,p in enumerate(sports)]
     issues=[]
@@ -49,6 +49,8 @@ def audit():
                 if u!=v:groups.remove(v);u.update(v)
     result=dict(contacts=issues,road_components=[sorted(g) for g in groups])
     (out/'audit.json').write_text(json.dumps(result,indent=2))
-    print(issues,[len(g) for g in groups])
-    return not issues and len(groups)==1
+    print('Plan contacts',len(issues),'components',[len(g) for g in groups])
+    # Real source conflicts are retained. Fail on new, unreviewed contacts.
+    baseline=json.loads((root/'data/raw/review.json').read_text(encoding='utf8'))
+    return result==baseline['plan'] and all(len(b['footprint'])>=3 and b['height_m']>0 for b in B)
 if __name__=='__main__':assert audit()

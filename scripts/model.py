@@ -73,17 +73,37 @@ def buildings():
     for b in B:
         q=Mesh()
         h=b['height_m'];p=b['footprint'];holes=b['holes']
-        q.prism(p,-.08,h+.08,'White',holes,'Roof')
+        base=b.get('podium_height_m',h)
+        if b['name']=='长望塔':base=32
+        q.prism(p,-.08,base+.08,'White',holes,'Roof')
+        if 'tower' in b:q.prism(b['tower'],base,h-base,'White',top='Roof')
+        if b['name']=='长望塔':
+            bm=bmesh.new()
+            bmesh.ops.create_uvsphere(bm,u_segments=20,v_segments=12,radius=5)
+            bm.verts.index_update()
+            off=len(q.v)
+            x,y=b['centre']
+            q.v.extend((x+v.co.x,y+v.co.y,37+v.co.z) for v in bm.verts)
+            for f in bm.faces:q.face([off+v.index for v in f.verts],'White')
+            bm.free()
         c='Buildings_'+b['zone']
         o=q.finish(b['id']+' · '+(b['name'] or b['kind']),c,b['centre'])
         for k in ['source','status','levels_est','height_m','angle_deg','basis','confidence','id']:o[k]=b[k]
+        for k in ['length_m','width_m','footprint_m2','level_basis','source_date']:o[k]=b[k]
+        if b['official']:
+            for k,v in b['official'].items():
+                if v is not None:o['official_'+k]=v
         bevel=o.modifiers.new('Edge highlights','BEVEL')
         bevel.width=.13;bevel.segments=1
         rim=Mesh()
-        for ring in [p,*holes]:
-            rim.strip(ring,.68,h+.008,'Trim',True)
-            for level in range(1,b['levels_est']):
-                z=(h-1)*level/b['levels_est']
+        for ring in [p,*holes]+([b['tower']] if 'tower' in b else []):
+            tower=ring is b.get('tower')
+            roof=h if tower else base
+            start=base if tower else 0
+            levels=(13 if tower else 6) if 'tower' in b else b['levels_est']
+            rim.strip(ring,.48,roof+.008,'Trim',True)
+            for level in range(1,levels):
+                z=start+(roof-start)*level/levels
                 for u,v in seg(list(map(Vector,ring)),True):
                     d=(v-u).normalized()
                     offset=Vector((-d.y,d.x))*.14
@@ -94,63 +114,110 @@ def surfaces():
     for n,p in A.items():
         m,z,c='Lawn',-.035,'Greenery'
         if n=='Ground':m,z,c='Base',-.18,'Terrain'
-        elif n=='Campus':m,z,c='Grass',-.08,'Terrain'
-        elif n=='Reserve':m,z,c='Base',-.05,'Terrain'
-        elif n in ['Lake','Pond','Canal','Pool']:m,z,c='Water',-.02,'Water'
+        elif n.startswith('Campus'):m,z,c='Grass',-.08,'Terrain'
+        elif n.startswith('Site'):m,z,c='Base',-.05,'Terrain'
+        elif n in ['Lake','Pond','Canal','Pool','Stream']:m,z,c='Water',-.02,'Water'
         elif 'plaza' in n:m,z,c='Walk',0,'Roads'
-        q=Mesh();q.prism(p,z,0,m);q.finish(n,c)
+        q=Mesh()
+        for patch in E['terrain'][n]:q.prism(patch['outer'],z,0,m,patch['holes'])
+        q.finish(n,c)
+    passage()
     for i,r in enumerate(R):
         w=r['width_m'];p=r['line']
         q=Mesh()
-        q.strip(p,w,.018+w*.002+i*.00014,'Road' if w>4 else 'Walk')
+        if r['tags'].get('tunnel')=='yes':continue
+        z=.018+w*.002+i*.00014
+        if 'bridge' in r['tags']:
+            q.strip(p,w+.65,z+.015,'Trim')
+            z+=.03
+        q.strip(p,w,z,'Road' if w>4 else 'Walk')
         if w>=9:
             for a,b in seg(list(map(Vector,p))):
                 d=(b-a).normalized()
                 for j in range(7,int((b-a).length)-6,9):
-                    q.strip([a+j*d,a+(j+3)*d],.24,.085,'Trim')
+                    q.strip([a+j*d,a+(j+3)*d],.24,z+.01,'Trim')
         o=q.finish(r['id']+' '+r['name'],'Roads',p[0]);o['width_m']=w
     for n,p in E['gates'].items():
         q=Mesh()
-        for i in (-1,1):q.prism(rect(local(p,0,10*i) if '东门' in n else local(p,10*i,0),2,2),-.18,4.18,'White')
+        for i in (range(-4,5) if n=='东苑东门' else (-1,1)):
+            shift=5*i if n=='东苑东门' else 10*i
+            q.prism(rect(local(p,0,shift) if '东门' in n or '西门' in n else local(p,shift,0),2,2),-.18,6 if abs(i)>2 else 4.18,'White')
         q.finish(n,'Facilities',p)
 def field(q,p,w,h,t,r):
     def loop(path):q.strip(path,.24,.065,'Trim',True)
     loop(rect(p,w,h,t));loop(oval(p,r,0,16))
     q.strip([local(p,-w/2,0,t),local(p,w/2,0,t)],.24,.07,'Trim')
     for sign in [-1,1]:loop(rect(local(p,0,sign*h*.42,t),w*.55,h*.16,t))
+def passage():
+    path=E['tunnel']['axis']
+    q=Mesh()
+    q.strip(path,25,0,'Road')
+    # Mitered sections share their edges across all three OSM ways.
+    for i in range(len(path)):
+        z=[.04,-4.1,-4.1,-4.1,-4.1,-3,-1,.04][i]
+        for j in (2*i,2*i+1):q.v[j]=(*q.v[j][:2],z)
+    for i in range(len(path)-1):
+        for side in (0,1):
+            a=2*i+side
+            k=len(q.v)
+            q.v.extend([(*q.v[t][:2],-.08) for t in (a,a+2)])
+            q.face((a,a+2,k+1,k),'White')
+        if i in (1,2,3):
+            q.prism([q.v[j][:2] for j in (2*i,2*i+1,2*i+3,2*i+2)],-0.4,.31,'Roof')
+    o=q.finish('东中苑地下通道 · 25 × 3.7 m','Roads')
+    o['clearance_m']=3.7
+    o['status']=E['tunnel']['note']
+
 def venues():
-    for i,p in enumerate(E['tracks']):
+    for s in E['sports']:
         q=Mesh()
-        q.prism(oval(p,44),.01,0,'Track')
-        q.prism(oval(p,36),.02,0,'Pitch')
-        for r in range(36,45,2):q.strip(oval(p,r),.19,.04,'Trim',True)
-        field(q,p,64,102,0,9.15)
-        q.finish('Track %d'%i,'Sports',p)
-    for i,(p,w,h,t) in enumerate(E['courts']):
-        q=Mesh()
-        q.prism(rect(p,w,h,t),.005,0,'Court')
-        nx,ny=int(w/17),int(h/32)
-        for a in range(nx):
-            for b in range(ny):
-                centre=local(p,((a+.5)/nx-.5)*w,((b+.5)/ny-.5)*h,t)
-                field(q,centre,15,28,t,1.8)
-        q.finish('Courts %d'%i,'Sports',p)
+        p=s['ring']
+        centre=[sum(v)/len(p) for v in zip(*p)]
+        if s['track']:
+            q.prism(p,.005,0,'Lawn')
+            if s['id']=='1057165401':centre=local(G['offset'],300*G['scale'],-354*G['scale'])
+            q.prism(oval(centre,43),.01,0,'Track')
+            q.prism(oval(centre,35),.02,0,'Pitch')
+            for r in range(35,44,2):q.strip(oval(centre,r),.19,.04,'Trim',True)
+            field(q,centre,63,100,0,9.15)
+        elif s['id']=='1057168413':
+            q.prism(p,.006,0,'Court')
+            c=local(G['offset'],478*G['scale'],-235*G['scale'])
+            q.prism(rect(c,68,95),.012,0,'Pitch')
+            field(q,c,60,88,0,8)
+            for j in range(5):
+                q.strip(rect(local(c,18*(j-2),-69),15,28),.2,.05,'Trim',True)
+        elif s['id']=='1321673119':
+            q.prism(p,.03,0,'Pitch')
+        else:
+            q.prism(p,.01,0,'Court')
+            q.strip(p,.25,.05,'Trim',True)
+            if len(p)==4:
+                def interp(u,v):
+                    return [sum(t*w for t,w in zip(axis,[(1-u)*(1-v),u*(1-v),u*v,(1-u)*v])) for axis in zip(*p)]
+                nx,ny=[max(1,int(dist(p[0],p[i])/22)) for i in (1,3)]
+                for x in range(nx):
+                    for y in range(ny):
+                        corners=[interp((x+u)/nx,(y+v)/ny) for u,v in ((.1,.08),(.9,.08),(.9,.92),(.1,.92))]
+                        q.strip(corners,.2,.06,'Trim',True)
+                        q.strip([interp((x+.5)/nx,(y+v)/ny) for v in (.08,.92)],.2,.06,'Trim')
+        q.finish(s['name']+' '+s['id'],'Sports',centre)
 def trees():
     rng=random.Random(37)
-    obstacles=[b['footprint'] for b in B]+[A[k] for k in ['Lake','Pond','Canal','Reserve','East plaza','Library plaza']]+sports
+    obstacles=[b['footprint'] for b in B]+[A[k] for k in ['Lake','Pond','Canal','Pool','Stream','Library plaza','East plaza','Site42','Site43']]+sports
     zones=[(*box(p),p) for p in obstacles]
     edges=[(a,b,r['width_m']/2+2.5) for r in R for a,b in seg(r['line'])]
     pts=[]
     def place(p):
         x,y=p
         if dist(p,local(G["offset"],351*G["scale"],-292*G["scale"]))<32:return
-        if not inside(p,A['Campus']):return
+        if not any(inside(p,v) for n,v in A.items() if n.startswith('Campus')):return
         if any(l-4<x<r+4 and b-4<y<t+4 and (inside(p,ring) or any(distline(p,*e)<3 for e in seg(ring,True))) for l,b,r,t,ring in zones):return
         if any(distline(p,a,b)<w for a,b,w in edges):return
         if any((p-v).length_squared<54 for v in pts):return
         pts.append(p)
     for r in R:
-        if r['width_m']<6:continue
+        if r['width_m']<5:continue
         for a,b in seg(list(map(Vector,r['line']))):
             d=(b-a).normalized();t=Vector((-d.y,d.x))
             for k in range(7,int((b-a).length),14):

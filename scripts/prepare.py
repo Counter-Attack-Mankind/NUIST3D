@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from math import *
 import cmath,csv,json
 root=Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ def xy(u,v):
 for c in controls:
     u,v=pair(c)
     c['error_m']=round(abs(a*u+b-v),2)
-save('registration',dict(origin=[lon,lat],scale=abs(a),rotation=degrees(cmath.phase(a)),offset=xy(0,0),controls=controls))
+registration=dict(origin=[lon,lat],scale=abs(a),rotation=degrees(cmath.phase(a)),offset=xy(0,0),controls=controls)
 def rows(n):
     for l in (raw/(n+'.txt')).read_text(encoding='utf-8-sig').splitlines():
         if l.strip() and not l.startswith('#'):yield l.split()
@@ -55,19 +55,5 @@ grid([521],[215,233],26,8)
 grid([651],[136,154,173,190],30,8)
 grid([744],[112,132,151,171,189],31,8)
 grid([699],[112],37,12,3,'配套候选')
-save('buildings',B)
-def path(pts):return [xy(*map(float,p.split(','))) for p in pts]
-save('roads',[dict(id=f'R{i+1:03}',name=n,width_m=float(w),line=path(p),source='A+B',status='宽度和线位估算') for i,(w,n,*p) in enumerate(rows('routes'))])
-areas={
-'Ground':'-2500,-2500 3500,-2500 3500,3000 -2500,3000',
-'Campus':'72,53 200,77 353,78 550,100 759,81 990,83 884,355 799,324 743,313 653,323 488,364 412,385 172,469 113,483 48,312 25,285 13,222',
-'Reserve':'497,298 594,292 600,282 642,282 653,323 488,364',
-'Lake':'202,118 210,125 196,188 210,206 236,205 251,212 248,225 243,239 232,270 219,289 209,319 222,376 228,433 222,435 211,379 197,327 184,304 189,282 199,268 211,277 223,280 236,266 241,239 223,217 201,227 192,242 185,241 188,193 191,159',
-'Pond':'360,154 367,149 372,156 373,184 369,189 359,186 357,175',
-'Canal':'765,92 774,90 787,191 793,253 799,276 825,284 881,307 879,315 820,294 791,282 784,260',
-'Pool':'543,153 561,153 561,165 543,165',
-'Library plaza':'337,229 391,229 391,280 337,280',
-'East plaza':'710,248 740,248 740,225 752,225 752,248 781,248 781,262 752,262 752,306 740,306 740,262 710,262',
-'Garden':'209,138 289,138 289,194 203,185','Garden East':'789,143 820,143 820,190 789,190','Garden West':'135,407 175,397 186,438 149,454'}
-save('environment',dict(source='A/B/C 概化',areas={n:path(s.split()) for n,s in areas.items()},tracks=[xy(*p) for p in [(150,291),(300,353),(895,146)]],courts=[(xy(u,v),w,h,t) for u,v,w,h,t in [(81,318,80,149,19),(699,160,78,132,0),(482,240,34,126,0)]],gates={n:xy(u,v) for n,u,v in [('东苑东门',937,203),('东苑北门',609,97),('东苑南门',791,322),('中苑南门',397,390),('西苑南门',172,469)]}))
-print(len(B),abs(a),[c['error_m'] for c in controls])
+from campus2025 import rebuild
+rebuild(raw,out,B,registration,xy,a,b,k*cos(radians(lat))/sqrt(d),k*.99330562/d**1.5,save)

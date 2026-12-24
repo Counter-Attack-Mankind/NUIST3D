@@ -13,7 +13,7 @@ if errorlevel 1 goto fail
 :verify
 cd /d "%DEST%" || goto fail
 echo [2/4] Opening the saved scene in Blender and running checks
-echo [3/4] Rendering seven views with EEVEE into renders\windows
+echo [3/4] Rendering eight views with EEVEE into renders\windows
 "%BL%" -b "NUIST.blend" --python-exit-code 1 -P scripts\render.py -- windows
 if errorlevel 1 goto fail
 echo [4/4] Validation passed. Opening Blender.

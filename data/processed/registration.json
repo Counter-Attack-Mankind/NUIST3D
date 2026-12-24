@@ -18,7 +18,16 @@
       "lat": "32.20162",
       "osm_way": "862959375",
       "role": "fit",
-      "error_m": 5.23
+      "error_m": 5.23,
+      "osm_centroid_xy": [
+        -716.8766123598448,
+        -374.5947700250435
+      ],
+      "centroid_error_m": 4.95,
+      "inverse_pixel": [
+        143.07,
+        382.17
+      ]
     },
     {
       "name": "揽江楼",
@@ -28,7 +37,16 @@
       "lat": "32.20043",
       "osm_way": "685183294",
       "role": "fit",
-      "error_m": 4.77
+      "error_m": 4.77,
+      "osm_centroid_xy": [
+        -756.60212033652,
+        -509.42540411643375
+      ],
+      "centroid_error_m": 2.13,
+      "inverse_pixel": [
+        117.26,
+        438.1
+      ]
     },
     {
       "name": "东苑体育馆",
@@ -38,7 +56,16 @@
       "lat": "32.20865",
       "osm_way": "478388467",
       "role": "fit",
-      "error_m": 5.39
+      "error_m": 5.39,
+      "osm_centroid_xy": [
+        799.8528618799281,
+        400.67745777410005
+      ],
+      "centroid_error_m": 7.63,
+      "inverse_pixel": [
+        850.11,
+        142.6
+      ]
     },
     {
       "name": "东苑篮球场",
@@ -48,7 +75,16 @@
       "lat": "32.20782",
       "osm_way": "478389350",
       "role": "fit",
-      "error_m": 6.44
+      "error_m": 6.44,
+      "osm_centroid_xy": [
+        458.20249999999993,
+        312.855
+      ],
+      "centroid_error_m": 6.49,
+      "inverse_pixel": [
+        696.37,
+        158.92
+      ]
     },
     {
       "name": "气象楼",
@@ -58,7 +94,16 @@
       "lat": "32.20670",
       "osm_way": "478390591",
       "role": "test",
-      "error_m": 2.3
+      "error_m": 2.3,
+      "osm_centroid_xy": [
+        593.9527546466048,
+        188.63970206397693
+      ],
+      "centroid_error_m": 3.17,
+      "inverse_pixel": [
+        747.32,
+        221.43
+      ]
     },
     {
       "name": "西苑排球场",
@@ -68,7 +113,30 @@
       "lat": "32.20255",
       "osm_way": "1245982406",
       "role": "test",
-      "error_m": 28.89
+      "error_m": 28.89,
+      "osm_centroid_xy": [
+        -852.5173801207695,
+        -271.77652909374694
+      ],
+      "centroid_error_m": 27.76,
+      "inverse_pixel": [
+        90.8,
+        328.95
+      ]
     }
-  ]
+  ],
+  "m_per_degree": [
+    94282.29429379622,
+    110890.40322632542
+  ],
+  "axes": "WGS84 local east/north metres, no GCJ-02 input",
+  "cutoff": "2025-12-31T15:59:59Z",
+  "volleyball_review": {
+    "guide_px_1600": [
+      149,
+      527
+    ],
+    "error_m": 5.39,
+    "method": "南段球场图心估读，仅复核；场地使用原始 OSM 面"
+  }
 }
