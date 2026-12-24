@@ -1,4 +1,4 @@
-﻿"""Reopen the actual saved blend. Verify visible meshes, packed inputs and local transforms."""
+"""Reopen the actual saved blend. Verify visible meshes, packed inputs and local transforms."""
 import bpy,json,sys,math
 from pathlib import Path
 from mathutils import Vector
@@ -31,7 +31,19 @@ print('Building IDs',len(ids),'Shrub groups',s.objects['香樟路 · 下层灌�
 assert len([o for o in os if o.get('species_variant') is not None])==qa['trees']
 assert len([o for o in os if o.get('id') and any(c.name=='Buildings_West' for c in o.users_collection)])==28
 packed=[i.name for i in bpy.data.images if i.packed_file]
-assert 'forest.exr' in packed
+assert {'forest.exr','PlaneBarkMottle','PlaneLeafClusters','asphalt_01_diff_1k.jpg',
+        'asphalt_01_rough_1k.jpg','pavement_01_diff_1k.jpg','pavement_01_rough_1k.jpg'}<=set(packed)
+assert len({o.data for o in os if o.get('species_variant')})==2
+marks={o['elevation_side']:o for o in os if 'elevation_side' in o}
+if s['branding']!='omitted':
+    assert set(marks)=={'north','south'}
+    for side,sign in marks.items():
+        normal=sign.matrix_world.to_3x3() @ sign.data.polygons[0].normal
+        assert normal.y*(1 if side=='north' else -1)>.8 and len(sign.data.polygons)>300
+else:assert not marks
+for n,materials in [('篮球',{'Basket','Paint'}),('网球',{'Tennis','TennisSide'}),('排球',{'Volley'})]:
+    court=next(o for o in os if o.name.startswith('西苑'+n+'场 '))
+    assert materials|{'Chalk'}<={m.name for m in court.data.materials}
 if s['branding']!='omitted':assert 'logo.png' in packed
 else:assert 'logo.png' not in packed
 invalid=[];zero={}

@@ -1,6 +1,8 @@
-﻿# NUIST3D · 南京本部 2024–2025
+# NUIST3D · 南京本部 2024–2025
 
 [打开主工程](NUIST.blend) · [西苑复核记录](REPORT.md) · [量化验收](data/verification.json) · [人工修正](data/west/corrections.json)
+
+[球场](renders/courts.png) · [临江楼北面](renders/linjiang.png) · [南面](renders/linjiang-south.png) · [运动场旁行道树](renders/canopy.png)
 
 ![西苑鸟瞰](renders/West.png)
 
@@ -8,7 +10,7 @@
 
 直接用 Blender 5.3.1 打开根目录 NUIST.blend，或在 Windows 双击 Install_and_Open.cmd。模型采用米制局部坐标。使用材质预览或 EEVEE 渲染查看程序化材质。视口近裁剪为 0.5 米，贴近物体检查时可临时缩小。
 
-重建使用系统 Python 3.12、Shapely 2.1 以上、Blender 和 Git。验证环境使用 Shapely 2.2。设置 BLENDER 环境变量或传入 --blender 指定可执行文件。以下命令从仓库根目录运行。
+重建使用系统 Python 3.12、Pillow、Shapely 2.1 以上、Blender 和 Git。验证环境使用 Shapely 2.2。设置 BLENDER 环境变量或传入 --blender 指定可执行文件。以下命令从仓库根目录运行。
 
 ```powershell
 python scripts/campus.py
@@ -28,5 +30,5 @@ E:/blender/blender.exe -b NUIST.blend --python-exit-code 1 -P scripts/inspect_vi
 
 - scripts/campus.py 串联 Blender 提取、Shapely 裁剪、建模、渲染与复核。geometry.py 延续原 Mesh、Detail、Kit 构件，west.py 管理西苑特有结构，surfaces.py、foliage.py、finish.py 分管地面、植被与材质。
 - data/raw、data/processed 存放原始资料和初期处理记录。data/campus 保留全校建筑 ID、道路及环境基线，data/registration 保存先期配准。data/details 与 data/west 保留证据、手工修正及历次判读。历史记录内的旧路径对应 e9b6aff。重建直接使用 campus/roads.json、west/links.json、west/corrections.json，校验对照 campus/buildings.json。
-- assets 保留 [HDRI 许可](assets/HDRI-license.txt)。renders 保留九张代表图。可用 python scripts/views.py --capture 通过 Playwright 和 Chrome 获取少量公开全景，生成本地 renders/local/review.html。截图、缓存、测试帧及历史备份不入库。python scripts/capture.py sector 可单独复查分区地图。
+- assets/west 提供[悬铃木与路面贴图许可](assets/west/LICENSE.md)。assets 保留 [HDRI 许可](assets/HDRI-license.txt)。renders 保留十二张代表图。可用 python scripts/views.py --capture 通过 Playwright 和 Chrome 获取少量公开全景，生成本地 renders/local/review.html。截图、缓存、测试帧及历史备份不入库。python scripts/capture.py sector 可单独复查分区地图。
 - 地理数据 © OpenStreetMap contributors，依据 [ODbL](https://www.openstreetmap.org/copyright) 使用。详见[历史来源](references/2025.md)和[原始资料说明](references/SOURCES.md)。

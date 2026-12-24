@@ -48,26 +48,51 @@ def lin():
     bs=next(i for i in n if i.type=='BSDF_PRINCIPLED');l(tex.outputs['Color'],bs.inputs['Base Color']);l(tex.outputs['Alpha'],bs.inputs['Alpha'])
     bs.inputs['Emission Strength'].default_value=.22;l(tex.outputs['Color'],bs.inputs['Emission Color'])
     M['VI']=mat
-    q=Kit();q.beam((-19,-.37,z),(-19,-.74,z),1.35,'Ink')
-    for i in range(48):
-        def pt(j):return (-19+1.76*cos(j*pi/24),-.77,z+1.76*sin(j*pi/24))
-        q.face((len(q.v),len(q.v)+1,len(q.v)+2),'Badge')
-        q.v.extend([(-19,-.77,z),pt(i),pt(i+1)])
-    for i in range(9):
-        x=-14.6+4.27*i
-        q.box(x,-.5,z-.19,.3,.98,.38,'Rail')
-    place(q,'LIN · 蓝色校徽底盘',p,theta,'LIN')
-    q=Kit()
-    uv=[]
-    for x,w,h,u0,u1,v0 in [(-19,3.42,3.42,0,66,0),(2.5,38.3,5.62,87,330,22)]:
-        i=len(q.v);q.face((i,i+1,i+2,i+3),'VI')
-        q.v.extend([(x+u*w,-1.012,z+v*h) for u,v in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]])
-        uv.extend([(u/330,v/66) for u,v in [(u0,v0),(u1,v0),(u1,66),(u0,66)]])
-    o=place(q,'LIN · 南京信息工程大学',p,theta,'LIN')
-    layer=o.data.uv_layers.new()
-    for i,pair in enumerate(uv):layer.data[i].uv=pair
-    o['building_id']='W1245445293';o['notice']='校标仅本地复原，公开分发前须核实授权'
-    o.visible_shadow=False
+    mat.diffuse_color=(.97,.965,.94,1)
+    source=read(L/'mark.json')
+    for side,start,end,factor in [('north',b,a,1),('south',(-657.996,-301.145),(-617.408,-278.047),.86)]:
+        p=tuple((u+v)/2 for u,v in zip(start,end))
+        theta=degrees(atan2(end[1]-start[1],end[0]-start[0]))
+        q=Kit()
+        for i in range(64):
+            def pt(j):return ((-19+1.76*cos(j*pi/32))*factor,-.62,z+1.76*sin(j*pi/32)*factor)
+            q.face((len(q.v),len(q.v)+1,len(q.v)+2),'Badge')
+            q.v.extend([(-19*factor,-.62,z),pt(i),pt(i+1)])
+        q.box(-19*factor,-.3,z-.42,.81,.64,.84,'Ink')
+        plate=place(q,'LIN · '+side+' · 校徽底盘',p,theta,'LIN')
+        plate['building_id']='W1245445293'
+        q=Kit();idx={};uv=[]
+        for tri in source:
+            face=[]
+            for x,y in tri:
+                xx,zz=((-19+(x-33)*3.42/66,(y-33)*3.42/66) if x<75 else
+                       (2.5+(x-208.5)*38.3/243,(y-44)*5.62/44))
+                if (x,y) not in idx:
+                    idx[x,y]=len(q.v)
+                    q.v.append((xx*factor,-.695,z+zz*factor));uv.append((x/330,y/66))
+                face.append(idx[x,y])
+            if cross(*tri)<0:face.reverse()
+            q.face(face,'VI')
+        o=place(q,'LIN · '+side+' · 南京信息工程大学',p,theta,'LIN')
+        layer=o.data.uv_layers.new()
+        for i,loop in enumerate(o.data.loops):layer.data[i].uv=uv[loop.vertex_index]
+        o['building_id']='W1245445293';o['notice']='仅本地复原，公开分发前须核实授权'
+        o['elevation_side']=side
+        o.visible_shadow=False
+        # Backing plate follows the letter outlines. It remains behind the white face.
+        outline=Kit();points={}
+        for tri in read(L/'rim.json'):
+            face=[]
+            for xy in tri:
+                x,y=xy
+                if (x,y) not in points:
+                    points[x,y]=len(outline.v)
+                    outline.v.append(((2.5+(x-208.5)*38.3/243)*factor,-.616,z+(y-44)*5.62/44*factor))
+                face.append(points[x,y])
+            if cross(*tri)<0:face.reverse()
+            outline.face(face,'Ink')
+        border=place(outline,'LIN · '+side+' · 校名字背',p,theta,'LIN')
+        border['building_id']='W1245445293'
 
 def shops():
     # Container corner above the return shop, terrace on the south block.

@@ -1,72 +1,58 @@
-"""Shared forked trees. Radius is XY unit, total height is Z unit."""
+"""LOD extraction from the CC0 Kiln London plane GLB. No generated branches or leaves."""
+import bmesh,random
 from geometry import *
-import random
-def crown(species,near):
-    rng=random.Random(2034+species)
-    q=Kit();tau=2*pi
-    def stem(a,b,r,t,n=5):
-        v=Vector(b)-Vector(a)
-        rot=Vector((0,0,1)).rotation_difference(v)
-        start=len(q.v)
-        for p,w in [(a,r),(b,t)]:
-            for j in range(n):
-                q.v.append(tuple(Vector(p)+rot@Vector((w*cos(j*tau/n),w*sin(j*tau/n),0))))
-        for j in range(n):
-            u=start+j;w=start+(j+1)%n
-            q.face((u,w,w+n,u+n),'Bark')
-    stem((0,0,-.015),(.03,.04,.46),.067,.038,7)
-    for i in range(11):
-        a=i*2.4+rng.random()*.67
-        r=(.56 if i<7 else .32)*rng.uniform(.76,1.14)
-        z=.52+i*.034+rng.random()*.061
-        x,y=r*cos(a),r*sin(a)
-        mid=(x*.55,y*.55,z-.16)
-        stem((.015,.02,.29+.014*i),mid,.032,.017)
-        stem(mid,(x,y,z),.018,.006,4)
-        m='Bud'+str(species%3)+str(rng.choice([0,1,int(i>5)]))
-        # Stagger the lobes horizontally. Individual leaflet sprays only in the near mesh.
-        base=len(q.v);n=7 if near else 5
-        q.v.append((x,y,z-.13))
-        for j in range(n):
-            t=j*tau/n+a;w=rng.uniform(.18,.295) if near else rng.uniform(.29,.52)
-            q.v.append((x+w*cos(t),y+w*sin(t),z+rng.uniform(-.052,.066)))
-        q.v.append((x*.92,y*.92,z+.141))
-        for j in range(n):
-            u=base+1+j;v=base+1+(j+1)%n
-            q.face((base,v,u),m);q.face((base+n+1,u,v),m)
-        if near:
-            for j in range(23):
-                t=j*2.4+a
-                w=rng.uniform(.17,.43)
-                p=Vector((x+w*cos(t),y+w*sin(t),z+rng.uniform(-.078,.108)))
-                if j<8:stem(mid,p,.009,.003,3)
-                for h in range(12):
-                    t+=2.4
-                    d=Vector((.138*cos(t),.138*sin(t),rng.uniform(-.052,.076)))
-                    l=Vector((-.041*sin(t),.041*cos(t),.017))
-                    k=len(q.v)
-                    q.v.extend([tuple(v)for v in (p,p+d*.57-l,p+d,p+d*.57+l)])
-                    q.face((k,k+1,k+2,k+3),'Bud'+str(species%3)+str(h%2))
-    me=bpy.data.meshes.new('Canopy %d %s'%(species,'near' if near else 'far'))
-    me.from_pydata(q.v,[],q.f)
-    mats=list(dict.fromkeys(q.m))
-    for m in mats:me.materials.append(M[m])
-    me.polygons.foreach_set('material_index',[mats.index(m) for m in q.m])
-    for p in me.polygons:p.use_smooth=True
-    me.update()
+def extract(source,near):
+    trunk=source['Trunk']
+    o=trunk.copy();o.data=trunk.data.copy();S.collection.objects.link(o)
+    mod=o.modifiers.new('Simplify source bark','DECIMATE')
+    mod.ratio=.34 if near else .034
+    deps=bpy.context.evaluated_depsgraph_get()
+    me=bpy.data.meshes.new_from_object(o.evaluated_get(deps))
+    bpy.data.objects.remove(o,do_unlink=True)
+    bm=bmesh.new();bm.from_mesh(me)
+    me.materials.append(source['leaves_0'].data.materials[0])
+    uv=bm.loops.layers.uv.verify()
+    # Source GLB stores two UV triangles per leaf card. Keep deterministic subsets.
+    rng=random.Random(114)
+    for name in ['leaves_0','leaves_1']:
+        data=source[name].data
+        for start in range(0,len(data.vertices),4):
+            if rng.random()>(.44 if near else .035):continue
+            ids=[start+i for i in (0,1,3,2)]
+            pts=[data.vertices[i].co for i in ids]
+            center=sum(pts,Vector())/4
+            f=bm.faces.new([bm.verts.new(center+(v-center)*(1.47 if near else 4.7))for v in pts])
+            f.material_index=1
+            idx=start//4*6
+            for loop,j in zip(f.loops,[0,1,2,5]):loop[uv].uv=data.uv_layers.active.data[idx+j].uv
+    for v in bm.verts:
+        v.co.x/=3.05;v.co.y/=3.05;v.co.z/=7.47
+    bm.normal_update();bm.to_mesh(me);bm.free();me.update()
+    me.name='Kiln · London plane · '+('near' if near else 'far')
     return me
-def plant():
+
+def plant(avenue):
     global trees,meshes
-    meshes={(i,d):crown(i,d)for i in range(6) for d in (False,True)}
+    prev=set(S.objects)
+    bpy.ops.import_scene.gltf(filepath=str(R/'assets/west/tree-plane.glb'))
+    imported={o.name:o for o in S.objects if o not in prev}
+    meshes={d:extract(imported,d) for d in [True,False]}
+    for o in imported.values():bpy.data.objects.remove(o,do_unlink=True)
+    for name,color in [('PlaneLeaf',(.067,.165,.05,1)),('PlaneBark',(.26,.20,.14,1))]:
+        bpy.data.materials[name].diffuse_color=color
     trees=[]
     for o in S.objects:
         if not o.users_collection or not o.users_collection[0].name.startswith('052 · T') or o.hide_render:continue
-        i=int(o.name[1:5])%6
-        o['species_variant']=i;trees.append((o,i))
+        o['species_variant']='Kiln London plane · visual proxy'
+        o['asset_source']='https://kilnstudio.tools/gallery/holodeck/tree-plane/'
+        o['species_verified']=False
+        if o.name in avenue:
+            o.scale.x*=1.38;o.scale.y*=1.38
+            o['crown_reference']='real.png · estimated'
+        trees.append(o)
     lod()
     return len(trees)
 def lod(eye=None):
-    for o,i in trees:
-        near=dist(o.location,eye)<47 if eye else min(dist(o.location.xy,p) for p in [(-837,-190),(-745,28),(-853,7)])<26
-        o.data=meshes[i,near]
-
+    for o in trees:
+        near=dist(o.location,eye)<61 if eye else min(dist(o.location.xy,p) for p in [(-837,-190),(-745,28),(-853,7)])<23
+        o.data=meshes[near]

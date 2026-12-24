@@ -29,7 +29,34 @@ def surface(name,hexcode,r=.68,metal=0,grain=0,tiles=False):
     link(noise.outputs['Fac'],bump.inputs['Height']);link(bump.outputs[0],bs.inputs['Normal'])
     for i,node in enumerate(n):
         if node.type not in ('BSDF_PRINCIPLED','OUTPUT_MATERIAL'):node.location=(-990+185*(i-2),-330*(node==bump))
+def street_material(key,source,meters):
+    surface(key,'666569' if 'asphalt' in key else 'b1aba4')
+    mat=M[key];tree=mat.node_tree;n=tree.nodes;link=tree.links.new
+    bs=next(i for i in n if i.type=='BSDF_PRINCIPLED')
+    coord=n.new('ShaderNodeTexCoord');scale=n.new('ShaderNodeVectorMath')
+    scale.operation='SCALE';scale.inputs['Scale'].default_value=1/meters
+    link(coord.outputs['Object'],scale.inputs[0])
+    coord.location=(-1150,0);scale.location=(-950,0)
+    for suffix,socket in [('diff','Base Color'),('rough','Roughness')]:
+        tex=n.new('ShaderNodeTexImage')
+        tex.image=bpy.data.images.load(str(R/'assets/west'/f'{source}_{suffix}_1k.jpg'))
+        tex.image.pack();link(scale.outputs[0],tex.inputs[0])
+        tex.location=(-710,0 if suffix=='diff' else -360)
+        if suffix=='rough':tex.image.colorspace_settings.name='Non-Color'
+        if suffix=='diff':
+            grade=n.new('ShaderNodeHueSaturation')
+            grade.inputs['Saturation'].default_value=.26
+            grade.inputs['Value'].default_value=.87 if 'asphalt' in key else 1.24
+            grade.location=(-415,82)
+            link(tex.outputs[0],grade.inputs['Color']);link(grade.outputs[0],bs.inputs[socket])
+        else:link(tex.outputs[0],bs.inputs[socket])
+
 def lighting():
+    street_material('West asphalt','asphalt_01',2.8)
+    street_material('West pavement','pavement_01',3.1)
+    for key,color in dict(Basket='527580',Paint='ad605f',Volley='404f55',VolleyRim='515361',
+                          Tennis='927879',TennisSide='816977',TennisRim='989398',Chalk='d4cbbe').items():
+        surface(key,color,.83)
     for name,color in dict(Motor='252b33',Taxi='ffb208',Steel='92999c',Badge='1354a5',Glass='456478',
                           BlueGlass='336082',Rail='626464',Ink='28343b').items():
         surface(name,color,.23,.42 if 'Glass' in name else .56)

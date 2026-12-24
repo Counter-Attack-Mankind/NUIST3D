@@ -58,6 +58,8 @@ def build():
     for k,m,z,pts in d['rows']:raw[k,m,z].append(clean(Polygon(pts)))
     groups={key:merge(gs) for key,gs in raw.items()}
     before=overlap(list(groups.values()))
+    from courts import repaint
+    repaint(groups,read('data/campus/environment.json')['sports'])
     solids=merge(clean(Polygon(p)) for p in d['solid'])
     steps=merge(stairs(i)for i in [0,1])
     obstacles=merge([solids,steps])
@@ -122,11 +124,30 @@ def build():
     after=overlap(list(final.values()))
     conn=merge([final[walk],final[main]])
     access=[round(stairs(i).boundary.intersection(final[walk].buffer(.015)).length,2) for i in [0,1]]
-    qa=dict(before_pair_m2=before,after_pair_m2=after,wy_solid_m2=round(final[walk].intersection(obstacles).area,5),
+    qa=dict(avenue_trees=[k for k,x,y,r,h in d['trees'] if -312<y<-105 and 5<avenue.distance(Point(x,y))<10],
+            before_pair_m2=before,after_pair_m2=after,wy_solid_m2=round(final[walk].intersection(obstacles).area,5),
             wy_access_m=access,through=any(g.distance(stairs(0))<.03 and g.intersection(roads).area>50 for g in get_parts(conn.buffer(.003))),
             terrace_grass_m2=round(final['CC green','052 Turf',.075].area,1),verge_m2=round(verge.area,1),road_m2=round(roads.area,1),trunks_on_avenues=[k for k,x,y,*_ in d['trees']if roads.covers(Point(x,y))],
             consumed=sorted(set(x[0] for x in raw)-set(per_id)),layers=len(final))
     print(qa,flush=True)
+    if (L/'logo.png').exists():
+        from PIL import Image
+        # Trace the official alpha, so both the solid viewport and renders carry the inscription.
+        alpha=Image.open(L/'logo.png').getchannel('A')
+        strips=[]
+        for y in range(66):
+            start=None
+            for x in range(331):
+                on=x<330 and (x<66 or (x>=87 and y<44)) and alpha.getpixel((x,y))>=95
+                if on and start is None:start=x
+                if not on and start is not None:
+                    strips.append(box(start,65-y,x,66-y));start=None
+        logo=union_all(strips).buffer(.34,quad_segs=2).buffer(-.33,quad_segs=2).simplify(.29)
+        triangles=[list(t.exterior.coords)[:3] for t in get_parts(constrained_delaunay_triangles(logo))]
+        (L/'mark.json').write_text(json.dumps(triangles))
+        rim=logo.intersection(box(86,20,331,67)).buffer(.71,quad_segs=2).simplify(.22)
+        edges=[list(t.exterior.coords)[:3] for t in get_parts(constrained_delaunay_triangles(rim))]
+        (L/'rim.json').write_text(json.dumps(edges))
     (L/'surface.json').write_text(json.dumps([sorted(set(x[0] for x in raw)),out,qa],ensure_ascii=False),encoding='utf8')
 cfg=read('data/west/corrections.json')
 if __name__=='__main__':build()

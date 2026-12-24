@@ -1,0 +1,47 @@
+{
+  "epoch": "2024–2025",
+  "source_images": [
+    "gym.png",
+    "real.png"
+  ],
+  "evidence": "用户提供的斜视及俯视图，采集日期与比例尺未核定。",
+  "trees": {
+    "species_verified": false,
+    "model": "Kiln London plane GLB",
+    "source": "https://kilnstudio.tools/gallery/holodeck/tree-plane/",
+    "crown_factor": 1.38,
+    "scope": "R682188149_0 运动场段 39 株"
+  },
+  "south": {
+    "building": "W1245445293",
+    "source": "用户确认双面校标，放样估算",
+    "scale": 0.86
+  },
+  "court_samples_srgb": {
+    "basket": [
+      96,
+      119,
+      129
+    ],
+    "key": [
+      166,
+      103,
+      105
+    ],
+    "volley": [
+      74,
+      87,
+      98
+    ],
+    "tennis": [
+      140,
+      121,
+      128
+    ],
+    "south": [
+      129,
+      111,
+      123
+    ]
+  }
+}

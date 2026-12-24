@@ -1,4 +1,45 @@
 {
+  "avenue_trees": [
+    "T0045",
+    "T0046",
+    "T0047",
+    "T0048",
+    "T0049",
+    "T0050",
+    "T0051",
+    "T0052",
+    "T0053",
+    "T0056",
+    "T0057",
+    "T0058",
+    "T0061",
+    "T0062",
+    "T0063",
+    "T0075",
+    "T0076",
+    "T0077",
+    "T0078",
+    "T0079",
+    "T0080",
+    "T0081",
+    "T0082",
+    "T0083",
+    "T0084",
+    "T0085",
+    "T0086",
+    "T0087",
+    "T0088",
+    "T0089",
+    "T0090",
+    "T0091",
+    "T0092",
+    "T0093",
+    "T0094",
+    "T0095",
+    "T0578",
+    "T0579",
+    "T0942"
+  ],
   "before_pair_m2": 3090847.7606,
   "after_pair_m2": 0.0,
   "wy_solid_m2": 0.0,
@@ -17,7 +58,7 @@
     "R971602090_0 service",
     "R971606043_0 service"
   ],
-  "layers": 306,
+  "layers": 307,
   "duplicate_faces": 1175,
   "other_entrances_unconfirmed": [
     "WY11-12-stairs",
@@ -40,28 +81,37 @@
     "unique_faces": 463175
   },
   "after": {
-    "objects": 3182,
-    "unique": 718,
-    "instances": 2464,
-    "faces": 951025,
-    "unique_faces": 534089
+    "objects": 3186,
+    "unique": 712,
+    "instances": 2474,
+    "faces": 1235865,
+    "unique_faces": 524100
   },
   "seconds": {
-    "campus": 5.98,
-    "West": 0.64,
-    "street": 0.56,
+    "campus": 5.45,
+    "West": 0.63,
+    "street": 0.68,
     "square": 0.5,
-    "linjiang": 0.49,
-    "wy-east": 0.5,
-    "wy-west": 0.51,
-    "avenue": 0.53,
-    "avenue-cycles": 2.92
+    "linjiang": 0.51,
+    "linjiang-south": 0.56,
+    "courts": 0.56,
+    "canopy": 0.76,
+    "wy-east": 0.58,
+    "wy-west": 0.54,
+    "avenue": 0.71,
+    "avenue-cycles": 3.15
   },
-  "previous_seconds": 2.74,
+  "previous_seconds": 2.67,
   "reopen": {
     "packed": [
+      "asphalt_01_diff_1k.jpg",
+      "asphalt_01_rough_1k.jpg",
       "forest.exr",
-      "logo.png"
+      "logo.png",
+      "pavement_01_diff_1k.jpg",
+      "pavement_01_rough_1k.jpg",
+      "PlaneBarkMottle",
+      "PlaneLeafClusters"
     ],
     "invalid": [],
     "degenerate": {},
@@ -69,6 +119,6 @@
   },
   "source": "e9b6aff2ffe2cf195adb017356e9acc9dfe2cc50",
   "source_bytes": 8567352,
-  "bytes": 11700378,
-  "sha256": "6bfcc2d7f197d7250461a10aad7648c31e30bdc4da69cec164fe020a5e6a10c0"
+  "bytes": 13251677,
+  "sha256": "489192db9f1204fa328b52014300596536dc12f6a92495ce5a684ed5844a342d"
 }

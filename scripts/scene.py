@@ -77,6 +77,11 @@ def retile():
             bm.to_mesh(obj.data)
         bm.free()
         if name=='Avenue beds':west.shrubs(obj)
+        if name=='West avenues' or name.startswith(('PATH-','WY-WALK','South-entry','CC terrace')):
+            obj.data.materials[0]=M['West asphalt' if name=='West avenues' else 'West pavement']
+        elif name.startswith('R') and all(v.co.x< -560 for v in obj.data.vertices):
+            for i,m in enumerate(obj.data.materials):
+                if m.name in ('Road','Walk'):obj.data.materials[i]=M['West asphalt' if m.name=='Road' else 'West pavement']
         if o:
             for k in o.keys():obj[k]=o[k]
             bpy.data.objects.remove(o,do_unlink=True)
@@ -124,7 +129,7 @@ def build():
     west.statue()
     if '--unbranded' not in sys.argv:west.lin()
     qa['other_entrances_unconfirmed']=west.entrance()
-    qa['trees']=foliage.plant()
+    qa['trees']=foliage.plant(set(qa['avenue_trees']))
     display()
     S['notice']='2024–2025 西苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
     S['branding']='local reference only' if '--unbranded' not in sys.argv else 'omitted'
@@ -139,6 +144,9 @@ def build():
     shot('street',(*frame((-837,-190),29.3,24,-16),2.47),(*frame((-837,-190),29.3,7,-11),3.22))
     shot('square',(*frame((-837,-190),29.3,-1,-11),1.7),(*frame((-837,-190),29.3,-1,7),3.35))
     shot('linjiang',(-698,-217,35),(-653,-274,59))
+    shot('linjiang-south',(-598,-356,39),(-641,-294,60))
+    shot('courts',(-1019,-484,338),(-872,-224,0),278)
+    shot('canopy',(-792,-232,1.78),(-813,-173,5.3))
     shot('wy-east',(-730,29.1,1.74),(-741,28.6,2.65))
     shot('wy-west',(-759,28,1.74),(-747,28.4,2.65))
     road=((-856.7,4,1.86),(-861,43,3.48))
