@@ -1,5 +1,9 @@
 # NUIST3D · 南京本部 2024–2025
 
+[环境第二批 · 群英河、聚贤桥与 25 条飞行回归](data/environment/water.md)
+
+[环境第一批 · 东苑道路、实景依据与 19 条飞行回归](data/environment/README.md)
+
 [第四阶段 · 图书馆南广场、碰撞与工作流](STAGE4.md) · [当前审查](data/verification-current.json) · [网页运行](web/README.md)
 
 [全校外围墙平面图](data/perimeter/perimeter.svg) · [最新鸟瞰](renders/campus-edge.png) · [气象谷门岗和运动场](renders/gate-courts.png) · [文德楼西侧银杏](renders/ginkgo.png) · [花坛](renders/flowers.png) · [标线](renders/road-lines.png) · [本轮验收](data/perimeter/REPORT.md)

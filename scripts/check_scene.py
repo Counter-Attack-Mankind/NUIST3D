@@ -5,12 +5,13 @@ from mathutils import Vector
 root=Path(__file__).resolve().parents[1]
 s=bpy.context.scene
 published=Path(bpy.data.filepath).resolve()==root/'NUIST.blend'
-qa=json.loads((root/('data/verification.json' if published else '.work/result.json')).read_bytes())
-if published:
+candidate=s.get('road_patch')=='env1' and not published
+qa=json.loads((root/('data/verification.json' if published or candidate else '.work/result.json')).read_bytes())
+if published or candidate:
     import hashlib
     sha=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
     if sha!=qa['sha256']:
-        current=json.loads((root/'data/verification-current.json').read_bytes())
+        current=json.loads((root/('data/verification-environment.json' if candidate else 'data/verification-current.json')).read_bytes())
         assert sha==current['sha256'], 'Unknown saved scene, run audit_current.py after export'
         qa['after']=current['after']
 os=[o for o in s.objects if o.type=='MESH' and not o.hide_render]
@@ -107,7 +108,7 @@ if 'relief' in qa:
         tests[name]=dict(samples=samples,under_deck=len(spans),min_clear_m=round(min(spans),3))
     qa['relief']['tested']=tests
     print('Crossings',tests)
-if not published:(root/'.work/reopened.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
+if not published and not candidate:(root/'.work/reopened.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
 assert not invalid and not zero
 if 'landmarks' in qa:
     report=qa['landmarks']

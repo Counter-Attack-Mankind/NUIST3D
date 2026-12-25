@@ -1,7 +1,9 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {mkdirSync} from 'node:fs'
-const dir='../.work/stage4/'+(process.argv[2]||'after')
+const ground=process.argv.includes('--ground')
+const water=process.argv.includes('--water')
+const dir=(water?'../.work/river/':ground?'../.work/env1/':'../.work/stage4/')+(process.argv[2]||'after')
 mkdirSync(dir,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist']})
 try{
@@ -13,7 +15,30 @@ try{
  await p.waitForSelector('#start:enabled',{timeout:60000})
  await p.click('#start')
  await p.waitForSelector('main',{state:'hidden'})
- for(const [name,...pose] of [['high',-247,90,110,0,-.65],['low',-246,5,59,.08,-.1],['ding',-246.4,1.65,49.2,.14,-.04],['auto',-425,2,6,1.724,0]]){
+ const groundViews=process.argv.includes('--pan')?[['pan',333,1.78,-189,-.405,-.29]]:[
+  ['met',599.196,-8.227,-145.949,.14544,.16],
+  ['low',600.79,-5.927,-135.065,.14544,-.16],
+  ['entry',603.109,5,-119.234,.14544,-.18],
+  ['high',597,60,-90,.14544,-.82],
+  ['west',-814,1.724,-112,0,-.35],
+  ['central',244.73,1.73,2,.0764,-.1],
+  ['wen',514,-8.283,-96,1.72,.04]
+ ]
+ const riverViews=[
+  ['summit',623.41,-5.628,-407.45,-2.88,-.15],
+  ['bridge',628,-6,-390,.27,-.12],
+  ['trail',644,-8.27,-390,-2.87,-.16],
+  ['westTrail',621.88,-8.27,-351,.265,-.14],
+  ['bank',630,-8.32,-382,-2.87,-.19],
+  ['deck',646,5,-348,-2.87,-.68],
+  ['canal',603,60,-456,-2.87,-.82],
+  ['pond',-285,5,-136,0,-.32],
+  ['pool',130,5,-242,0,-.33],
+  ['lake',-600,30,380,0,-.63],
+  ['lakeClose',-549.9,9,349,0,-.58],
+  ['stream',-521,25,0,0,-.6]
+ ]
+ for(const [name,...pose] of water?riverViews:ground?groundViews:[['high',-247,90,110,0,-.65],['low',-246,5,59,.08,-.1],['ding',-246.4,1.65,49.2,.14,-.04],['auto',-425,2,6,1.724,0]]){
   await p.evaluate(([x,y,z,yaw,pitch])=>{flight.reset();flight.p.set(x,y,z);Object.assign(flight,{yaw,pitch})},pose)
   await p.waitForTimeout(950)
   console.log(name,await p.evaluate(async()=>{

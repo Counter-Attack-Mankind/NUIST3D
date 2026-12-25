@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Sky} from 'three/addons/objects/Sky.js'
 import {cfg,Flight} from './flight'
+import {waterTime} from './water'
 
 export function graphics(){
   const renderer=new T.WebGLRenderer({antialias:true})
@@ -63,6 +64,7 @@ export function graphics(){
   wire.frustumCulled=false
   scene.add(wire)
   function draw(f:Flight,third:boolean,dt:number){
+    waterTime.value+=dt
     wire.visible=f.debug
     if(f.debug&&center.distanceTo(f.p)>2){
       center.copy(f.p)

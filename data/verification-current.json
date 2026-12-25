@@ -1,45 +1,42 @@
 {
-  "sha256": "0c48db11e1a145b822fccbd3bfdb7c6764576988241c1fc640fd0a0c45a5ab94",
-  "bytes": 43900628,
+  "source": "NUIST.blend",
+  "sha256": "21c07916711c7e843908c7d6ab0fc9cc82aec75603ae32be72bd0bf2e6279d1a",
+  "bytes": 44240812,
   "blender": "5.3.1",
   "legacy": {
     "sha256": "9abd00e263ce8b9e5ff25c9512c3675a9e83ad05a50c735163d1a31116e31b12",
     "bytes": 42273287
   },
   "after": {
-    "objects": 5744,
-    "unique": 945,
+    "objects": 5754,
+    "unique": 955,
     "instances": 4799,
-    "faces": 13369198,
-    "unique_faces": 1805687,
-    "triangles": 16137605
+    "faces": 13377210,
+    "unique_faces": 1813699,
+    "triangles": 16148858
   },
-  "materials": 152,
+  "materials": 155,
   "packed": 26,
   "glb": {
-    "nodes": 5744,
-    "meshes": 945,
-    "materials": 148,
+    "nodes": 5754,
+    "meshes": 955,
+    "materials": 151,
     "images": 25
   },
   "assets": {
     "campus.glb": {
-      "bytes": 152865488,
-      "sha256": "cd7aca48da6975e486ae9dc78c2e7c5e29b53e0b5751420f87a1324ce17eec7d"
+      "bytes": 153997296,
+      "sha256": "0240bf59abb52b6b21d7d9e737f50edb95a4da6dd8378e25cc755e3fba5883fe"
     },
     "campus.json": {
-      "bytes": 43489,
-      "sha256": "16e98a110532c584c38cbb5051446a4344bca732db3931f804cdccc9d0b39fa3"
+      "bytes": 43940,
+      "sha256": "43e2b22ef4d338ff23c00b67ad164e360535df074011aac4035aba95c330d7e8"
     },
     "campus.bin": {
-      "bytes": 26304,
-      "sha256": "2300b937663c51a0c9f5b5f745883a7d0da8c865c3151805ec82ffd48b83b180"
+      "bytes": 26544,
+      "sha256": "acb1802b07f32c5bd1afeb0548f952428332052ef9d8a33222aec2e0e2f7fb65"
     }
   },
-  "colliders": 1096,
-  "projectionFallback": {
-    "West asphalt": 24,
-    "West pavement": 20,
-    "中苑 · 春草": 4
-  }
+  "colliders": 1106,
+  "projectionFallback": {}
 }

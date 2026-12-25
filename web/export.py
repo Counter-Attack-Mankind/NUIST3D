@@ -56,6 +56,11 @@ for m in bpy.data.materials:
     nodes = m.node_tree.nodes
     bs = next((n for n in nodes if n.type=='BSDF_PRINCIPLED'),None)
     if not bs: continue
+    # Keep glTF-ready PBR graphs, including normal, roughness, AO and metal maps.
+    # Only flatten legacy procedural graphs with no explicit UV-based PBR setup.
+    if m.get('gltf_ready') or (any(n.type=='TEX_IMAGE' for n in nodes)
+        and not any(n.type in {'TEX_COORD','TEX_NOISE','TEX_BRICK','BUMP','HUE_SAT'} for n in nodes)):
+        continue
     images = [n for n in nodes if n.type=='TEX_IMAGE' and n.image]
     links = m.node_tree.links
     for key in ('Base Color','Roughness','Normal','Alpha'):

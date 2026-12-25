@@ -1,5 +1,9 @@
 # NUIST3D · 校园漫游
 
+[环境第二批 · 群英河、聚贤桥与 25 条飞行回归](../data/environment/water.md)
+
+[环境第一批 · 东苑道路、实景依据与 19 条飞行回归](../data/environment/README.md)
+
 在 Windows PowerShell 中运行
 
 ```powershell

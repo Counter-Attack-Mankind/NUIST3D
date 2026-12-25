@@ -3,8 +3,10 @@ import bpy, hashlib, json, struct
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-source = root / 'NUIST.blend'
-assert Path(bpy.data.filepath).resolve() == source
+source = Path(bpy.data.filepath).resolve()
+candidate = source != root/'NUIST.blend'
+assert source.is_relative_to(root)
+target = root/('data/verification-environment.json' if candidate else 'data/verification-current.json')
 assets = root / 'web/public'
 
 
@@ -38,7 +40,7 @@ assert any('normalTexture' in m and m['name'].startswith('LIB-SOUTH · 04') for 
 missing = [doc['materials'][p['material']]['name'] for m in doc['meshes'] for p in m['primitives']
            if 'TEXCOORD_0' not in p['attributes'] and 'material' in p and
            'baseColorTexture' in doc['materials'][p['material']].get('pbrMetallicRoughness',{})]
-report = dict(sha256=index['source'],bytes=source.stat().st_size,blender=bpy.app.version_string,
+report = dict(source=source.relative_to(root).as_posix(),sha256=index['source'],bytes=source.stat().st_size,blender=bpy.app.version_string,
     legacy={k:legacy[k] for k in ('sha256','bytes')},
     after=dict(objects=len(objects),unique=len(meshes),instances=len(objects)-len(meshes),
                faces=sum(len(o.data.polygons) for o in objects),unique_faces=sum(len(m.polygons) for m in meshes),
@@ -47,5 +49,5 @@ report = dict(sha256=index['source'],bytes=source.stat().st_size,blender=bpy.app
     glb={k:len(doc[k]) for k in ['nodes','meshes','materials','images']},
     assets={p.name:dict(bytes=p.stat().st_size,sha256=digest(p)) for p in [glb,assets/'campus.json',assets/'campus.bin']},
     colliders=len(index['nodes']),projectionFallback={n:missing.count(n) for n in sorted(set(missing))})
-(root/'data/verification-current.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(report['after'], report['projectionFallback'])

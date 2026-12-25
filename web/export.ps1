@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
 $blender = if ($env:BLENDER) { $env:BLENDER } else { "E:/blender/blender.exe" }
-& $blender -b "$PSScriptRoot/../NUIST.blend" --python-exit-code 1 -P "$PSScriptRoot/export.py"
+$source = if ($env:NUIST_BLEND) { $env:NUIST_BLEND } else { "$PSScriptRoot/../NUIST.blend" }
+& $blender -b $source --python-exit-code 1 -P "$PSScriptRoot/export.py"
 exit $LASTEXITCODE

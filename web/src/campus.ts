@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {World} from './world'
+import {inlandWater} from './water'
 
 export async function campus(progress:(n:number)=>void){
   const base=import.meta.env.VITE_ASSET_BASE || import.meta.env.BASE_URL
@@ -28,6 +29,7 @@ export async function campus(progress:(n:number)=>void){
   root.traverse(o=>{
     if(!(o instanceof T.Mesh))return
     const m=o.material as T.MeshStandardMaterial
+    if(m.name==='Water')inlandWater(m)
     if(/leaves|Leaf|needles|blossom|叶片|校标/.test(m.name)){
       m.transparent=false;m.alphaTest=.42;m.side=T.DoubleSide;m.depthWrite=true
       if(m.name.includes('银杏'))m.color.setRGB(1.8,1,.24)
@@ -49,8 +51,11 @@ export async function campus(progress:(n:number)=>void){
         map.anisotropy=4
       }
     }
-    if(m.name.startsWith('LIB-SOUTH')){
-      for(const map of [m.map,m.normalMap])if(map)map.anisotropy=4
+    // Approximate the source's muted paving after Blender's HSV nodes are flattened.
+    if(m.name==='West asphalt')m.color.setRGB(.86,1,1.19)
+    if(m.name==='West pavement')m.color.setRGB(1.08,1.24,1.42)
+    if(/^(LIB-SOUTH|West asphalt|West pavement|中苑 · 春草)/.test(m.name)){
+      for(const map of [m.map,m.normalMap,m.roughnessMap])if(map)map.anisotropy=4
     }
     o.receiveShadow=true
     o.castShadow=!m.transparent

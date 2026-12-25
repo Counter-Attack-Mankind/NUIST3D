@@ -17,7 +17,13 @@ try{
    const east=v=>local(-254.866,-18.381,.12861,46.05,v)
    const gate=(v,u=0)=>local(244.734,-12.6,.0764,u,v)
    const bridge=u=>local(623.41,-407.45,.1571,u,0)
+   const met=v=>local(593.95276,-188.63971,.14543828,-1,v)
+   const wen=u=>local(458.456787,-86.760605,.164898708,u,0)
    const routes=[
+    ['盘城新街桥面',[333,-189],[326,-205],1.78],
+    ['气象楼前庭',met(-60),met(-27),-8.3],
+    ['文德楼入口',wen(62),wen(31),-8.3],
+    ['文园支路',[-814, -113],[-814,-125],1.7],
     ['老校门',gate(-9),gate(9),2],
     ['门柱',gate(-9,3.02),gate(9,3.02),2,'老校门'],
     ['自动化',auto(36),auto(8),2],
@@ -27,6 +33,12 @@ try{
     ['文畅',[379,-9.6],[406,1],-8],
     ['桥面拱起',bridge(-11),bridge(11),-8.3,'聚贤桥'],
     ['聚贤桥',bridge(-11),bridge(11),-6.4],
+    ['聚贤桥南栏',bridge(0),local(623.41,-407.45,.1571,0,-3),-6.65,'聚贤桥 · 石栏与题名板'],
+    ['桥下既有实体',[625,-401],[623,-410],-9,'聚贤桥'],
+    ['群英河低飞',[628,-390],[637,-355],-9.15],
+    ['西岸护栏',[620,-390],[614,-390],-9.22,'西岸护栏'],
+    ['西岸步道',[613.3,-390],[618.7,-370],-8.3],
+    ['平台横索',[636,-333],[630,-333],-9.25,'平台'],
     ['赛场入口',[54,-77],[54,-94],4],
     ['东苑',[650,-100],[680,-100],-6],
     ['围墙',[1012,-263],[1030,-263],-9,'围墙'],
@@ -34,6 +46,28 @@ try{
     ['宿舍间',[-770,-45],[-770,22],3],
     ['方鼎',[-247,51],[-247,41],1.6,'LIB-SOUTH']
    ]
+   for(const [label,point,start,end] of [['气象楼',met,-61,-22.2],['文德楼',wen,26,63]]){
+     let maxStep=0,previous
+     for(let i=start;i<end;i+=.05){
+       const [x,z]=point(i)
+       const ground=f.world.ground(x,z,-8.9)
+       if(!Number.isFinite(ground)||ground< -10.01||ground> -9.89)
+         throw Error([label,i,ground].join(' '))
+       if(previous!==undefined)maxStep=Math.max(maxStep,Math.abs(previous-ground))
+       previous=ground
+     }
+     if(maxStep>.021)throw Error(label+' 接缝 '+maxStep)
+     const [x,z]=point((start+end)/2)
+     f.reset();f.p.set(x,-7,z);f.landing=true
+     for(let i=0;i<120;i++)f.update(1/60,new Set())
+     if(f.landing||Math.abs(f.altitude-.48)>.01)throw Error(label+' 降落失败')
+   }
+   for(const [x,z,height] of [[628,-390,-10.02],[623.41,-407.45,-7.328],[630.56,-333,-9.84]]){
+     if(Math.abs(f.world.ground(x,z)-height)>.005)throw Error('河桥地表 '+[x,z,f.world.ground(x,z)])
+     f.reset();f.p.set(x,height+3,z);f.landing=true
+     for(let i=0;i<120;i++)f.update(1/60,new Set())
+     if(f.landing||Math.abs(f.altitude-.48)>.01)throw Error('河桥降落 '+[x,z,f.altitude])
+   }
    return routes.map(([name,[x,z],[a,b],y,expect])=>{
      f.reset();f.p.set(x,y,z);f.yaw=Math.atan2(x-a,z-b)
      const length=Math.hypot(a-x,b-z),keys=new Set(['KeyW','ShiftLeft'])
