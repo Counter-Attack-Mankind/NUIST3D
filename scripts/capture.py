@@ -12,6 +12,14 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True)
  p=b.new_page(viewport=dict(width=3080,height=1660))
  base='https://map.nuist.edu.cn/'
+ if 'central' in sys.argv:
+    p.set_viewport_size(dict(width=2360,height=1380))
+    p.goto(base+'maps/index.html',wait_until='domcontentloaded')
+    p.wait_for_timeout(5200)
+    p.mouse.move(980,745)
+    p.mouse.wheel(0,-320)
+    p.wait_for_timeout(4400)
+    p.screenshot(path=out.parent/'central0.png')
  if 'sector' in sys.argv:
     p.set_viewport_size(dict(width=2360,height=1380))
     p.goto(base+'maps/index.html',wait_until='domcontentloaded')

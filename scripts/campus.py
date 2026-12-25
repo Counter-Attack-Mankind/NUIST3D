@@ -24,6 +24,7 @@ def main():
     p.add_argument('--source',type=Path,help='Original West candidate at e9b6aff')
     p.add_argument('--unbranded',action='store_true',help='Omit Linjiang VI')
     p.add_argument('--publish',action='store_true',help='Update the local root blend after verification')
+    p.add_argument('--central',action='store_true',help='Only render the Central clay review; preserve existing West images')
     args=p.parse_args()
     os.chdir(R);work.mkdir(exist_ok=True);(R/'renders/local').mkdir(exist_ok=True,parents=True)
     src=args.source or work/'source.blend'
@@ -42,7 +43,16 @@ def main():
         if digest(logo)!=LOGO:raise ValueError('Unexpected cached logo')
     def blender(path,script,*flags):
         subprocess.run([args.blender,'-b',path,'--python-exit-code','1','-P',R/'scripts'/script,'--',*flags],check=True)
+    if args.central:
+        reference=R/'backup/V3.blend'
+        refhash='489192db9f1204fa328b52014300596536dc12f6a92495ce5a684ed5844a342d'
+        if not reference.exists() or digest(reference)!=refhash:
+            reference=work/'central-reference.blend'
+            reference.write_bytes(subprocess.check_output(['git','show','3ddfafc38a8e9e5981df415f061bf0b4270424a9:NUIST.blend']))
+        if digest(reference)!=refhash:raise ValueError('Central reference mismatch')
+        blender(reference,'central_scene.py','central-before')
     mode=[] if args.publish else ['--preview']
+    if args.central:mode.append('--central')
     blender(src,'scene.py',*mode,'snapshot')
     subprocess.run([sys.executable,R/'scripts/surfaces.py'],check=True)
     candidate=work/'ready.blend'
@@ -50,9 +60,26 @@ def main():
     blender(candidate,'check_scene.py')
     qa=json.loads((work/'reopened.json').read_bytes())
     qa.update(source=BASE,source_bytes=src.stat().st_size,bytes=candidate.stat().st_size,sha256=digest(candidate))
-    if args.publish:publish(candidate)
+    if args.central:
+        blender(candidate,'central_scene.py','central-after')
+        from central_audit import run
+        run(work/'audit')
+        blender(candidate,'lakeside_views.py')
+        blender(candidate,'detail_views.py')
+        qa['before']=json.loads((work/'central-before.json').read_bytes())['stats']
+        qa['comparison']='3ddfafc / V3'
+        qa['comparison_bytes']=reference.stat().st_size
+    if args.publish:
+        publish(candidate)
+        if args.central:
+            for name in ['fengyun','farm','library','library-west','colleges','clock','auto','platform','wang']:
+                shutil.copy2(work/(name+'.png'),R/'renders'/(name+'.png'))
+            for name in ['central-before.png','central-after.png','ls-bin.png','ls-bridge.png','ls-garden.png','ls-stand.png','ls-apartments.png','ls-apt-sw.png','ls-apt-s.png']:
+                shutil.copy2(work/name,R/'renders'/name)
+            for name in ['buildings.csv','footprints.json','audit.json','overlay.svg']:
+                shutil.copy2(work/'audit'/name,R/'data/central'/name)
     path=R/'data/verification.json' if args.publish else work/'verification.json'
     path.write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
-    if args.publish:subprocess.run([sys.executable,R/'scripts/views.py'],check=True)
+    if args.publish and not args.central:subprocess.run([sys.executable,R/'scripts/views.py'],check=True)
     print('Verified',path,flush=True)
 if __name__=='__main__':main()

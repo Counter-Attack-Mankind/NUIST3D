@@ -1,0 +1,19 @@
+﻿<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>中苑一期 · 鸟瞰对比</title>
+<style>
+body{margin:1em auto;width:min(96vw,1080px);font:16px system-ui;color:#193343}
+main{position:relative}img{display:block;width:100%}#old{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+aside{position:absolute;top:0;bottom:0;left:50%;border-left:2px solid teal}
+nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+input{width:68%;accent-color:teal}a{color:teal}
+</style>
+<nav><strong>中苑一期 · 同机位鸟瞰</strong><a href="../data/central/overlay.svg">校图轮廓叠加</a></nav>
+<main><img src="central-after.png" alt="修正后"><img id="old" src="central-before.png" alt="修正前"><aside id="line"></aside></main>
+<nav>原版 V3<input aria-label="原版占比" type="range" value="50">修正后</nav>
+<script>
+document.querySelector("input").oninput=function(){
+document.querySelector("#old").style.clipPath="inset(0 "+(100-this.value)+"% 0 0)"
+document.querySelector("#line").style.left=this.value+"%"
+}
+</script></html>

@@ -102,6 +102,9 @@ def build():
             else:groups[key]=g.difference(cuts)
         if k.startswith('PATH-') or k=='WY-WALK':
             groups[key]=g.difference(roads).difference(obstacles.buffer(.004))
+    from central_ground import prepare,lakeside
+    central=prepare(groups)
+    central['lakeside']=lakeside(groups)
     def priority(key):
         k,m,z=key
         if m=='Trim':return .4
@@ -124,7 +127,7 @@ def build():
     after=overlap(list(final.values()))
     conn=merge([final[walk],final[main]])
     access=[round(stairs(i).boundary.intersection(final[walk].buffer(.015)).length,2) for i in [0,1]]
-    qa=dict(avenue_trees=[k for k,x,y,r,h in d['trees'] if -312<y<-105 and 5<avenue.distance(Point(x,y))<10],
+    qa=dict(central=central,avenue_trees=[k for k,x,y,r,h in d['trees'] if -312<y<-105 and 5<avenue.distance(Point(x,y))<10],
             before_pair_m2=before,after_pair_m2=after,wy_solid_m2=round(final[walk].intersection(obstacles).area,5),
             wy_access_m=access,through=any(g.distance(stairs(0))<.03 and g.intersection(roads).area>50 for g in get_parts(conn.buffer(.003))),
             terrace_grass_m2=round(final['CC green','052 Turf',.075].area,1),verge_m2=round(verge.area,1),road_m2=round(roads.area,1),trunks_on_avenues=[k for k,x,y,*_ in d['trees']if roads.covers(Point(x,y))],

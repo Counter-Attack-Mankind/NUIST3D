@@ -1,4 +1,4 @@
-import sys,os,time,collections
+﻿import sys,os,time,collections
 sys.path.insert(0,os.path.dirname(__file__))
 from geometry import *
 def stats():
@@ -7,7 +7,7 @@ def stats():
     return dict(objects=len(os),unique=len(meshes),instances=len(os)-len(meshes),
                 faces=sum(len(o.data.polygons) for o in os),unique_faces=sum(len(m.polygons) for m in meshes))
 def snapshot():
-    rows=[];trees=[];solid=[];tops=[]
+    rows=[];trees=[];solid=[];tops=[];library=[]
     for o in S.objects:
         if o.type!='MESH' or o.hide_render:continue
         key=o.users_collection[0].name
@@ -19,6 +19,10 @@ def snapshot():
         vs=[tuple(o.matrix_world@v.co) for v in o.data.vertices]
         if not vs: continue
         zmax=max(p[2] for p in vs)
+        if (o.get('id') or o.get('source_id'))=='W862952701':
+            for face in o.data.polygons:
+                if all(abs(vs[i][2])<.001 for i in face.vertices):
+                    library.append([vs[i][:2] for i in face.vertices])
         if plane and zmax>.17:continue
         if not plane and not key.startswith(('Buildings_West','053 · 宿舍','053 · 商业','053 · 教学','052 · W3','05 · W1','05 · W3','053 · 校园','052 · G')):continue
         for p in o.data.polygons:
@@ -32,7 +36,7 @@ def snapshot():
                 rows.append([o.name,o.data.materials[p.material_index].name,round(z,5),xy])
         if o.get('id')=='W1245445293':
             tops=[v for v in vs if v[2]>=65]
-    save(L/'input.json',dict(rows=rows,trees=trees,solid=solid,tops=tops))
+    save(L/'input.json',dict(rows=rows,trees=trees,solid=solid,tops=tops,library=library))
     save(L/'before.json',stats())
 def render(name,eye,target,width=0,engine='BLENDER_EEVEE'):
     cam=S.camera;cam.location=eye;cam.rotation_euler=(Vector(target)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
@@ -49,10 +53,13 @@ def render(name,eye,target,width=0,engine='BLENDER_EEVEE'):
 aerial=((20,-1660,2200),(20,0,0),2510)
 if sys.argv[-1]=='snapshot':
     snapshot()
-    save(L/'old-time.json',render('local/before',*aerial))
+    save(L/'old-time.json',None if "--central" in sys.argv else render('local/before',*aerial))
 
 
 def retile():
+    from lakeside import material
+    for i,tone in enumerate([(.16,.32,.047),(.24,.35,.059),(.38,.41,.085)]):
+        material('Crop'+str(i),tone)
     previous,rows,qa=read(L/'surface.json')
     groups=collections.defaultdict(list)
     for name,mat,z,v,f in rows:groups[name].append((mat,z,v,f))
@@ -126,17 +133,24 @@ def build():
     finish.lighting()
     west.shops()
     qa=retile();qa['duplicate_faces']=duplicates()
+    import central_scene
+    central_scene.apply()
+    import lakeside
+    lakeside.apply(qa['central']['lakeside'])
+    import campus_detail
+    campus_detail.apply()
     west.statue()
     if '--unbranded' not in sys.argv:west.lin()
     qa['other_entrances_unconfirmed']=west.entrance()
     qa['trees']=foliage.plant(set(qa['avenue_trees']))
     display()
-    S['notice']='2024–2025 西苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
+    S['notice']='2024–2025 西苑与中苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
     S['branding']='local reference only' if '--unbranded' not in sys.argv else 'omitted'
     S.render.use_persistent_data=False
     bpy.context.view_layer.update()
     timings={}
     def shot(k,*args):
+        if "--central" in sys.argv:return
         foliage.lod(args[0] if len(args)==2 or not args[2] else (0,0,2000))
         timings[k]=render(k,*args)
     shot('campus',*aerial)
@@ -161,6 +175,6 @@ def build():
     qa.update(before=read(L/'before.json'),after=stats(),seconds=timings,previous_seconds=read(L/'old-time.json'))
     bpy.ops.wm.save_as_mainfile(filepath=str(L/'ready.blend'),compress=True)
     save(L/'result.json',qa)
-if 'build' in sys.argv:
+if __name__=='__main__' and 'build' in sys.argv:
     import west
     build()

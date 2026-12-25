@@ -1,5 +1,13 @@
 # NUIST3D · 南京本部 2024–2025
 
+[风云赛场](renders/fengyun.png) · [气象观测与农田](renders/farm.png) · [图书馆](renders/library.png) · [学科楼群](renders/colleges.png) · [自动化学院通道](renders/auto.png) · [逸夫楼钟楼](renders/clock.png)
+
+本地重建中苑楼名使用 Windows 黑体 `C:/Windows/Fonts/simhei.ttf`，生成后保留字形网格。参考截图留在本机，调整参数见 [campus_detail.json](data/central/campus_detail.json)。
+
+[中苑一期验收](data/central/REPORT.md) · [鸟瞰滑动对比](renders/central.html) · [逐栋尺寸及待核项](data/central/buildings.csv) · [标注补查](data/central/places.csv)
+
+通过 `python scripts/campus.py --central` 在 `.work` 重建并验证中苑，保留西苑效果图。追加 `--publish` 会备份并更新本地主工程。中苑增量以 `data/central` 为准，原始 `data/campus` 保持不变。
+
 [打开主工程](NUIST.blend) · [西苑复核记录](REPORT.md) · [量化验收](data/verification.json) · [人工修正](data/west/corrections.json)
 
 [球场](renders/courts.png) · [临江楼北面](renders/linjiang.png) · [南面](renders/linjiang-south.png) · [运动场旁行道树](renders/canopy.png)

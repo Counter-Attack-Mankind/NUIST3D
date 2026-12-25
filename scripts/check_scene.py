@@ -26,6 +26,13 @@ assert s.objects['香樟路 · 下层灌木']['clusters']>0
 ids=[o.get('id') for o in os if any(c.name.startswith('Buildings_') for c in o.users_collection)]
 ids=[k for k in ids if k]
 expected={x['id'] for x in json.loads((root/'data/campus/buildings.json').read_bytes()) if x['active']}
+if s.get('central_stage'):
+    if s.get('studio_split'):
+        expected.remove('W862959362')
+        expected.update(h['id'] for h in json.loads((root/'data/central/lakeside.json').read_bytes())['halls'])
+        assert len([o for o in os if o.get('site_id')=='W862959362'])==4
+        assert {o.get('apt_gate')for o in os if o.get('apt_gate')}=={'APT-298','APT-299'}
+    expected.update(x['id']for x in json.loads((root/'data/central/south.json').read_bytes())['buildings'])
 assert len(ids)==len(set(ids)) and set(ids)==expected, (set(ids)-expected,expected-set(ids))
 print('Building IDs',len(ids),'Shrub groups',s.objects['香樟路 · 下层灌木']['clusters'])
 assert len([o for o in os if o.get('species_variant') is not None])==qa['trees']
@@ -55,5 +62,17 @@ print('checked',len(os),packed,'invalid',invalid[:10],'zero',sum(zero.values()),
 qa['reopen']=dict(packed=packed,invalid=invalid,degenerate=zero,blender=bpy.app.version_string)
 if not published:(root/'.work/reopened.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
 assert not invalid and not zero
-
-
+if s.get('detail_basis'):
+    # Rays through the actual saved mesh and facade, at body and overhead heights.
+    from math import sin,cos,radians
+    o=next(x for x in os if x.get('id')=='W862959367')
+    deps=bpy.context.evaluated_depsgraph_get()
+    for z in [1,2,4.8]:
+        for y in [-1.94,0,1.94]:
+            start=o.matrix_world@Vector((10,y,z))
+            end=o.matrix_world@Vector((32,y,z))
+            ray=s.ray_cast(deps,start,(end-start).normalized(),distance=(end-start).length)
+            assert not ray[0],ray[4].name
+    field=s.objects['风云赛场 · 1057168413']
+    assert abs(max(v.co.z for v in field.data.vertices)-qa['central']['detail']['field_z'])<.001
+    print('Academic 3: nine clear rays. Fengyun elevation verified.')
