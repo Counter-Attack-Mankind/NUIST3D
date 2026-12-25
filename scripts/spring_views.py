@@ -47,8 +47,18 @@ eastern=[
  ('east-river',(728,318,-7),(167,-200,231),335),
  ('east-logo',(747,34,-9),(-11,-51,18),27),
  ('east-garden',(580,114,-2),(111,-215,144),212)]
+perimeter=[
+ ('flowers',(71.86,-19.39,.3),(4,-9,5),10),
+ ('gate-courts',(250,-17,1),(72,-120,92),101),
+ ('ginkgo',(404,91,-4),(-113,-105,94),188),
+ ('valley',(204,-76,5),(45,-293,309),395),
+ ('east-wall',(1008,298,-7),(118,-33,89),175),
+ ('west-wall',(-642,307,0),(30,99,64),129),
+ ('road-lines',(245,-5,1),(-40,-72,52),54),
+ ('campus-edge',(0,-50,-2),(0,-305,2250),2320),
+ ('east-woods',(914,179,-6),(21,-153,103),195)]
 if __name__=='__main__':
-    shots=eastern if "--east" in sys.argv else relief if '--relief' in sys.argv else public if '--public' in sys.argv else shots+public+relief+eastern
+    shots=perimeter if "--perimeter" in sys.argv else eastern if "--east" in sys.argv else relief if '--relief' in sys.argv else public if '--public' in sys.argv else shots+public+relief+eastern+perimeter
     cam=S.camera
     S.render.engine='CYCLES'
     prefs=bpy.context.preferences.addons['cycles'].preferences
@@ -64,7 +74,7 @@ if __name__=='__main__':
     S.render.film_transparent=False;S.render.use_compositing=False
     S.view_settings.exposure=.4;S.render.image_settings.file_format='PNG'
     for name,p,v,w in shots:
-        S.view_settings.exposure=-.28 if (name,p,v,w) in public+relief+eastern else .4
+        S.view_settings.exposure=-.28 if (name,p,v,w) in public+relief+eastern+perimeter else .4
         cam.data.type='ORTHO' if w else 'PERSP';cam.data.ortho_scale=w or 35
         cam.data.lens=29;cam.data.clip_start=.18
         cam.location=Vector(p)+Vector(v);cam.rotation_euler=(-Vector(v)).to_track_quat('-Z','Y').to_euler()

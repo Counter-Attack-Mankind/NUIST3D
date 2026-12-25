@@ -154,6 +154,8 @@ def build():
     qa['relief']=courtyards.apply()
     import east
     qa['east']=east.apply()
+    import perimeter
+    qa['perimeter']=perimeter.apply()
     display()
     S['notice']='2024–2025 西苑、中苑与东苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
     S['branding']='local reference only' if '--unbranded' not in sys.argv else 'omitted'

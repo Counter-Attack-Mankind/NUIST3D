@@ -109,6 +109,8 @@ def build():
     central_landscape.plan(groups)
     import east_ground
     east_ground.prepare(groups)
+    import perimeter_plan
+    perimeter_plan.courts(groups)
     def priority(key):
         k,m,z=key
         if m=='Trim':return .4
@@ -143,6 +145,7 @@ def build():
                 underside.append([bottom[j] for j in reversed(f)])
             faces.extend(underside)
         out.append([k,m,z,vertices,faces])
+    perimeter_plan.plan(final)
     after=overlap(list(final.values()))
     conn=merge([final[walk],final[main]])
     access=[round(stairs(i).boundary.intersection(final[walk].buffer(.015)).length,2) for i in [0,1]]

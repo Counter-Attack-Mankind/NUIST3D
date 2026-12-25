@@ -1,4 +1,4 @@
-﻿"""East hardscape and planted areas, projected in the original campus frame."""
+"""East hardscape and planted areas, projected in the original campus frame."""
 from central_ground import *
 from shapely.geometry import box
 from campus_land import frame_poly
@@ -39,7 +39,7 @@ def prepare(groups):
     # Only assign proxies to open ground. Keep the existing lawn and road priorities.
     trees=[];rng=random.Random(1125)
     exclude=void.union(paved).union(red).buffer(1.35)
-    groves=[('银杏友谊林',Polygon([(506,39),(564,52),(562,136),(503,130),(489,83)]),58),
+    groves=[('文德楼东侧绿地',Polygon([(506,39),(564,52),(562,136),(503,130),(489,83)]),58),
             ('群英河东岸',Polygon([(637,397),(710,396),(761,267),(685,247)]),54),
             ('晖园',box(325,216,425,381),24),('硕园',box(511,243,608,422),24)]
     for title,g,num in groves:
@@ -52,4 +52,3 @@ def prepare(groups):
             trees.append([round(x,2),round(y,2),title,round(rng.uniform(6.2,10.7),2)])
             num-=1
     write(L/'east.json',dict(trees=trees,walk_m2=round(paved.area,2)))
-

@@ -67,6 +67,8 @@ def main():
         run(work/'audit')
         from sections import plot
         plot(work/'audit'/'sections.svg')
+        from perimeter_plan import diagram
+        diagram(work/'audit'/'perimeter.svg')
         blender(candidate,'lakeside_views.py')
         blender(candidate,'detail_views.py')
         blender(candidate,'spring_views.py')
@@ -81,10 +83,12 @@ def main():
                          'old-gate','theatre','lizheng','centres','jijia','shangxian','changwang',
                          'mingde','oufang','mingyuan','beichen','nanqi','wenda','wenchang',
                          'wenda-road','wenchang-road','oufang-garden','changwang-door','shangxian-roof','mingde-stairs',
-                         'east-hoops','east-tech','east-bird','east-radar', 'east-halls', 'east-courts', 'east-street', 'east-hotel', 'east-wende', 'east-admin', 'east-bridge', 'east-overview', 'east-river', 'east-logo', 'east-garden']:
+                         'east-hoops','east-tech','east-bird','east-radar', 'east-halls', 'east-courts', 'east-street', 'east-hotel', 'east-wende', 'east-admin', 'east-bridge', 'east-overview', 'east-river', 'east-logo', 'east-garden',
+                         'flowers','gate-courts','ginkgo','valley','east-wall','west-wall','road-lines','campus-edge','east-woods']:
                 shutil.copy2(work/(name+'.png'),R/'renders'/(name+'.png'))
             for name in ['central-before.png','central-after.png','ls-bin.png','ls-bridge.png','ls-garden.png','ls-stand.png','ls-apartments.png','ls-apt-sw.png','ls-apt-s.png']:
                 shutil.copy2(work/name,R/'renders'/name)
+            shutil.copy2(work/'audit/perimeter.svg',R/'data/perimeter/perimeter.svg')
             for name in ['buildings.csv','footprints.json','audit.json','overlay.svg','sections.svg']:
                 shutil.copy2(work/'audit'/name,R/'data/central'/name)
     path=R/'data/verification.json' if args.publish else work/'verification.json'

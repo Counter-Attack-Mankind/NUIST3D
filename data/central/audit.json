@@ -7,11 +7,11 @@
   "unique_faces": 524100
  },
  "after": {
-  "objects": 4300,
-  "unique": 905,
-  "instances": 3395,
-  "faces": 9114269,
-  "unique_faces": 1526190
+  "objects": 5741,
+  "unique": 942,
+  "instances": 4799,
+  "faces": 13367128,
+  "unique_faces": 1803617
  },
  "retired_tree_instances": "Tree 0.845,Tree 0.846,Tree 1.842,Tree 1.843,Tree 1.844,Tree 1.841",
  "gate_before": [

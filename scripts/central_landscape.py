@@ -1,4 +1,4 @@
-﻿"""Local road offsets, campus tree filtering and map-derived planting zones."""
+"""Local road offsets, campus tree filtering and map-derived planting zones."""
 from central_ground import *
 from shapely import prepare as index
 from shapely.geometry import box
@@ -148,6 +148,9 @@ def plan(groups):
             if not keepout.covers(Point(u,v)):
                 retained.append(['','hazel-shrub' if i%2 else 'juniper-shrub',round(u,3),round(v,3),
                                  1.3,t,'藕舫园' if x<200 else '南气园'])
+    # The restored gate approach and fenced courts occupy some old proxy tree positions.
+    for t in retained[:]:
+        if 209<t[2]<287 and -45<t[3]<0:
+            if t[0]:retire.append(t[0])
+            retained.remove(t)
     write(L/'plant7.json',dict(plants=retained,retire=retire))
-
-

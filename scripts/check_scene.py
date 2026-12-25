@@ -167,3 +167,35 @@ if s.get('detail_basis'):
     field=s.objects['风云赛场 · 1057168413']
     assert abs(max(v.co.z for v in field.data.vertices)-qa['central']['detail']['field_z'])<.001
     print('Academic 3: nine clear rays. Fengyun elevation verified.')
+
+if qa.get('perimeter'):
+    from collections import Counter
+    report=qa['perimeter']
+    plan=json.loads((root/'data/perimeter/plan.json').read_bytes())
+    for region,record in report['routes'].items():
+        if region=='west_existing':
+            for i,run in enumerate(plan['west_existing']):
+                wall=s.objects[f'西苑围墙 {i:02d}']
+                vs=[wall.matrix_world@v.co for v in wall.data.vertices if (wall.matrix_world@v.co).z<-.25]
+                actual=[(vs[0]+vs[3]).xy/2]+[(vs[j+1]+vs[j+2]).xy/2 for j in range(0,len(vs),4)]
+                assert len(actual)==len(run) and all((a-Vector(b)).length<.002 for a,b in zip(actual,run))
+            continue
+        runs=[json.loads(o['route']) for o in os if o.get('wall_zone')==region]
+        lengths=sum(math.dist(a,b) for run in runs for a,b in zip(run,run[1:]))
+        assert abs(lengths-record['wall_m'])<.01
+        assert abs(lengths+sum(g[3] for g in plan['gates'][region])-record['path_m'])<.01
+        if region=='joint':
+            for p,key in zip((plan[region][0],plan[region][-1]),('00','02')):
+                wall=s.objects['西苑围墙 '+key]
+                assert min(((wall.matrix_world@v.co).xy-Vector(p)).length for v in wall.data.vertices)<.5
+    row=sorted((o for o in os if o.get('plant11')=='银杏'),key=lambda o:o.location.y)
+    assert len(row)>=27 and row[0].location.y<12 and row[-1].location.y>178
+    assert all((a.location-b.location).length<8.5 for a,b in zip(row,row[1:]))
+    assert sum(report['planting'].values())==sum(bool(o.get('plant11'))for o in os)
+    for k in ['匹克球场','蓝色轮滑场']:
+        net=s.objects[k+' · 绿色围网及入口']
+        assert {'Fence6','Wire6'}<={m.name for m in net.data.materials}
+        assert abs(sum(p.area for p in s.objects[k].data.polygons if p.normal.z>.99)-(660 if k=='匹克球场' else 572))<.1
+    assert len([o for o in os if o.name.startswith('匹克球 · ')])==3
+    assert all(s.objects['交通 · '+k].data.polygons for k in report['mark_m2'])
+    print('Perimeter lengths, West joins, sports surfaces, markings and ginkgo row verified.')

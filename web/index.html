@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>NUIST3D · 南京信息工程大学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182932;color:white;font:14px system-ui;overflow:hidden;font-variant-numeric:tabular-nums}
+canvas{display:block}header,footer,main{position:fixed;display:flex;align-items:center;gap:16px}
+header{inset:22px 3% auto}footer{bottom:24px;left:3%}b{font-size:21px;letter-spacing:1px}em{color:#80efd5;font-style:normal}
+section,button,main{background:#10222dda;backdrop-filter:blur(14px);border:1px solid #ffffff30;border-radius:12px;padding:12px 18px}
+button,select{font:inherit;color:white;cursor:pointer}button:hover{border-color:#80efd5}
+#brand{margin-right:auto}main{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,94vw);padding:28px;display:block}
+h1{font-size:24px;margin:0 0 14px}p{line-height:2;color:#ccdae2}label{display:flex;justify-content:space-between;margin:18px 0}
+select{background:#253e49}#start{width:100%;background:#80efd5;color:#123438;font-weight:bold}progress{width:100%;accent-color:#80efd5}
+[hidden]{display:none}#fps{color:#a9e8dc}#aim{position:fixed;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 3px #000}
+</style></head><body>
+<header><section id="brand"><b>NUIST<em>3D</em></b>　南京信息工程大学</section><button id="full">全屏</button><button id="pause">暂停</button></header>
+<div id="aim"></div>
+<footer><section><span id="mode">无人机</span>　 <b id="speed">0</b> m/s　 离地 <b id="height">—</b> m　 <span id="fps">— FPS</span></section></footer>
+<main><h1 id="title">正在载入校园</h1><progress max="1"></progress>
+<p>W A S D　水平飞行　 ·　 E / Q　升降<br>鼠标　环视　 ·　 滚轮　调速　 ·　 C　视角<br>Shift　加速　 ·　 Ctrl　慢飞　 ·　 空格　悬停<br>L　降落　 ·　 R　复位　 ·　 Esc　暂停</p>
+<label>画质<select id="quality"><option value=".72">节能</option><option value="1" selected>标准</option><option value="1.5">高清</option></select></label>
+<label>鼠标灵敏度<input id="sense" type="range" min=".25" max="2" step=".05" value="1"></label>
+<button disabled id="start">准备中</button></main>
+<script type="module" src="/src/main.ts"></script></body></html>

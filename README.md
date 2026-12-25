@@ -1,5 +1,9 @@
 # NUIST3D · 南京本部 2024–2025
 
+[全校外围墙平面图](data/perimeter/perimeter.svg) · [最新鸟瞰](renders/campus-edge.png) · [气象谷门岗和运动场](renders/gate-courts.png) · [文德楼西侧银杏](renders/ginkgo.png) · [花坛](renders/flowers.png) · [标线](renders/road-lines.png) · [本轮验收](data/perimeter/REPORT.md)
+
+围墙按中西苑合围、东苑独立处理。参数见 [plan.json](data/perimeter/plan.json)。场地裁剪与标线使用 [perimeter_plan.py](scripts/perimeter_plan.py)，Blender 构件由 [perimeter.py](scripts/perimeter.py) 生成。旧版局部效果图记录对应阶段，新围墙、树木和道路标线以本轮验收图及主工程为准。
+
 [东苑鸟瞰](renders/east-overview.png) · [气象楼雷达与校名](renders/east-radar.png) · [厚善园与北门](renders/east-halls.png) · [信大藕遇](renders/east-street.png) · [东苑篮球场](renders/east-courts.png) · [东苑校正与验收](data/east/REPORT.md)
 
 [文达下穿](renders/wenda.png) · [文达地面视角](renders/wenda-road.png) · [文畅下穿](renders/wenchang.png) · [文畅地面视角](renders/wenchang-road.png) · [两条通道纵断面](data/central/sections.svg)

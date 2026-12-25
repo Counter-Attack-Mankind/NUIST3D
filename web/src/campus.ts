@@ -1,0 +1,60 @@
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {World} from './flight'
+
+export async function campus(progress:(n:number)=>void){
+  const base=import.meta.env.VITE_ASSET_BASE || import.meta.env.BASE_URL
+  const url=(ext:string)=>base+'campus.'+ext+'?v='+(import.meta.env.VITE_ASSET_VERSION||'local')
+  const get=async(ext:string)=>{
+    const r=await fetch(url(ext))
+    if(!r.ok)throw Error(r.statusText)
+    return r
+  }
+  const [g,data,grid]=await Promise.all([
+    new GLTFLoader().loadAsync(url('glb'),e=>progress(e.total?e.loaded/e.total:0)),
+    get('json').then(r=>r.json()),get('bin').then(r=>r.arrayBuffer())
+  ])
+  const root=g.scene
+  root.updateMatrixWorld(true)
+  const buckets=new Map<string,T.Mesh[]>()
+  root.traverse(o=>{
+    if(!(o instanceof T.Mesh))return
+    const m=o.material as T.MeshStandardMaterial
+    if(/leaves|Leaf|needles|blossom|叶片|校标/.test(m.name)){
+      m.transparent=false;m.alphaTest=.42;m.side=T.DoubleSide;m.depthWrite=true
+      if(m.name.includes('银杏'))m.color.setRGB(1.8,1,.24)
+      if(m.name.includes('橙红'))m.color.setRGB(2,.55,.2)
+    }
+    // Blender object-coordinate textures need UVs for glTF rendering.
+    if(m.map && !o.geometry.getAttribute('uv')){
+      const pos=o.geometry.getAttribute('position')
+      const uv=new Float32Array(pos.count*2)
+      const point=new T.Vector3()
+      for(let i=0;i<pos.count;i++){
+        point.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
+        uv[i*2]=point.x/4
+        uv[i*2+1]=-point.z/4
+      }
+      o.geometry.setAttribute('uv',new T.BufferAttribute(uv,2))
+      for(const map of [m.map,m.roughnessMap])if(map){
+        map.wrapS=map.wrapT=T.RepeatWrapping
+        map.anisotropy=4
+      }
+    }
+    o.receiveShadow=true
+    o.castShadow=!m.transparent
+    const p=new T.Vector3().setFromMatrixPosition(o.matrixWorld)
+    const key=[o.geometry.uuid,m.uuid,Math.floor(p.x/120),Math.floor(p.z/120)].join('/')
+    if(!buckets.has(key))buckets.set(key,[])
+    buckets.get(key)!.push(o)
+  })
+  for(const group of buckets.values()){
+    if(group.length<2)continue
+    const first=group[0]
+    const mesh=new T.InstancedMesh(first.geometry,first.material,group.length)
+    mesh.castShadow=first.castShadow;mesh.receiveShadow=true
+    group.forEach((o,i)=>{mesh.setMatrixAt(i,o.matrixWorld);o.removeFromParent()})
+    root.add(mesh)
+  }
+  return {root,world:new World(data,new Int16Array(grid))}
+}

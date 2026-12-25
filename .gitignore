@@ -20,6 +20,7 @@ __pycache__/
 *.ply
 *.exe
 /renders/local/
+/renders/restore-check.png
 
 ~$*.docx
 *.blend@
@@ -41,3 +42,7 @@ __pycache__/
 /61b1ed5a119fb3db038d59cd0385810c.jpg
 /b45ce9d76a253e4229e28168e2218cbe.png
 /ref/*.png
+
+# Local package stores and dependencies
+.pnpm-store/
+node_modules/

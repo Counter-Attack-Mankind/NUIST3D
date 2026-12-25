@@ -190,7 +190,8 @@ def landmarks():
     for i in range(10):q.box(-1,-14.98,8.55+i*3.8,6.98,.13,.15,'slate')
     for x in [-3.2,-1,1.2]:q.box(x,-14.98,8.26,.1,.15,38,'azure')
     sign('NUIST',p,a,29.91,-4,44.55,2.4,'chalk',90)
-    sign('气象楼',p,a,-1,-23.03,8.52,1.58)
+    # Keep the manually positioned entrance lettering from backup/V12.
+    sign('气象楼',cfg['met_sign_xy'],a,0,0,cfg['met_sign_above_ground'],1.58)
     put(q,'气象楼 · 竖肋、蓝色中轴与校名支架',p,a)
     b=bs['W478391045'];p=b['centre'];a=b['angle_deg']-90
     q=Kit()
@@ -357,9 +358,16 @@ def scenery():
     sign('涂长望',(603.6,106.96),0,0,-1.31,1.04,.38,'brass')
     assets={o['plant_asset']:o.data for o in S.objects if o.get('plant_asset')}
     counts=collections.Counter()
+    row_axis=read(R/'data/perimeter/plan.json')['ginkgo']
     # Retain the existing avenue positions and heights, share normalized tree meshes.
     for o in S.objects:
         if not o.name.startswith('Tree ') or o.hide_render or o.get('species_variant') or o.location.x<260 or o.location.z>datum+.01:continue
+        x,y=o.location.xy
+        row=row_axis if 378<x<425 and 0<y<190 else []
+        if (1011<x<1025 and 265<y<320 or 738<x<791 and -16<y<0 or
+            any((Vector((x,y))-geometry.intersect_point_line(Vector((x,y)),Vector(a),Vector(b))[0]).length<3.7 and
+                0<=geometry.intersect_point_line(Vector((x,y)),Vector(a),Vector(b))[1]<=1 for a,b in seg(row))):
+            o.hide_render=o.hide_viewport=True;o['reason']='门区净空或银杏行列重复';continue
         h=o.dimensions.z
         kind='plane-tree' if o.location.x<700 else 'european-beech'
         o.data=assets[kind];o.scale=(.82*h,.82*h,h)
@@ -368,10 +376,9 @@ def scenery():
         # The East entrance apron extends beyond Wende's cadastral polygon.
         if 485<x<512 and 78<y<110:continue
         if title=='晖园' and x<340 and y<256:continue
-        kind='european-beech' if title=='银杏友谊林' or i%2 else 'plane-tree'
+        kind='european-beech' if title=='文德楼东侧绿地' or i%2 else 'plane-tree'
         o=bpy.data.objects.new(title+' · 阔叶代理',assets[kind])
         C['east'].objects.link(o);o.location=(x,y,datum-.07)
         o.scale=(h*.81,h*.81,h);o.rotation_euler.z=i*2.39
         o['east_tree']=kind;o['estimated']=True;counts[title]+=1
     return dict(counts)
-
