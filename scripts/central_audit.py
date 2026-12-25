@@ -44,6 +44,13 @@ def run(out):
     a,b=before['protected'],after['protected']
     for k in ['BIN-A · 滨江楼入口铺地','BIN · 滨江楼入口构件','West-lawn',*read(L/'surface.json')[2]['central']['lakeside']['clear']]:
         a.pop(k,None);b.pop(k,None)
+    changes=read(L/'result.json').get('east',{}).get('sites',{})
+    if changes:
+        allowed={r['id'] for r in read(R/'data/campus/buildings.json') if r['active'] and r['zone']=='East'}
+        assert len(changes)==19 and changes.keys()<=allowed
+        for name in list(a):
+            if name.split(' · ')[0] in changes or name.startswith('E-495 · '):
+                a.pop(name);b.pop(name)
     # Explicit logo-free builds omit the six previous Linjiang logo parts.
     missing={k for k in a if k not in b}
     assert not missing or (len(missing)==6 and all(k.startswith('LIN · ')for k in missing))

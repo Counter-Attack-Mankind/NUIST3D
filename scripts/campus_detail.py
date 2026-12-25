@@ -54,7 +54,7 @@ def library():
             q.box(s*(width/2+.21),-edge-d/2,-.1,.4,d,2.24,'Stone')
             q.beam((s*(width/2+.21),-edge-d,2.03),(s*(width/2+.21),-edge-d-3.06,.6),.36,'Stone')
         make(q,'图书馆 · '+side+'入口平台与台阶','lib',p,a+angle)
-    label('图书馆',p,a,0,-21.2,18.65,2.95,'lib')
+    label('图书馆',p,a,0,-21.2,19.5,2.95,'lib')
 def clock(q,x,y,z):
     start=len(q.v)
     q.round(0,0,0,2.12,.23,'Granite',n=36)

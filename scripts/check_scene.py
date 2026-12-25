@@ -60,6 +60,49 @@ for m in meshes:
     if n:zero[m.name]=n
 print('checked',len(os),packed,'invalid',invalid[:10],'zero',sum(zero.values()),list(zero.items())[:10])
 qa['reopen']=dict(packed=packed,invalid=invalid,degenerate=zero,blender=bpy.app.version_string)
+if 'relief' in qa:
+    cfg=json.loads((root/'data/central/relief.json').read_bytes())
+    assert abs(s.objects['楼名 · 图书馆'].location.z-19.5)<1e-4
+    for o in os:
+        if o.users_collection[0].name=='Buildings_East':
+            assert abs(o.matrix_world.translation.z-cfg['east'])<.001,(o.name,o.matrix_world.translation.z)
+    deps=bpy.context.evaluated_depsgraph_get()
+    def vertical(p,sign):
+        hit=s.ray_cast(deps,p,Vector((0,0,sign)),distance=6)
+        return (hit[1].z,hit[4].name) if hit[0] else (None,None)
+    tests={}
+    for name,data in cfg['crossings'].items():
+        rows=data['profile']
+        normals=[]
+        for a,b in zip(rows,rows[1:]):
+            n=Vector((a[1]-b[1],b[0]-a[0])).normalized()
+            normals.append(n)
+        edges=[normals[0]]
+        for a,b in zip(normals,normals[1:]):
+            n=(a+b)/2;edges.append(n/n.length_squared)
+        edges.append(normals[-1])
+        spans=[];samples=0;levels=[]
+        for i,(a,b) in enumerate(zip(rows,rows[1:])):
+            for j in range(24):
+                t=(j+.5)/24
+                x,y,z,w=[u+(v-u)*t for u,v in zip(a,b)]
+                n=edges[i].lerp(edges[i+1],t)
+                for f in [-.96,-.75,-.38,0,.38,.75,.96]:
+                    p=Vector((x+w*f*n.x,y+w*f*n.y,z+.8))
+                    bottom,road=vertical(p,-1);top,cover=vertical(p,1)
+                    assert road and road.startswith(name) and abs(bottom-z)<.23,(p,road,bottom,z)
+                    if f==0:levels.append(bottom)
+                    if cover and '盘城新街' in cover:
+                        spans.append(top-bottom)
+                        assert spans[-1]>=3.7,(name,spans[-1],p)
+                    elif cover:
+                        # A high tree canopy over an open approach is not the bridge soffit.
+                        assert top-bottom>=3.7 and (cover.startswith('Tree ') or s.objects[cover].get('plant_asset')),(cover,p)
+                    samples+=1
+        assert min(levels)<min(levels[0],levels[-1])-.8 and spans
+        tests[name]=dict(samples=samples,under_deck=len(spans),min_clear_m=round(min(spans),3))
+    qa['relief']['tested']=tests
+    print('Crossings',tests)
 if not published:(root/'.work/reopened.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
 assert not invalid and not zero
 if 'landmarks' in qa:
@@ -76,6 +119,30 @@ if 'landmarks' in qa:
             hit=s.ray_cast(deps,u,(v-u).normalized(),distance=(v-u).length)
             assert not hit[0],(x,z,hit[4].name)
     print('Central landmark heights and 15 gate rays verified.')
+if qa.get('east'):
+    updates={o['id']:o for o in os if o.get('east_detail')}
+    assert len(updates)==19 and updates.keys()==qa['east']['sites'].keys()
+    for b in json.loads((root/'data/campus/buildings.json').read_bytes()):
+        if b['id'] not in updates:continue
+        o=updates[b['id']]
+        pts=[(o.matrix_world@v.co).xy for v in o.data.vertices[:2*len(b['footprint'])]]
+        assert all(min((Vector(p)-v).length for v in pts)<.005 for p in b['footprint']),b['id']
+    assert len([o for o in os if o.get('court') and '篮架-' in o.name])==48
+    assert sum(o.name.endswith('篮球场 · 绿网与出入口') for o in os)==2
+    assert sum(bool(o.get('east_tree')) for o in os)==sum(qa['east']['trees'].values())
+    for o in os:
+        if '篮架-' in o.name:
+            foot=o.matrix_world@Vector((0,-1.78,0))
+            hit=s.ray_cast(deps,foot+Vector((.43,0,.82)),(0,0,-1),distance=1.2)
+            assert hit[0] and o['court'] in hit[4].name and abs(hit[1].z-foot.z)<.01,o.name
+    fences=[o for o in os if '绿网' in o.name and '出入口' in o.name]
+    assert len(fences)==3 and all({'Wire6','Fence6'}<={m.name for m in o.data.materials} for o in fences)
+    letters=sorted((o for o in os if o.name.startswith('楼名 · ') and 570<o.location.x<605 and o.location.z>35),key=lambda o:o.location.x)
+    assert ''.join(o.name.split(' · ')[1][0] for o in letters)=='南京信息工程大学'
+    for o in letters:
+        normal=o.matrix_world.to_3x3()@Vector((0,0,1))
+        assert not s.ray_cast(deps,o.location+normal*.04,normal,distance=10)[0]
+    print('East footprint anchors, eight radar letters, three fences and new hoop ground levels verified.')
 if qa.get('spring'):
     from collections import Counter
     trees=[o for o in os if o.get('plant_asset')]

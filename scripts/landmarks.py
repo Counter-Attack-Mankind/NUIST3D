@@ -133,22 +133,39 @@ def tower(q):
     for x in (-28,-15,-1):q.box(x,2,31.64,6.8,4,2.9,'grout')
     x=15.25
     q.box(x,0,32.94,5.1,5.1,10,'grout')
-    for s in (-1,1):q.box(x+s*2.55,0,33,.14,1.26,9.9,'indigo')
+    for s in (-1,1):
+        for j in range(6):
+            q.box(x+s*2.55,1.05,33.27+1.57*j,.14,1.18,1.07,'steelblue')
+        q.box(x+s*2.55,2.21,32.94,.28,.49,10,'stone')
     q.box(x,0,42.94,7.25,7.25,1.25,'stone')
     q.box(x,0,44.19,7,7,2.16,'midnight')
     q.box(x,0,46.35,7.4,7.4,.35,'grout')
-    q.round(x,0,46.7,1.15,4,'stone')
+    q.loft(rect(x,0,6.6,6.6),rect(x,0,4,4),46.7,1.96,'stone')
+    q.box(x,0,48.66,6.7,6.7,.35,'grout')
+    q.round(x,0,49.01,1.19,1.54,'grout')
+    for i in range(18):
+        t=2*pi*i/18
+        q.round(x+1.22*cos(t),1.22*sin(t),49.01,.073,1.38,'stone',n=6)
     for i in range(4):
-        a=pi*i*.5
-        q.beam((x,0,48.5),(x+6*cos(a),6*sin(a),48.5),.39,'grout')
-        q.beam((x+3*cos(a),3*sin(a),46.7),(x,0,49.6),.33,'chalk')
+        a=pi*i*.5+pi/4
+        u,v=x+5.96*cos(a),5.96*sin(a)
+        q.beam((x,0,48.82),(u,v,48.82),.61,'grout')
+        q.beam((x+2.3*cos(a),2.3*sin(a),46.7),(u,v,48.82),.31,'chalk')
+        q.round(u,v,49.1,.062,6.7,'brass',.022,n=8)
+        t=a+pi/2
+        q.guard((x+4.46*cos(a),4.46*sin(a),49.01),(x+4.46*cos(t),4.46*sin(t),49.01),.92,1.14,3)
     for j in range(12):
         a=-pi/2+j*pi/12;b=a+pi/12
         q.round(x,0,52.4+2.1*sin(a),max(.04,2.1*cos(a)),2.1*(sin(b)-sin(a)),'chalk',max(.04,2.1*cos(b)),20)
 
 def changwang(q):
     # Local X points north on this building. The arched glazing spans the east entrance.
-    q.box(-11.8,2.08,.06,50.85,42.1,19.44,'grout')
+    # Recess the east entrance below a glazed barrel vault.
+    q.prism([(-37.225,-18.97),(-17.4,-18.97),(-17.4,-11.1),(-1.32,-11.1),
+             (-1.32,-18.97),(13.625,-18.97),(13.625,23.13),(-37.225,23.13)],.06,19.44,'grout')
+    band(q,-9.36,-11.1,15.9,19.34,5,5,ratio=.81)
+    for s in [-1,1]:
+        q.box(-9.36+s*7.95,-15.1,.06,.29,7.9,19.44,'stone')
     block(q,29.4,-9,31.8,19.6,11.5,3,'grout',9)
     block(q,35.6,1.05,19.3,19.5,11.5,3,'grout',0,5)
     block(q,35.6,-4,19.3,29.5,16.1,1,'chalk',6,7,z=11.74)
@@ -160,7 +177,9 @@ def changwang(q):
     band(q,-11.8,23.13,50.5,19.4,5,14,angle=180)
     for j in range(5):
         z=3.86*j+.4
-        q.box(-11.8,2,z+3.25,51.16,42.55,.28,'azure')
+        for x,w in [(-27.38,19.84),(6.14,14.86)]:
+            q.box(x,-19.04,z+3.25,w,.32,.28,'azure')
+        q.box(-11.8,23.24,z+3.25,51.16,.32,.28,'azure')
         for i in range(23):
             y=-18.1+1.82*i;x=-37.32-max(0,1-((y-2)/7)**2)*1.62
             q.box((x-36.95)/2,y,z, -36.95-x,1.81,3.2,'grout')
@@ -173,9 +192,15 @@ def changwang(q):
             y=-17.9+j*2.35
             q.beam((x,y,ridge(x)),(t,y,ridge(t)),.13,'steelblue',2.32)
     for j in range(3):q.box(-10,2.2+j*1.5,19.52,16,1.4,.48,'brass')
-    lobby(q,-9.5,-19,10)
-    for x in [-15,-4]:q.box(x,-21.7,.04,.8,.8,6.5,'brass')
-    q.box(-9.5,-20.66,6.54,12.6,3.6,.33,'grout')
+    for i in range(13):
+        x=-17.4+1.34*i
+        q.box(x,-9.68,ridge(x),.074,18.8,.086,'titanium')
+    lobby(q,-9.5,-11.1,10)
+    for x in [-15,-4]:
+        q.box(x,-18.7,.06,.81,.81,6.5,'brass')
+        q.round(x,-18.7,6.56,.75,.52,'warm')
+        q.round(x,-18.7,7.08,.62,.47,'brass',.18)
+    q.box(-9.5,-16.32,5.6,12.6,6.6,.48,'grout')
 
 def mingde(q):
     block(q,-11,-5.5,19,15,23.3,6,'grout',5,4)
@@ -194,12 +219,27 @@ def mingde(q):
         q.box(length/2,-.06,.42,length,.22,26.5,'indigo')
         for j in range(8):q.box(length/2,-.23,.42+3.77*j,length,.28,.12,'azure')
         mount(q,i,u,degrees(atan2(v[1]-u[1],v[0]-u[0])))
+    # Two opposed flights per floor, with a half landing at the round end.
     for j in range(6):
         z=.06+3.88*j
-        q.box(25.29,-20,z,3.16,10,.32,'taupe')
-        q.round(25.29,-25,z,1.58,.32,'taupe')
-        q.box(26.68,-20,z+.32,.26,10,1,'warm')
-    for y in [-25,-15]:q.round(25.29,y,.06,.21,23.2,'warm')
+        q.box(25.62,-15.9,z,3.96,1.97,.2,'taupe')
+        q.box(25.62,-23.49,z+1.94,3.96,1.52,.2,'taupe')
+        ring=[(25.62+1.98*cos(t*pi/18),-24.23-1.98*sin(t*pi/18))for t in range(19)]
+        q.prism(ring,z+1.94,.2,'taupe')
+        q.strip(ring,.16,z+2.14,'warm')
+        for u,v in seg(ring):
+            q.beam((*u,z+3.12),(*v,z+3.12),.095,'brass')
+            q.round(*u,z+2.14,.036,.98,'taupe',n=6)
+        for s in [-1,1]:
+            x=25.62+s*.98
+            for i in range(12):
+                y=-16.87-(i+.5)*.49
+                q.box(x,y,z+.012+(i+1 if s<0 else 23-i)*1.94/12,1.95,.49,.19,'warm')
+            for d in [-.92,.92]:
+                q.guard((x+d,-16.87,z+.2+(3.88 if s>0 else 0)),(x+d,-22.75,z+2.14),.98,1.05)
+    q.box(25.62,-15.9,23.34,3.96,1.97,.2,'taupe')
+    for y in [-24.23,-15.12]:
+        for x in (23.78,27.46):q.round(x,y,.06,.13,25.4,'taupe')
     lobby(q,-4,-26.85,6.2)
 
 def oufang(q):
@@ -294,7 +334,9 @@ def apply():
         if kind=='jijia':
             for i,ch in enumerate(name):campus_detail.label(ch,b['centre'],a,-9.8,-14.98,9.6-1.55*i,1.35,'public')
         if kind=='changwang':
-            for i,ch in enumerate(name):campus_detail.label(ch,b['centre'],a,-33,-19.34,11-i*1.98,1.84,'public')
+            campus_detail.label(name,b['centre'],a,-9.5,-19.68,5.95,1.12,'public')
+        if kind=='tower':
+            campus_detail.label(name,b['centre'],a,15.25,-12.76,4.11,1.12,'public')
     info=gate()
     bpy.data.fonts.remove(campus_detail.font)
     return dict(sites=result,gate=info)

@@ -1,5 +1,13 @@
 # NUIST3D · 南京本部 2024–2025
 
+[东苑鸟瞰](renders/east-overview.png) · [气象楼雷达与校名](renders/east-radar.png) · [厚善园与北门](renders/east-halls.png) · [信大藕遇](renders/east-street.png) · [东苑篮球场](renders/east-courts.png) · [东苑校正与验收](data/east/REPORT.md)
+
+[文达下穿](renders/wenda.png) · [文达地面视角](renders/wenda-road.png) · [文畅下穿](renders/wenchang.png) · [文畅地面视角](renders/wenchang-road.png) · [两条通道纵断面](data/central/sections.svg)
+
+[南气园与店面](renders/nanqi.png) · [明德楼楼梯](renders/mingde-stairs.png) · [藕舫园](renders/oufang-garden.png) · [长望楼入口](renders/changwang-door.png) · [尚贤楼塔顶](renders/shangxian-roof.png)
+
+中苑为局部标高零点，西苑沿用近似同高基面，东苑按用户判断的下限暂估低 10 米。纵坡控制点、资料依据与平面位置见 [relief.json](data/central/relief.json)。按 `python scripts/campus.py --central` 重建时同时输出剖面和净空检查。
+
 [气象学院老校门](renders/old-gate.png) · [风云剧场](renders/theatre.png) · [理政楼](renders/lizheng.png) · [大学生与教工活动中心](renders/centres.png)
 
 [基嘉楼](renders/jijia.png) · [尚贤楼球罩](renders/shangxian.png) · [长望楼](renders/changwang.png) · [明德楼](renders/mingde.png) · [藕舫楼](renders/oufang.png) · [明远楼](renders/mingyuan.png) · [北辰楼](renders/beichen.png)
@@ -16,7 +24,7 @@
 
 [中苑一期验收](data/central/REPORT.md) · [鸟瞰滑动对比](renders/central.html) · [逐栋尺寸及待核项](data/central/buildings.csv) · [标注补查](data/central/places.csv)
 
-通过 `python scripts/campus.py --central` 在 `.work` 重建并验证中苑，保留西苑效果图。追加 `--publish` 会备份并更新本地主工程。中苑增量以 `data/central` 为准，原始 `data/campus` 保持不变。
+通过 `python scripts/campus.py --central` 在 `.work` 重建并验证中苑及东苑，保留西苑效果图。追加 `--publish` 会备份并更新本地主工程。东苑增量见 [sites.json](data/east/sites.json)、[建筑脚本](scripts/east.py) 和 [场地脚本](scripts/east_ground.py)。中苑增量以 `data/central` 为准，原始 `data/campus` 保持不变。
 
 [打开主工程](NUIST.blend) · [西苑复核记录](REPORT.md) · [量化验收](data/verification.json) · [人工修正](data/west/corrections.json)
 

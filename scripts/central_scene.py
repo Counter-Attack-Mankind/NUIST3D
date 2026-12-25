@@ -6,7 +6,12 @@ from scene import stats
 D=R/'data/central'
 def fingerprint(o):
     h=hashlib.sha256()
-    h.update(str(tuple(tuple(round(x,5) for x in r)for r in o.matrix_world)).encode())
+    matrix=o.matrix_world.copy()
+    if o.get('grade_z'):
+        assert abs(o['grade_z']-read(D/'relief.json')['east'])<.0001
+        matrix.translation.z-=o['grade_z']
+        if abs(matrix.translation.z)<1e-6:matrix.translation.z=0.
+    h.update(str(tuple(tuple(round(x,5) for x in r)for r in matrix)).encode())
     h.update(str([m.name for m in o.data.materials]).encode())
     for v in o.data.vertices:h.update(struct.pack('<3f',*v.co))
     for f in o.data.polygons:h.update(struct.pack('<'+'i'*(len(f.vertices)+1),*f.vertices,f.material_index))

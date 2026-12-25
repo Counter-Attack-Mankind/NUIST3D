@@ -3,7 +3,7 @@ from shapely import Polygon,LineString,union_all,set_precision
 def repaint(groups,sports):
     for s in sports:
         code=s['id']
-        if code not in ('1057165400','1245982405','1245982406'):continue
+        if code not in ('1057165400','1245982405','1245982406','478389350'):continue
         rows=[k for k in groups if k[0].endswith(' '+code)]
         name=rows[0][0]
         for k in rows:del groups[k]
@@ -25,6 +25,12 @@ def repaint(groups,sports):
             if along:line(.5,margin,.5,1-margin)
             else:line(margin,.5,1-margin,.5)
             if basketball:
+                if code=='478389350':
+                    from math import cos,sin,pi
+                    for v,r,t in [(.5,.095,.052),(.25,.123,.068),(.75,.123,.068)]:
+                        add('Chalk',LineString([p(.5+r*cos(i*pi/16),v+t*sin(i*pi/16)) for i in range(33)]).buffer(.05))
+                    for v,s in [(.12,1),(.88,-1)]:
+                        add('Chalk',LineString([p(.5+.36*cos(i*pi/24),v+s*.21*sin(i*pi/24)) for i in range(25)]).buffer(.05))
                 for v,t in [(margin,.25),(.75,1-margin)]:
                     key=rect(.34,v,.66,t)
                     add('Paint',key);add('Chalk',key.boundary.buffer(.045,join_style='mitre'))
@@ -39,7 +45,11 @@ def repaint(groups,sports):
                     else:line(.215,t,.785,t)
                 if along:line(.29,.5,.71,.5)
                 else:line(.5,.29,.5,.71)
-        if code=='1057165400':
+        if code=='478389350':
+            base='Pitch'
+            for i in range(4):
+                for j in range(4):bay(i/4,j/4,.25,.25,'Basket')
+        elif code=='1057165400':
             base='Paint'
             for i in range(5):
                 for j in range(2):bay(i/5,j/2,.2,.5,'Basket')

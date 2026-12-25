@@ -65,6 +65,8 @@ def main():
         blender(candidate,'central_scene.py','central-after')
         from central_audit import run
         run(work/'audit')
+        from sections import plot
+        plot(work/'audit'/'sections.svg')
         blender(candidate,'lakeside_views.py')
         blender(candidate,'detail_views.py')
         blender(candidate,'spring_views.py')
@@ -77,11 +79,13 @@ def main():
             for name in ['fengyun','farm','library','library-west','colleges','clock','auto','platform','wang',
                          'cherry-walk','blossom','qinyuan','talent','qinyuan-east','talent-detail',
                          'old-gate','theatre','lizheng','centres','jijia','shangxian','changwang',
-                         'mingde','oufang','mingyuan','beichen']:
+                         'mingde','oufang','mingyuan','beichen','nanqi','wenda','wenchang',
+                         'wenda-road','wenchang-road','oufang-garden','changwang-door','shangxian-roof','mingde-stairs',
+                         'east-hoops','east-tech','east-bird','east-radar', 'east-halls', 'east-courts', 'east-street', 'east-hotel', 'east-wende', 'east-admin', 'east-bridge', 'east-overview', 'east-river', 'east-logo', 'east-garden']:
                 shutil.copy2(work/(name+'.png'),R/'renders'/(name+'.png'))
             for name in ['central-before.png','central-after.png','ls-bin.png','ls-bridge.png','ls-garden.png','ls-stand.png','ls-apartments.png','ls-apt-sw.png','ls-apt-s.png']:
                 shutil.copy2(work/name,R/'renders'/name)
-            for name in ['buildings.csv','footprints.json','audit.json','overlay.svg']:
+            for name in ['buildings.csv','footprints.json','audit.json','overlay.svg','sections.svg']:
                 shutil.copy2(work/'audit'/name,R/'data/central'/name)
     path=R/'data/verification.json' if args.publish else work/'verification.json'
     path.write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')

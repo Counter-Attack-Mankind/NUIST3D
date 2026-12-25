@@ -117,13 +117,37 @@ def plan(groups):
                     if not forbidden.covers(Point(xx,yy)) and region.covers(Point(xx,yy)):
                         put(xx,yy,rng.choice(['hazel-shrub','juniper-shrub']),rng.uniform(1,1.9),zone)
     # Apply new exclusions last so unchanged gardens keep their previous random sequence.
-    exclusion=forecourts(groups,roads).buffer(.4)
+    from relief import prepare_site
+    exclusion=forecourts(groups,roads).union(prepare_site(groups)).buffer(.4)
     index(exclusion)
     retained=[]
     for plant in plants:
         if exclusion.covers(Point(*plant[2:4])):
             if plant[0]:retire.append(plant[0])
         else:retained.append(plant)
+    # Rows either side of the pergola, north garden and Nanqi's perimeter.
+    trees=[(108,232),(114,232),(120,231),(139,233),(146,234),(154,236),(159,245),
+           (161,255),(158,268),(111,281),(126,288),(143,293),(155,286),(164,287),
+           (276,193),(301,201),(307,210),(305,219),(299,229),(305,234),(306,247),
+           (282,231),(296,263),(310,223),(269,202),
+           (284,207),(295,210),(281,214),(288,202),(289,220),(298,205),
+           (281,235),(287,243),(294,249),(293,254),(309,217),(315,205),
+           (309,231),(304,247),(271,230),(264,225),(275,226),
+           (299,221),(304,224),(306,217),(304,237),(307,229),(311,221),
+           (311,213),(315,201),(308,208),(310,203),(279,238),(262,217),
+           (115,226),(127,226),(136,228),(144,230),(152,231),(161,239),
+           (106,241),(103,249),(101,258),(102,271),(107,278),(123,282),(138,285)]
+    keepout=union_all([exclusion,blocks,Polygon(env['areas']['Pool']),Point(291,217).buffer(3.6)]+[
+        g for (_,m,_),g in groups.items() if m in ('Road','Walk','Water')])
+    for i,(x,y) in enumerate(trees):
+        if keepout.covers(Point(x,y)) or any(math.hypot(x-t[2],y-t[3])<3 for t in retained):continue
+        retained.append(['',['plane-tree','european-beech','pruned-garden-pine'][i%3],x,y,
+                         4 if i%3==2 else 7+i%4,i*1.7,'藕舫园' if x<200 else '南气园'])
+        for t in range(3):
+            u=x+2.2*math.cos(i+t);v=y+2.2*math.sin(i+t)
+            if not keepout.covers(Point(u,v)):
+                retained.append(['','hazel-shrub' if i%2 else 'juniper-shrub',round(u,3),round(v,3),
+                                 1.3,t,'藕舫园' if x<200 else '南气园'])
     write(L/'plant7.json',dict(plants=retained,retire=retire))
 
 

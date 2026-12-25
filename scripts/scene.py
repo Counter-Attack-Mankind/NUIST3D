@@ -1,4 +1,4 @@
-﻿import sys,os,time,collections
+import sys,os,time,collections
 sys.path.insert(0,os.path.dirname(__file__))
 from geometry import *
 def stats():
@@ -150,8 +150,12 @@ def build():
     qa['spring']=central_finish.finish()
     import landmarks
     qa['landmarks']=landmarks.apply()
+    import courtyards
+    qa['relief']=courtyards.apply()
+    import east
+    qa['east']=east.apply()
     display()
-    S['notice']='2024–2025 西苑与中苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
+    S['notice']='2024–2025 西苑、中苑与东苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
     S['branding']='local reference only' if '--unbranded' not in sys.argv else 'omitted'
     S.render.use_persistent_data=False
     bpy.context.view_layer.update()

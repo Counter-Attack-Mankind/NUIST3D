@@ -107,6 +107,8 @@ def build():
     central['lakeside']=lakeside(groups)
     import central_landscape
     central_landscape.plan(groups)
+    import east_ground
+    east_ground.prepare(groups)
     def priority(key):
         k,m,z=key
         if m=='Trim':return .4
@@ -125,7 +127,22 @@ def build():
         final[key]=visible
         k,m,z=key;per_id[k]+=visible.area
         if m=='Trim' and k.startswith('Stripe'):z=.041
-        out.append([k,m,z,*mesh(visible,z)])
+        from relief import grade
+        vertices,faces=grade(visible,z,mesh)
+        if '盘城新街' in k:
+            from relief import cfg9
+            # Physical underside of the deck, including over both excavations.
+            vertices=[(x,y,h if h>0 else cfg9['soffit'])for x,y,h in vertices]
+            bottom={};underside=[]
+            for f in faces:
+                if len(f)!=3:continue
+                for j in f:
+                    if j not in bottom:
+                        bottom[j]=len(vertices)
+                        vertices.append((*vertices[j][:2],cfg9['soffit']))
+                underside.append([bottom[j] for j in reversed(f)])
+            faces.extend(underside)
+        out.append([k,m,z,vertices,faces])
     after=overlap(list(final.values()))
     conn=merge([final[walk],final[main]])
     access=[round(stairs(i).boundary.intersection(final[walk].buffer(.015)).length,2) for i in [0,1]]

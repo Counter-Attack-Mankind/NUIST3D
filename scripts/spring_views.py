@@ -1,4 +1,4 @@
-﻿"""Render the spring scene with alpha-tested foliage, using Cycles CPU or OptiX."""
+"""Render the spring scene with alpha-tested foliage, using Cycles CPU or OptiX."""
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
 from geometry import *
@@ -21,8 +21,34 @@ public=[
  ('oufang',(211,274,16),(71,-100,143),101),
  ('beichen',(110,326,10),(105,-170,88),141),
  ('mingyuan',(216,342,4),(85,-68,65),46)]
+relief=[
+ ('nanqi',(269,205,4),(75,-92,73),101),
+ ('wenda',(330,189,0),(68,-96,86),134),
+ ('wenchang',(389,6,0),(100,-48,106),143),
+ ('wenda-road',(335,189,-8.95),(-41,-5,5.4),0),
+ ('wenchang-road',(391,5,-8.95),(-23,7,2.7),0),
+ ('oufang-garden',(132,257,1),(73,-99,92),99),
+ ('changwang-door',(84,225,10),(92,-33,45),71),
+ ('shangxian-roof',(232,141,43),(58,-75,45),51),
+ ('mingde-stairs',(241,195,12),(52,-36,19),49)]
+eastern=[
+ ('east-hoops',(446,341,-8),(44,-63,35),56),
+ ('east-tech',(831,519,-4),(36,-159,91),236),
+ ('east-bird',(280,158,4),(25,-74,24),19),
+ ('east-radar',(593,177,36),(39,-146,27),84),
+ ('east-halls',(357,398,-4),(136,-142,156),168),
+ ('east-courts',(457,313,-9),(51,-98,142),220),
+ ('east-street',(452,440,-5),(-65,168,76),119),
+ ('east-hotel',(663,438,-2),(82,-158,128),193),
+ ('east-wende',(455,86,2),(197,-100,114),234),
+ ('east-admin',(794,174,4),(119,-178,142),249),
+ ('east-bridge',(623,407,-9),(27,-50,30),51),
+ ('east-overview',(575,258,0),(211,-667,910),845),
+ ('east-river',(728,318,-7),(167,-200,231),335),
+ ('east-logo',(747,34,-9),(-11,-51,18),27),
+ ('east-garden',(580,114,-2),(111,-215,144),212)]
 if __name__=='__main__':
-    shots=public if '--public' in sys.argv else shots+public
+    shots=eastern if "--east" in sys.argv else relief if '--relief' in sys.argv else public if '--public' in sys.argv else shots+public+relief+eastern
     cam=S.camera
     S.render.engine='CYCLES'
     prefs=bpy.context.preferences.addons['cycles'].preferences
@@ -38,7 +64,7 @@ if __name__=='__main__':
     S.render.film_transparent=False;S.render.use_compositing=False
     S.view_settings.exposure=.4;S.render.image_settings.file_format='PNG'
     for name,p,v,w in shots:
-        S.view_settings.exposure=-.28 if (name,p,v,w) in public else .4
+        S.view_settings.exposure=-.28 if (name,p,v,w) in public+relief+eastern else .4
         cam.data.type='ORTHO' if w else 'PERSP';cam.data.ortho_scale=w or 35
         cam.data.lens=29;cam.data.clip_start=.18
         cam.location=Vector(p)+Vector(v);cam.rotation_euler=(-Vector(v)).to_track_quat('-Z','Y').to_euler()
