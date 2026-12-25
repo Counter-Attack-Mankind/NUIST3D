@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {World} from './flight'
+import {World} from './world'
 
 export async function campus(progress:(n:number)=>void){
   const base=import.meta.env.VITE_ASSET_BASE || import.meta.env.BASE_URL
@@ -14,8 +14,16 @@ export async function campus(progress:(n:number)=>void){
     new GLTFLoader().loadAsync(url('glb'),e=>progress(e.total?e.loaded/e.total:0)),
     get('json').then(r=>r.json()),get('bin').then(r=>r.arrayBuffer())
   ])
+  if(data.version!==2)throw Error('校园索引版本过旧，请重新导出')
+  if(globalThis.crypto?.subtle){
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',grid))
+    if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==data.boundsHash)
+      throw Error('碰撞边界与索引不匹配')
+  }
   const root=g.scene
   root.updateMatrixWorld(true)
+  const nodes=await g.parser.getDependencies('node')
+  const world=new World(data,new Float32Array(grid),nodes)
   const buckets=new Map<string,T.Mesh[]>()
   root.traverse(o=>{
     if(!(o instanceof T.Mesh))return
@@ -41,6 +49,9 @@ export async function campus(progress:(n:number)=>void){
         map.anisotropy=4
       }
     }
+    if(m.name.startsWith('LIB-SOUTH')){
+      for(const map of [m.map,m.normalMap])if(map)map.anisotropy=4
+    }
     o.receiveShadow=true
     o.castShadow=!m.transparent
     const p=new T.Vector3().setFromMatrixPosition(o.matrixWorld)
@@ -56,5 +67,5 @@ export async function campus(progress:(n:number)=>void){
     group.forEach((o,i)=>{mesh.setMatrixAt(i,o.matrixWorld);o.removeFromParent()})
     root.add(mesh)
   }
-  return {root,world:new World(data,new Int16Array(grid))}
+  return {root,world}
 }

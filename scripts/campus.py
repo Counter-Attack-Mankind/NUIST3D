@@ -7,9 +7,11 @@ BASE='e9b6aff2ffe2cf195adb017356e9acc9dfe2cc50'
 SOURCE='5686a15288e6769e3a557b143f54b3fa039a30668b562934ecaf4b26fbec42c9'
 LOGO='c7c33862902e10350f3648252d9b145a1ecf5430312a48335793e8ef7fd9a687'
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-def publish(file):
+def publish(file, expected):
     dest=R/'NUIST.blend'
     if dest.exists():
+        if digest(dest)!=expected:
+            raise RuntimeError('Root blend changed during reconstruction')
         if digest(file)==digest(dest):return
         directory=R/'backup';directory.mkdir(exist_ok=True)
         index=max([int(p.stem[1:])for p in directory.glob('V*.blend')if p.stem[1:].isdigit()],default=0)
@@ -25,7 +27,11 @@ def main():
     p.add_argument('--unbranded',action='store_true',help='Omit Linjiang VI')
     p.add_argument('--publish',action='store_true',help='Update the local root blend after verification')
     p.add_argument('--central',action='store_true',help='Render Central reviews and spring views; preserve existing West images')
+    p.add_argument('--replace-sha256',help='Explicitly acknowledge the saved blend to replace with the historical rebuild')
     args=p.parse_args()
+    dest=R/'NUIST.blend'
+    if args.publish and dest.exists() and args.replace_sha256!=digest(dest):
+        p.error('Historical rebuild omits manual/MCP edits. Review .work/ready.blend before using --publish --replace-sha256 HASH.')
     os.chdir(R);work.mkdir(exist_ok=True);(R/'renders/local').mkdir(exist_ok=True,parents=True)
     os.environ.setdefault('OPTIX_CACHE_PATH',str(work))
     src=args.source or work/'source.blend'
@@ -76,7 +82,7 @@ def main():
         qa['comparison']='3ddfafc / V3'
         qa['comparison_bytes']=reference.stat().st_size
     if args.publish:
-        publish(candidate)
+        publish(candidate,args.replace_sha256)
         if args.central:
             for name in ['fengyun','farm','library','library-west','colleges','clock','auto','platform','wang',
                          'cherry-walk','blossom','qinyuan','talent','qinyuan-east','talent-detail',

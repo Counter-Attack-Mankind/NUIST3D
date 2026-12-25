@@ -1,4 +1,4 @@
-﻿import {MathUtils} from 'three'
+import {MathUtils} from 'three'
 import {Flight,cfg} from './flight'
 import {campus} from './campus'
 import {graphics} from './render'
@@ -52,7 +52,13 @@ async function init(){
     keys.add(e.code.replace('Right','Left'))
     if(e.code==='KeyC')third=!third
     if(e.code==='KeyR')f.reset()
-    if(e.code==='KeyL'){f.stop();f.landing=true}
+    if(e.code==='KeyB')f.debug=!f.debug
+    if(e.code==='KeyN'){
+      f.stop();f.hit=undefined
+      if(f.free&&world.blocked(f.p))f.reset()
+      else f.free=!f.free
+    }
+    if(e.code==='KeyL'&&!f.free){f.stop();f.landing=true}
     if(e.code==='Escape')pause()
   }
   document.onkeyup=e=>keys.delete(e.code.replace('Right','Left'))
@@ -65,9 +71,16 @@ async function init(){
     dirty=false
     if(running)f.update(dt,keys)
     draw(f,third,dt)
-    el('height').textContent=f.altitude.toFixed(1)
+    const altitude=f.altitude
+    el('height').textContent=Number.isFinite(altitude)?altitude.toFixed(1):'—'
     el('speed').textContent=f.velocity.length().toFixed(1)
     el('mode').textContent=(third?'第三人称':'第一人称')+' · '+(f.landing?'降落':f.speed+' m/s')
+    const info=el('info'),hit=f.hit
+    info.hidden=!f.debug&&!f.free
+    const fmt=(v:typeof f.p)=>v.toArray().map(x=>x.toFixed(2)).join(' ')
+    if(!info.hidden)info.textContent=(f.free?'自由穿行 · N 恢复':'碰撞开启')+
+      '  XYZ '+fmt(f.p)+'  AGL '+el('height').textContent+' m  '+f.cost.toFixed(3)+' ms'+
+      (hit?'\n'+hit.name+'  接触 '+fmt(hit.point)+'  法向 '+fmt(hit.normal):'')
     count++
     if(now-since>=500){
       el('fps').textContent=Math.round(count*1000/(now-since))+' FPS'
@@ -82,4 +95,3 @@ async function init(){
 }
 el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 init().catch(e=>{console.error(e);title.textContent='加载失败，请检查校园资源与 WebGL 2'})
-

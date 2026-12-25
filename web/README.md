@@ -1,4 +1,4 @@
-﻿# NUIST3D V0.1
+# NUIST3D · 校园漫游
 
 在 Windows PowerShell 中运行
 
@@ -13,7 +13,13 @@ pnpm.cmd dev
 
 WASD 水平移动，E/Q 升降，鼠标环视，滚轮调巡航速度，左 Shift 加速，左 Ctrl 慢飞（部分浏览器会拦截 Ctrl+W 等快捷键，可用滚轮降至 2 m/s）。空格刹停，C 换视角，R 复位，松开移动键后 L 降落，Esc 暂停。全屏和画质在开始或暂停时设置。机身由基础几何体组合，无外部模型依赖。
 
-## 资产检查
+## 第四阶段
+
+B 切换附近 8 米碰撞线框、坐标、离地高度、命中对象、接触点、法向和运动检测耗时。N 切换无碰撞穿行，暂停自动降落。恢复时请停在空旷位置，R 可复位并恢复正常碰撞。
+
+配套资源索引已升级至 v2。更新依赖并重新导出后使用。运行 `node passages.mjs` 验证 15 条通行和阻挡路线，`node compare.mjs review` 采集四个标准机位，`node test.mjs` 检查基本飞行。详见[第四阶段报告](../STAGE4.md)与[当前审查](../data/verification-current.json)。
+
+## V0.1 历史资产检查（以下数据仅用于对比）
 
 运行 E:/blender/blender.exe -b ../NUIST.blend -P audit.py 查看源数据。本次源文件 42,391,064 字节，SHA-256 为 4eb97de9e55c742b47b019373858be3120060bd7392a239ce215505e83483b1a，与 data/verification.json 不同，原 scripts/check_scene.py 在哈希断言处退出。未覆盖原验收记录。assets 目录约 6.39 MB。
 
@@ -23,7 +29,7 @@ GLB 151,191,884 字节，5,741 节点，942 网格，141 材质，22 图像。Bl
 
 234 个建筑及大型物体包围盒向下延伸至地面，可能封住连廊或内院。高度图以 2 米间距采样低矮表面，单位厘米，不能区分桥上桥下。边界取场地内矩形，未沿围墙裁剪。植被、小设施无精确碰撞。出生点可在 src/flight.ts 修改。
 
-## 测试
+## V0.1 历史测试
 
 pnpm.cmd run build 执行类型检查与生产构建。开发服务运行在 localhost:5173 时，另开终端执行 node test.mjs，使用已安装 Chrome 和 Playwright，截图保存到仓库 .work 目录。仅开发模式暴露测试对象。
 

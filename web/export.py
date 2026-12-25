@@ -1,7 +1,7 @@
-﻿"""Background only. Never save changes to the source blend."""
+"""Background only. Never save changes to the source blend."""
 import bpy, json, array
 from mathutils import Vector
-from mathutils.bvhtree import BVHTree
+
 from pathlib import Path
 
 out = Path(__file__).resolve().parent / 'public'
@@ -9,32 +9,50 @@ out.mkdir(exist_ok=True)
 scene = bpy.context.scene
 assert scene.unit_settings.scale_length == 1
 objects = [o for o in scene.objects if o.type == 'MESH' and not o.hide_render]
-verts, faces, boxes = [], [], []
-for o in objects:
-    pts = [o.matrix_world @ Vector(p) for p in o.bound_box]
-    x,y,z = [list(a) for a in zip(*pts)]
-    groups = [c.name for c in o.users_collection]
-    if any(g.startswith('Buildings_') for g in groups) or (
-        o.dimensions.z > 6 and min(o.dimensions.xy)>6 and max(o.dimensions.xy)<160
-        and o.data.users < 8 and not any(t in g for g in groups for t in ('林带','行道树','乔木','Greenery','Roads','围墙'))):
-        boxes.append([round(v,3) for v in (min(x),min(z),-max(y),max(x),max(z),-min(y))])
-    elif max(z)<3.5 and min(z)>-15 and max(o.dimensions.xy)>4:
-        offset = len(verts)
-        verts.extend(o.matrix_world @ v.co for v in o.data.vertices)
-        faces.extend(tuple(offset+i for i in p.vertices) for p in o.data.polygons)
-tree = BVHTree.FromPolygons(verts,faces)
-grid = array.array('h')
-for z in range(-550,651,2):
-    for x in range(-1050,1131,2):
-        hit = tree.ray_cast((x,-z,10),(0,0,-1))[0]
-        grid.append(round(hit.z*100) if hit else 0)
-(out/'campus.bin').write_bytes(grid.tobytes())
-(out/'campus.json').write_text(json.dumps(dict(boxes=boxes,bounds=[-1050,-550,1130,650],step=2)))
-print('COLLISION',len(boxes),len(grid),flush=True)
+# Index only structures. Exact triangles come from the corresponding GLB node.
+import hashlib, struct
+def collider(o):
+    if o.get('collision') is not None:
+        return bool(o['collision'])
+    if o.data.name.startswith(('Tevy','Kiln','秋色','银杏 · 秋色','花坛原型')):
+        return False
+    if o.name.startswith(('WY-07 ·','香樟路 · 下层灌木')):
+        return False
+    return not any(t in c.name for c in o.users_collection
+                   for t in ('楼名字牌','楼名与街区字牌','道路标线'))
+
+def index_glb():
+    glb=out/'campus.glb'
+    with glb.open('rb') as f:
+        f.seek(12)
+        size,kind=struct.unpack('<I4s',f.read(8))
+        assert kind==b'JSON'
+        doc=json.loads(f.read(size))
+    rows=[]
+    bounds=array.array('f')
+    by_name={o.name:o for o in objects}
+    for i,n in enumerate(doc['nodes']):
+        o=by_name.get(n.get('name'))
+        if o is None or 'mesh' not in n or not collider(o):continue
+        x,y,z=zip(*(o.matrix_world @ Vector(p) for p in o.bound_box))
+        bounds.extend([min(x),min(z),-max(y),max(x),max(z),-min(y)])
+        key=o.get('id') or o.get('source_id') or o.get('poi')
+        if not key and o.name.startswith(('图书馆 ·','LIB-','Library plaza')):
+            key='W862952701'
+        if not key and o.name.startswith('学科3号楼'):
+            key='W862959367'
+        rows.append([i,o.name,str(key or '')])
+    (out/'campus.bin').write_bytes(bounds.tobytes())
+    info=dict(version=2,source=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),
+              glbBytes=glb.stat().st_size,boundsHash=hashlib.sha256(bounds.tobytes()).hexdigest(),nodes=rows)
+    (out/'campus.json').write_text(json.dumps(info,ensure_ascii=False),encoding='utf8')
+    print('INDEX',len(rows),'GLB',len(doc['nodes']),len(doc['meshes']),len(doc['materials']),len(doc['images']))
+    print('UV',sum('TEXCOORD_0' not in p['attributes'] for m in doc['meshes'] for p in m['primitives']))
+    print('MAPPED WITHOUT UV',sum('TEXCOORD_0' not in p['attributes'] and 'baseColorTexture' in doc['materials'][p['material']].get('pbrMetallicRoughness',{}) for m in doc['meshes'] for p in m['primitives'] if 'material' in p))
 
 # Replace unsupported shader chains in this unsaved process only.
 for m in bpy.data.materials:
-    if not m.node_tree: continue
+    if not m.node_tree or m.name.startswith('LIB-SOUTH · 04'): continue
     nodes = m.node_tree.nodes
     bs = next((n for n in nodes if n.type=='BSDF_PRINCIPLED'),None)
     if not bs: continue
@@ -56,3 +74,5 @@ bpy.ops.export_scene.gltf(filepath=str(out/'campus.glb'),use_renderable=True,
     export_format='GLB',export_yup=True,export_animations=False,export_cameras=False,
     export_lights=False,export_vertex_color='NONE',export_gpu_instances=False)
 print('GLB', (out/'campus.glb').stat().st_size)
+
+index_glb()

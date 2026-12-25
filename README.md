@@ -1,5 +1,7 @@
 # NUIST3D · 南京本部 2024–2025
 
+[第四阶段 · 图书馆南广场、碰撞与工作流](STAGE4.md) · [当前审查](data/verification-current.json) · [网页运行](web/README.md)
+
 [全校外围墙平面图](data/perimeter/perimeter.svg) · [最新鸟瞰](renders/campus-edge.png) · [气象谷门岗和运动场](renders/gate-courts.png) · [文德楼西侧银杏](renders/ginkgo.png) · [花坛](renders/flowers.png) · [标线](renders/road-lines.png) · [本轮验收](data/perimeter/REPORT.md)
 
 围墙按中西苑合围、东苑独立处理。参数见 [plan.json](data/perimeter/plan.json)。场地裁剪与标线使用 [perimeter_plan.py](scripts/perimeter_plan.py)，Blender 构件由 [perimeter.py](scripts/perimeter.py) 生成。旧版局部效果图记录对应阶段，新围墙、树木和道路标线以本轮验收图及主工程为准。
@@ -28,7 +30,7 @@
 
 [中苑一期验收](data/central/REPORT.md) · [鸟瞰滑动对比](renders/central.html) · [逐栋尺寸及待核项](data/central/buildings.csv) · [标注补查](data/central/places.csv)
 
-通过 `python scripts/campus.py --central` 在 `.work` 重建并验证中苑及东苑，保留西苑效果图。追加 `--publish` 会备份并更新本地主工程。东苑增量见 [sites.json](data/east/sites.json)、[建筑脚本](scripts/east.py) 和 [场地脚本](scripts/east_ground.py)。中苑增量以 `data/central` 为准，原始 `data/campus` 保持不变。
+通过 `python scripts/campus.py --central` 在 `.work` 重建并验证中苑及东苑，保留西苑效果图。历史重建不会继承手工精修，发布保护与备份见第四阶段说明。东苑增量见 [sites.json](data/east/sites.json)、[建筑脚本](scripts/east.py) 和 [场地脚本](scripts/east_ground.py)。中苑增量以 `data/central` 为准，原始 `data/campus` 保持不变。
 
 [打开主工程](NUIST.blend) · [西苑复核记录](REPORT.md) · [量化验收](data/verification.json) · [人工修正](data/west/corrections.json)
 
@@ -45,12 +47,11 @@
 ```powershell
 python scripts/campus.py
 python scripts/campus.py --unbranded
-python scripts/campus.py --publish
 E:/blender/blender.exe -b NUIST.blend --python-exit-code 1 -P scripts/check_scene.py
 E:/blender/blender.exe -b NUIST.blend --python-exit-code 1 -P scripts/inspect_views.py
 ```
 
-前两条分别生成本地研究版和省略临江楼校标校名的候选，写入 .work/ready.blend 与 .work/preview。每次运行替换上一次临时结果。第三条通过重新打开检查后更新根目录主工程，并在 backup 中按 V1、V2 顺序保存改动前的 Blender 文件，相同的最近备份不重复写入。它只操作本地文件。后两条分别复核交付文件和生成微移机位测试帧。
+前两条分别生成本地研究版和省略临江楼校标校名的候选，写入 .work/ready.blend 与 .work/preview。每次运行替换上一次临时结果。历史发布模式需要显式指定待替换哈希，通过重新打开检查后更新根目录主工程，并在 backup 中按 V1、V2 顺序保存改动前的 Blender 文件，相同的最近备份不重复写入。它只操作本地文件。后两条分别复核交付文件和生成微移机位测试帧。
 
 增量重建从 Git 提交 e9b6aff2ffe2cf195adb017356e9acc9dfe2cc50 的 detail_recon/west/NUIST-West.blend 取数，核对 SHA-256 后缓存到 .work。浅克隆和 ZIP 若没有该提交，需通过 --source 指定该版本的原始西苑候选。历史各阶段的完整生成器、试验、旧报告及对比图保留在该提交，可用 git show 查看。当前入口只重建该基线之后的修正。请勿把在根目录手动编辑的内容当作下次构建的输入。
 

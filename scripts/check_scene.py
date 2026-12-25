@@ -8,7 +8,11 @@ published=Path(bpy.data.filepath).resolve()==root/'NUIST.blend'
 qa=json.loads((root/('data/verification.json' if published else '.work/result.json')).read_bytes())
 if published:
     import hashlib
-    assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()==qa['sha256']
+    sha=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
+    if sha!=qa['sha256']:
+        current=json.loads((root/'data/verification-current.json').read_bytes())
+        assert sha==current['sha256'], 'Unknown saved scene, run audit_current.py after export'
+        qa['after']=current['after']
 os=[o for o in s.objects if o.type=='MESH' and not o.hide_render]
 meshes=set(o.data for o in os)
 assert len(os)==qa['after']['objects'] and len(meshes)==qa['after']['unique']

@@ -58,7 +58,22 @@ export function graphics(){
     scene.traverse(o=>{if(o instanceof T.Mesh)o.material.needsUpdate=true})
     resize()
   }
+  const wire=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x35ffbf,depthTest:false,transparent:true,opacity:.55}))
+  const center=new T.Vector3(Infinity,0,0)
+  wire.frustumCulled=false
+  scene.add(wire)
   function draw(f:Flight,third:boolean,dt:number){
+    wire.visible=f.debug
+    if(f.debug&&center.distanceTo(f.p)>2){
+      center.copy(f.p)
+      const points:number[]=[]
+      f.world.triangles(center,8,t=>{
+        if(t.closestPointToPoint(center,new T.Vector3()).distanceTo(center)>8)return
+        for(const v of [t.a,t.b,t.b,t.c,t.c,t.a])points.push(v.x,v.y,v.z)
+      })
+      wire.geometry.dispose()
+      wire.geometry=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(points,3))
+    }
     drone.position.copy(f.p);drone.rotation.y=f.yaw
     rotors.forEach(r=>r.rotation.y+=dt*60)
     camera.rotation.set(f.pitch,f.yaw,0,'YXZ')
@@ -67,7 +82,7 @@ export function graphics(){
       const back=new T.Vector3(0,.18,1).applyQuaternion(camera.quaternion)
       for(let d=.1;d<=cfg.chase;d+=.1){
         const test=f.p.clone().addScaledVector(back,d)
-        if(f.world.blocked(test,.18))break
+        if(!f.free&&f.world.blocked(test,.18))break
         camera.position.copy(test)
       }
     }
