@@ -105,6 +105,8 @@ def build():
     from central_ground import prepare,lakeside
     central=prepare(groups)
     central['lakeside']=lakeside(groups)
+    import central_landscape
+    central_landscape.plan(groups)
     def priority(key):
         k,m,z=key
         if m=='Trim':return .4

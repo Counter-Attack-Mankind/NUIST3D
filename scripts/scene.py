@@ -8,12 +8,15 @@ def stats():
                 faces=sum(len(o.data.polygons) for o in os),unique_faces=sum(len(m.polygons) for m in meshes))
 def snapshot():
     rows=[];trees=[];solid=[];tops=[];library=[]
+    oldtrees=[]
     for o in S.objects:
         if o.type!='MESH' or o.hide_render:continue
         key=o.users_collection[0].name
         if key.startswith('052 · T'):
             trees.append([o.name,*o.location.xy,o.scale.x,o.scale.z]);continue
-        if o.name.startswith('Tree'):continue
+        if o.name.startswith('Tree '):
+            oldtrees.append([o.name,*o.location.xy,o.dimensions.z])
+            continue
         plane=key in ['Roads','Sports','Terrain','Water','Greenery'] or key.startswith(('053 · 人行','052 · W5')) or o.name.startswith(('West-lawn','turf-','1316148870'))
         if not plane and o.location.x>0:continue
         vs=[tuple(o.matrix_world@v.co) for v in o.data.vertices]
@@ -36,7 +39,7 @@ def snapshot():
                 rows.append([o.name,o.data.materials[p.material_index].name,round(z,5),xy])
         if o.get('id')=='W1245445293':
             tops=[v for v in vs if v[2]>=65]
-    save(L/'input.json',dict(rows=rows,trees=trees,solid=solid,tops=tops,library=library))
+    save(L/'input.json',dict(rows=rows,trees=trees,oldtrees=oldtrees,solid=solid,tops=tops,library=library))
     save(L/'before.json',stats())
 def render(name,eye,target,width=0,engine='BLENDER_EEVEE'):
     cam=S.camera;cam.location=eye;cam.rotation_euler=(Vector(target)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
@@ -143,6 +146,10 @@ def build():
     if '--unbranded' not in sys.argv:west.lin()
     qa['other_entrances_unconfirmed']=west.entrance()
     qa['trees']=foliage.plant(set(qa['avenue_trees']))
+    import central_finish
+    qa['spring']=central_finish.finish()
+    import landmarks
+    qa['landmarks']=landmarks.apply()
     display()
     S['notice']='2024–2025 西苑与中苑 · 形态与尺寸估算 · © OpenStreetMap contributors ODbL'
     S['branding']='local reference only' if '--unbranded' not in sys.argv else 'omitted'

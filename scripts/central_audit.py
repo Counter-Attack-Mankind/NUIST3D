@@ -56,11 +56,15 @@ def run(out):
     roads=[(r['id'],LineString(r['line'])) for r in read(R/'data/campus/roads.json')]
     rows=[['ID','当前名称','地图POI','校图名称','资料日期','来源','东m','北m','长轴角度°自东逆时针','基底长m','基底宽m','投影面积m²','标称高m','含附件最高m','层数','高度依据','工程总面积m²','竣工或投用日期','屋顶记录','坡面检测','近邻小于3m非连接证据','入口构件初筛','校图估读长m','校图估读宽m','长差m','宽差m','中心差m','长轴差°','原宽m','改动','待核']]
     geo=[];deltas=[];overlaps=[];contacts=[];uncertain=[]
+    public=read(D/'landmarks.json')
     for k,b in buildings.items():
         row=after['buildings'][k];g=actual[k];title=row['name']
         assert not g.is_empty and boundary().covers(g.centroid),k
         a,w,angle=dimensions(g);prior=dimensions(old[k])[1] if k in old else None
-        if k in added|hall_ids:assert abs(g.area-footprint(b).area)<.2
+        if k in public['sites']:
+            # Former Mingde and Oufang proxy entrance slabs extended outside the mapped base.
+            assert g.symmetric_difference(footprint(b)).area<.02,k
+        elif k in added|hall_ids:assert abs(g.area-footprint(b).area)<.2
         elif k=='A08':assert g.symmetric_difference(footprint(b)).area<.4,k
         elif k in ['W862952701','W862959367','W862959368','W1114843831','W1114843832']:
             assert g.symmetric_difference(old[k]).area < (90 if k=='W862959367' else 1),k
@@ -91,6 +95,13 @@ def run(out):
         if k=='W862952701':action='抬高基座，东西柱廊与四面台阶'
         if k in ['W862959367','W862959368','W1114843831','W1114843832']:action='翼楼、坡顶、立面与入口，尺寸估算'
         if k in hall_ids:action='由 W862959362 拆分，方位名暂称，尺寸估算'
+        if k in public['sites']:
+            action='按OSM基底替换旧门廊，校图分体建模' if k in ('W862952692','W1114839562') else '保留基底，校图分体建模'
+            b=dict(b,design=row['finish'],basis='校图立面估算，层数按主跨或最高翼计',source=b['source']+' + 校方三维地图（日期未标）')
+        elif row.get('finish'):
+            action+='；分区配色' if row['finish']=='校图分区配色' else '；住宅立面与屋顶'
+        if k=='P04':
+            b=dict(b,basis='校图窗列与同类楼估高',source='官方三维校图，原估8层26.6米，现暂估18层58.6米',source_date='校图年代未标')
         props=[k,title,m.get('poi'),m.get('label'),b['source_date'],b['source'],rnd(g.centroid.x),rnd(g.centroid.y),
           rnd(angle),rnd(a),rnd(w),rnd(g.area),rnd(row['h']),rnd(row['z']),row['levels'],b['basis'],official.get('total_m2'),official.get('event_date'),
           b['design'],'有坡面' if row['sloped']>5 else '未检出明显坡面',' '.join(nearby),'疑似平台或入口' if row['entrance'] else '未确认',*ref,rnd(prior) if prior else '',action,'、'.join(todo)]

@@ -32,6 +32,7 @@ def extract(which):
         row['z']=max(row['z'],max(v.z for v in vs))
         if o.get('id'):
             row.update(name=o.get('name'),h=o.get('height_m'),levels=o.get('levels_est'))
+            row['finish']=o.get('facade_type','')
         if any(t in o.name for t in ('入口','柱廊','台阶','雨棚')):row['entrance']=True
         for f in o.data.polygons:
             if .3<f.normal.z<.998 and f.center.z>3:row['sloped']+=f.area

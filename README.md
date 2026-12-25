@@ -1,5 +1,15 @@
 # NUIST3D · 南京本部 2024–2025
 
+[气象学院老校门](renders/old-gate.png) · [风云剧场](renders/theatre.png) · [理政楼](renders/lizheng.png) · [大学生与教工活动中心](renders/centres.png)
+
+[基嘉楼](renders/jijia.png) · [尚贤楼球罩](renders/shangxian.png) · [长望楼](renders/changwang.png) · [明德楼](renders/mingde.png) · [藕舫楼](renders/oufang.png) · [明远楼](renders/mingyuan.png) · [北辰楼](renders/beichen.png)
+
+中苑公共建筑的尺寸假设和来源见 [landmarks.json](data/central/landmarks.json)，生成逻辑见 [landmarks.py](scripts/landmarks.py)。
+
+[樱花大道](renders/cherry-walk.png) · [图书馆前庭](renders/blossom.png) · [沁园](renders/qinyuan.png) · [沁园东区](renders/qinyuan-east.png) · [人才公寓](renders/talent.png) · [公寓立面](renders/talent-detail.png)
+
+中苑春景使用[六种共享植被和草地贴图](assets/central/LICENSE.md)。请切换到材质预览或 Cycles 查看透明花叶。实体模式会显示叶片面片。楼群分型、树位范围和待核层高见 [spring.json](data/central/spring.json)。
+
 [风云赛场](renders/fengyun.png) · [气象观测与农田](renders/farm.png) · [图书馆](renders/library.png) · [学科楼群](renders/colleges.png) · [自动化学院通道](renders/auto.png) · [逸夫楼钟楼](renders/clock.png)
 
 本地重建中苑楼名使用 Windows 黑体 `C:/Windows/Fonts/simhei.ttf`，生成后保留字形网格。参考截图留在本机，调整参数见 [campus_detail.json](data/central/campus_detail.json)。

@@ -24,9 +24,10 @@ def main():
     p.add_argument('--source',type=Path,help='Original West candidate at e9b6aff')
     p.add_argument('--unbranded',action='store_true',help='Omit Linjiang VI')
     p.add_argument('--publish',action='store_true',help='Update the local root blend after verification')
-    p.add_argument('--central',action='store_true',help='Only render the Central clay review; preserve existing West images')
+    p.add_argument('--central',action='store_true',help='Render Central reviews and spring views; preserve existing West images')
     args=p.parse_args()
     os.chdir(R);work.mkdir(exist_ok=True);(R/'renders/local').mkdir(exist_ok=True,parents=True)
+    os.environ.setdefault('OPTIX_CACHE_PATH',str(work))
     src=args.source or work/'source.blend'
     if not args.source and not src.exists():
         data=subprocess.check_output(['git','show',BASE+':detail_recon/west/NUIST-West.blend'])
@@ -66,13 +67,17 @@ def main():
         run(work/'audit')
         blender(candidate,'lakeside_views.py')
         blender(candidate,'detail_views.py')
+        blender(candidate,'spring_views.py')
         qa['before']=json.loads((work/'central-before.json').read_bytes())['stats']
         qa['comparison']='3ddfafc / V3'
         qa['comparison_bytes']=reference.stat().st_size
     if args.publish:
         publish(candidate)
         if args.central:
-            for name in ['fengyun','farm','library','library-west','colleges','clock','auto','platform','wang']:
+            for name in ['fengyun','farm','library','library-west','colleges','clock','auto','platform','wang',
+                         'cherry-walk','blossom','qinyuan','talent','qinyuan-east','talent-detail',
+                         'old-gate','theatre','lizheng','centres','jijia','shangxian','changwang',
+                         'mingde','oufang','mingyuan','beichen']:
                 shutil.copy2(work/(name+'.png'),R/'renders'/(name+'.png'))
             for name in ['central-before.png','central-after.png','ls-bin.png','ls-bridge.png','ls-garden.png','ls-stand.png','ls-apartments.png','ls-apt-sw.png','ls-apt-s.png']:
                 shutil.copy2(work/name,R/'renders'/name)

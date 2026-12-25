@@ -120,7 +120,7 @@
     "R971602090_0 service",
     "R971606043_0 service"
   ],
-  "layers": 347,
+  "layers": 350,
   "duplicate_faces": 1175,
   "other_entrances_unconfirmed": [
     "WY11-12-stairs",
@@ -135,6 +135,97 @@
     "WY16-17-stairs"
   ],
   "trees": 1106,
+  "spring": {
+    "buildings": {
+      "painted": 47,
+      "housing": 20,
+      "apartments": 17
+    },
+    "linked": 62,
+    "planting": {
+      "assets": {
+        "pruned-garden-pine": 68,
+        "hazel-shrub": 148,
+        "cherry-blossom-tree": 48,
+        "plane-tree": 608,
+        "european-beech": 432,
+        "juniper-shrub": 124
+      },
+      "avenue": {
+        "樱花大道南": 26,
+        "樱花大道北": 22
+      },
+      "retired": 54
+    }
+  },
+  "landmarks": {
+    "sites": {
+      "W862952697": {
+        "levels": 1,
+        "height": 13.6,
+        "highest": 19.2
+      },
+      "W1057168414": {
+        "levels": 6,
+        "height": 21.6,
+        "highest": 22.34
+      },
+      "W862952689": {
+        "levels": 3,
+        "height": 12.4,
+        "highest": 15.1
+      },
+      "W862952690": {
+        "levels": 1,
+        "height": 11.3,
+        "highest": 14.85
+      },
+      "W862952700": {
+        "levels": 5,
+        "height": 18.5,
+        "highest": 18.74
+      },
+      "W862952687": {
+        "levels": 8,
+        "height": 31.4,
+        "highest": 54.5
+      },
+      "W1114839561": {
+        "levels": 5,
+        "height": 19.5,
+        "highest": 23.6
+      },
+      "W862952692": {
+        "levels": 7,
+        "height": 27.6,
+        "highest": 31.91
+      },
+      "W1114839562": {
+        "levels": 8,
+        "height": 31.4,
+        "highest": 34.81
+      },
+      "W862959351": {
+        "levels": 2,
+        "height": 8.6,
+        "highest": 9.2
+      },
+      "W862959350": {
+        "levels": 5,
+        "height": 20,
+        "highest": 22.68
+      }
+    },
+    "gate": {
+      "xy": [
+        244.7340087890625,
+        12.600001335144043
+      ],
+      "angle": 4.375221507033524,
+      "clear": 5.48,
+      "width": 5.57
+    }
+  },
   "before": {
     "objects": 3186,
     "unique": 712,
@@ -143,11 +234,11 @@
     "unique_faces": 524100
   },
   "after": {
-    "objects": 3217,
-    "unique": 768,
-    "instances": 2449,
-    "faces": 1341811,
-    "unique_faces": 632910
+    "objects": 4006,
+    "unique": 855,
+    "instances": 3151,
+    "faces": 6243017,
+    "unique_faces": 975644
   },
   "seconds": {},
   "previous_seconds": null,
@@ -155,10 +246,25 @@
     "packed": [
       "asphalt_01_diff_1k.jpg",
       "asphalt_01_rough_1k.jpg",
+      "bamboo_prop_color_128",
+      "beech_bark_color_128",
+      "beech_leaves_color_512",
+      "cherry_bark_color_256",
+      "cherry_bark_color_256.001",
+      "cherry_blossom_color_1024",
       "forest.exr",
+      "garden_pine_needles_color_512",
+      "hazel_bark_color_16",
+      "hazel_leaves_color_256",
+      "juniper_bark_color_16",
+      "juniper_needles_color_256",
+      "leafy_grass.jpg",
       "logo.png",
       "pavement_01_diff_1k.jpg",
       "pavement_01_rough_1k.jpg",
+      "pine_bark_color_256",
+      "plane_bark_color_256",
+      "plane_leaves_color_512",
       "PlaneBarkMottle",
       "PlaneLeafClusters"
     ],
@@ -168,8 +274,8 @@
   },
   "source": "e9b6aff2ffe2cf195adb017356e9acc9dfe2cc50",
   "source_bytes": 8567352,
-  "bytes": 15642846,
-  "sha256": "1933dcd942628543a6d2def69857cdff162c3ea1b3e09ef885c1221e6cc1a3a6",
+  "bytes": 23968724,
+  "sha256": "31118d60afcebbeaa1797926af93cc5c57df8780f8fbf63b27b19f0e62e58e7f",
   "comparison": "3ddfafc / V3",
   "comparison_bytes": 13251677
 }

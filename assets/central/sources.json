@@ -1,0 +1,50 @@
+[
+ {
+  "name": "Hazel Shrub",
+  "url": "https://tevy.dev/models/hazel-shrub/v1/lod2.glb",
+  "sha256": "71a3d04647b637dd15f258ea0ef56f1bc923addf66301d68bd0416347b985ed8",
+  "license": "CC0-1.0",
+  "source_sha256": "64cae6a617c34e83efcd3db9d03976ca334c6327da91b7eb9817248747d2d789"
+ },
+ {
+  "name": "European Beech",
+  "url": "https://tevy.dev/models/european-beech/v1/lod2.glb",
+  "sha256": "712ebc031b5d66af0919c21eb8e11bd228117a4d47df3085ac04ae5173a9b3ff",
+  "license": "CC0-1.0",
+  "source_sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00"
+ },
+ {
+  "name": "Cherry Blossom Tree",
+  "url": "https://tevy.dev/models/cherry-blossom-tree/v1/lod1.glb",
+  "sha256": "8715dd53284df1e24449124060c6aa71649ad6816afe79359520cdafc507bdd9",
+  "license": "CC0-1.0",
+  "source_sha256": "02bffd00e029da46e51c26ba92bff3d97046ea4a02419a9fc68130335e006225"
+ },
+ {
+  "name": "Common Juniper",
+  "url": "https://tevy.dev/models/juniper-shrub/v1/lod2.glb",
+  "sha256": "a0707fada93c4e0680073aaae8a8a2d55a2f78e1129f55d8b190e532f43db92e",
+  "license": "CC0-1.0",
+  "source_sha256": "a564dd6e7326a7ce73a14b02c66c6373f3549c68714cd7dd2bf0bf5f761e566a"
+ },
+ {
+  "name": "Pruned Garden Pine",
+  "url": "https://tevy.dev/models/pruned-garden-pine/v1/lod2.glb",
+  "sha256": "60bd012701ecde14e7f48ccdf7fb0779b2be94feecd47fa14ad8e3f2240f7064",
+  "license": "CC0-1.0",
+  "source_sha256": "a350d0423a707eb2d3b77ca005cbb7f998b35aefd6888b06c04fc2966e975425"
+ },
+ {
+  "name": "Plane Tree",
+  "url": "https://tevy.dev/models/plane-tree/v1/lod2.glb",
+  "sha256": "9acd2963ea75c09110854f74c43e19f9063be3ff50a95f1018e0956787e74e5a",
+  "license": "CC0-1.0",
+  "source_sha256": "76001c5667fb27e2e3da3d9b512ab33a2108dd67bb98231ec69f55f069158da2"
+ },
+ {
+  "name": "Leafy Grass",
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+  "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+  "license": "CC0-1.0"
+ }
+]

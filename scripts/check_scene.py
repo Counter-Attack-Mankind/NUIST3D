@@ -62,6 +62,30 @@ print('checked',len(os),packed,'invalid',invalid[:10],'zero',sum(zero.values()),
 qa['reopen']=dict(packed=packed,invalid=invalid,degenerate=zero,blender=bpy.app.version_string)
 if not published:(root/'.work/reopened.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf8')
 assert not invalid and not zero
+if 'landmarks' in qa:
+    report=qa['landmarks']
+    sites={o['id']:o for o in os if o.get('landmark')}
+    assert set(sites)==set(report['sites'])
+    for k,o in sites.items():
+        assert abs(max(v.co.z for v in o.data.vertices)-report['sites'][k]['highest'])<.01
+    gate=next(o for o in os if o.get('poi')==44 and o.get('axis')=='R594682485_0')
+    deps=bpy.context.evaluated_depsgraph_get()
+    for x in [-4.6,-2.5,0,2.5,4.6]:
+        for z in [.4,1.8,4.6]:
+            u,v=[gate.matrix_world@Vector((x,y,z)) for y in [-6,6]]
+            hit=s.ray_cast(deps,u,(v-u).normalized(),distance=(v-u).length)
+            assert not hit[0],(x,z,hit[4].name)
+    print('Central landmark heights and 15 gate rays verified.')
+if qa.get('spring'):
+    from collections import Counter
+    trees=[o for o in os if o.get('plant_asset')]
+    report=qa['spring']['planting']
+    assert Counter(o['plant_asset'] for o in trees)==report['assets']
+    assert len({o.data for o in trees})==6
+    assert Counter(o['placement'] for o in trees if o['plant_asset']=='cherry-blossom-tree')==report['avenue']
+    assert len({o['residence_id'] for o in os if o.get('residence_id')})==37
+    for name in ['cherry_blossom_color_1024','leafy_grass.jpg','plane_leaves_color_512','beech_leaves_color_512']:
+        assert name in packed and bpy.data.images[name].size[0]>0,name
 if s.get('detail_basis'):
     # Rays through the actual saved mesh and facade, at body and overhead heights.
     from math import sin,cos,radians
