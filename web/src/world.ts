@@ -4,6 +4,7 @@ import {MeshBVH} from 'three-mesh-bvh'
 type Index={version:number,nodes:[number,string,string][]}
 type Part={box:Box3,name:string,matrix:Matrix4,inverse:Matrix4,mesh:Mesh}
 export type Hit={name:string,point:Vector3,normal:Vector3,depth:number}
+const materialName=(m:Mesh)=>Array.isArray(m.material)?m.material[0].name:m.material.name
 const cell=(x:number)=>Math.floor(x/12)
 const down=new Vector3(0,-1,0)
 const trees=new WeakMap<Mesh['geometry'],MeshBVH>()
@@ -19,7 +20,7 @@ function tree({geometry}:Mesh){
 // Keep world transforms before instancing detaches the original GLB nodes.
 export class World {
   private cells=new Map<number,Part[]>()
-  constructor(data:Index,bounds:Float32Array,nodes:Object3D[]){
+  constructor(data:Index,bounds:Float32Array,nodes:Object3D[],beds:Mesh[]){
     if(data.version!==2||bounds.length!==data.nodes.length*6)throw Error('请重新导出校园碰撞数据')
     const owners=new Set(nodes)
     data.nodes.forEach(([i,label,id],j)=>{
@@ -32,21 +33,25 @@ export class World {
         // Child GLB nodes (library wings, etc.) have separate IDs and transforms.
         if(mesh!==node&&(mesh.parent!==node||owners.has(mesh)))return
         // Some legacy props combine rigid stairs with ornamental shrubs.
-        if(mesh.material.name==='Tree')return
+        if(materialName(mesh)==='Tree')return
         const matrix=mesh.matrixWorld.clone(),inverse=matrix.clone().invert()
         const g=mesh.geometry
         if(!g.boundingBox)g.computeBoundingBox()
         const box=g.boundingBox.clone().applyMatrix4(matrix)
         if(!outer.intersectsBox(box.clone().expandByScalar(.01)))throw Error('模型与边界不符 '+name)
-        const part={box,matrix,inverse,mesh,name}
-        for(let x=cell(box.min.x);x<=cell(box.max.x);x++)
-          for(let z=cell(box.min.z);z<=cell(box.max.z);z++){
-            const key=x*65536+z
-            if(!this.cells.has(key))this.cells.set(key,[])
-            this.cells.get(key)!.push(part)
-          }
+        this.register(mesh,name,box,matrix,inverse)
       })
     })
+    for(const bed of beds)this.register(bed,bed.name,new Box3().setFromObject(bed),new Matrix4(),new Matrix4())
+  }
+  private register(mesh:Mesh,name:string,box:Box3,matrix:Matrix4,inverse:Matrix4){
+    const part={box,matrix,inverse,mesh,name}
+    for(let x=cell(box.min.x);x<=cell(box.max.x);x++)
+      for(let z=cell(box.min.z);z<=cell(box.max.z);z++){
+        const key=x*65536+z
+        if(!this.cells.has(key))this.cells.set(key,[])
+        this.cells.get(key)!.push(part)
+      }
   }
   nearby(p:Vector3,r:number){
     const set=new Set<Part>()
@@ -57,19 +62,28 @@ export class World {
     return set
   }
   ground(x:number,z:number,y=3.25){
+    return this.surface(x,z,y).height
+  }
+  water(x:number,z:number){return this.surface(x,z,200,true).height}
+  surface(x:number,z:number,y:number,waterOnly=false){
     const origin=new Vector3(x,y,z),ray=new Ray()
-    let floor=-Infinity
+    let floor=-Infinity,material=""
     for(const {mesh,box,inverse,matrix} of this.cells.get(cell(x)*65536+cell(z))??[]){
+      if(waterOnly&&materialName(mesh)!=="Water")continue
       if(x<box.min.x||x>box.max.x||z<box.min.z||z>box.max.z||box.min.y>y||box.max.y<=floor)continue
       const hit=tree(mesh).raycastFirst(ray.set(origin,down).applyMatrix4(inverse),DoubleSide)
-      if(hit)floor=Math.max(floor,hit.point.applyMatrix4(matrix).y)
+      if(hit){
+        const h=hit.point.applyMatrix4(matrix).y
+        if(h>floor){floor=h;material=materialName(mesh)}
+      }
     }
-    return floor
+    return {height:floor,material}
   }
   // Broad phase in local space, narrow phase in metres even for nonuniform scales.
   triangles(p:Vector3,r:number,visit:(t:Triangle,name:string)=>void){
     const t=new Triangle(),s=new Sphere()
     for(const {mesh,inverse,matrix,name} of this.nearby(p,r)){
+      if(materialName(mesh)==="Water")continue
       s.set(p,r).applyMatrix4(inverse)
       tree(mesh).shapecast({
         intersectsBounds:box=>box.intersectsSphere(s),

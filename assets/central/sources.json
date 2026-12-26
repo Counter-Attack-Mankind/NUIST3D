@@ -46,5 +46,12 @@
   "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
   "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
   "license": "CC0-1.0"
+ },
+ {
+  "name": "Ginkgo Tree",
+  "url": "https://tevy.dev/models/ginkgo-tree/v1/lod0.glb",
+  "sha256": "c89c1b53f9728a49c6bbdcf9e98fc6d85e9c0a1267f6d5fe05be724620ded846",
+  "license": "CC0-1.0",
+  "source_sha256": "90e12309f917844ca7b1ee3bdf9866527396650b5dd5baf963c8f88daa6114cd"
  }
 ]

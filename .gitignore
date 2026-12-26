@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 /local-backup/
+/references/校园实景/
 /pilot/local/
 /v03/local/
 /v03/candidate.blend

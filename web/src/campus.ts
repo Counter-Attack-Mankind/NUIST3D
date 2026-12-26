@@ -1,6 +1,11 @@
+import {northRoad} from './north-road'
+import {isLawn} from './grass'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {World} from './world'
+import grassNormal from './leafy_grass.jpg'
+import pebbles from './pebbles.jpg'
+import {basin} from './basin'
 import {inlandWater} from './water'
 
 export async function campus(progress:(n:number)=>void){
@@ -24,16 +29,76 @@ export async function campus(progress:(n:number)=>void){
   const root=g.scene
   root.updateMatrixWorld(true)
   const nodes=await g.parser.getDependencies('node')
-  const world=new World(data,new Float32Array(grid),nodes)
+
   const buckets=new Map<string,T.Mesh[]>()
+  const season=new URLSearchParams(location.search).get('season')
+  // Share the GLB's Poly Haven Leafy Grass albedo across all lawns.
+  const materials:T.MeshStandardMaterial[]=await g.parser.getDependencies('material')
+  const lawn=materials.find(m=>m.name==='中苑 · 春草')?.map
+  const loader=new T.TextureLoader()
+  const [normal,stone]=await Promise.all([loader.loadAsync(grassNormal),loader.loadAsync(pebbles)])
+  normal.flipY=stone.flipY=false
+  stone.colorSpace=T.SRGBColorSpace
+  for(const tex of [normal,stone,lawn])if(tex){
+    tex.wrapS=tex.wrapT=T.RepeatWrapping
+    tex.anisotropy=4
+  }
+  const beds:T.Mesh[]=[]
   root.traverse(o=>{
     if(!(o instanceof T.Mesh))return
     const m=o.material as T.MeshStandardMaterial
-    if(m.name==='Water')inlandWater(m)
+    if(m.name==='Base' && (o.parent?.userData.name==='Ground'||o.userData.name==='Ground')){
+      const asphalt=materials.find(mat=>mat.name==='West asphalt')?.map
+      if(asphalt)northRoad(m,asphalt)
+    }
+    if(lawn && isLawn(m.name)){
+      m.map=lawn
+      m.normalMap=normal
+      m.normalScale.set(.38,.38)
+      m.roughness=.94
+      m.color.setRGB(.49,1.08,.39)
+      m.onBeforeCompile=shader=>{
+        shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+          #include <map_fragment>
+          vec3 broad=texture2D(map,mat2(.19,.12,-.12,.19)*vMapUv).rgb;
+          diffuseColor.rgb*=clamp(.65+1.8*broad.g,.74,1.32);
+        `)
+      }
+    }
+    if(m.name==='E5 · 毛石护坡'){
+      m.map=stone
+      m.color.setRGB(.76,.79,.8)
+    }
+    if(m.name==='E5 · 桥面细石' && /聚贤桥/.test(o.name+(o.parent?.name||''))){
+      // Modulate the original granite with low-frequency weathering and joint stains.
+      const aged=m.clone()
+      aged.color.setRGB(.86,.86,.79)
+      aged.roughness=.91
+      aged.onBeforeCompile=shader=>{
+        shader.uniforms.uPatina={value:stone}
+        shader.fragmentShader='uniform sampler2D uPatina;\n'+shader.fragmentShader
+          .replace('#include <map_fragment>',`
+            #include <map_fragment>
+            float wear=texture2D(uPatina,vMapUv*.235).g;
+            diffuseColor.rgb*=mix(vec3(.52,.57,.48),vec3(1.08),smoothstep(.012,.22,wear));
+          `)
+      }
+      o.material=aged
+    }
+    if(m.name==='Water'){
+      beds.push(basin(o,stone))
+      inlandWater(m)
+      o.castShadow=false
+      return
+    }
     if(/leaves|Leaf|needles|blossom|叶片|校标/.test(m.name)){
       m.transparent=false;m.alphaTest=.42;m.side=T.DoubleSide;m.depthWrite=true
-      if(m.name.includes('银杏'))m.color.setRGB(1.8,1,.24)
-      if(m.name.includes('橙红'))m.color.setRGB(2,.55,.2)
+      // Keep source autumn and blossom textures available as separate previews.
+      if(m.name.startsWith('ginkgo_leaves') && season!=='autumn')m.color.setRGB(.21,.67,.46)
+      if(season==='autumn' && m.name.startsWith('plane_leaves'))m.color.setRGB(1.94,.73,.26)
+      if(season==='autumn' && m.name.startsWith('beech_leaves'))m.color.setRGB(2.28,.36,.16)
+      if(m.name.includes('橙红') && season==='autumn')m.color.setRGB(2,.55,.2)
+      if(m.name.includes('blossom') && season!=='spring')m.color.setRGB(.09,.32,.058)
     }
     // Blender object-coordinate textures need UVs for glTF rendering.
     if(m.map && !o.geometry.getAttribute('uv')){
@@ -43,7 +108,8 @@ export async function campus(progress:(n:number)=>void){
       for(let i=0;i<pos.count;i++){
         point.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
         uv[i*2]=point.x/4
-        uv[i*2+1]=-point.z/4
+        uv[i*2+1]=m.map===stone ? point.y/2.5 : -point.z/4
+        if(m.map===stone)uv[i*2]=(point.x+point.z)/2.5
       }
       o.geometry.setAttribute('uv',new T.BufferAttribute(uv,2))
       for(const map of [m.map,m.roughnessMap])if(map){
@@ -64,6 +130,8 @@ export async function campus(progress:(n:number)=>void){
     if(!buckets.has(key))buckets.set(key,[])
     buckets.get(key)!.push(o)
   })
+  const world=new World(data,new Float32Array(grid),nodes,beds)
+  root.add(...beds)
   for(const group of buckets.values()){
     if(group.length<2)continue
     const first=group[0]

@@ -1,5 +1,13 @@
 # NUIST3D · 南京本部 2024–2025
 
+[六处建筑实景、修改前后](references/校园实景/六处建筑外观.html) · [本轮外观修订记录](data/environment/photo26.md)
+
+[实景与模型审核 · 首批 8 项](references/校园实景/打开审核.html) · [审核与导出说明](references/实景审核说明.md)
+
+[第五阶段 · 东苑实景修复和证据等级](data/environment/east-repair.md) · [本机对照页](.work/e5/compare.html) · [东苑漫游](http://localhost:5173/?east=met)（本地 Vite 启动后，用 [ 和 ] 换景）
+
+[环境第三批 · 银杏友谊林、气象楼花池与 29 条飞行回归](data/environment/flora.md)
+
 [环境第二批 · 群英河、聚贤桥与 25 条飞行回归](data/environment/water.md)
 
 [环境第一批 · 东苑道路、实景依据与 19 条飞行回归](data/environment/README.md)

@@ -1,0 +1,255 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南信大 · 实景核对</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183936;--teal:#086754;--line:#d3e0dc;--muted:#536d67}
+body{margin:0;background:#eef3f1;color:var(--ink);font:15px/1.55 system-ui,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+.wrap,header,main{width:min(1440px,95%);margin:auto}
+.top{background:#103c38;color:#fff;padding:22px 0}
+.wrap,nav,.filters,.meta,.tools,.row,.caption{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:2px;color:#91e3c0;font-size:12px}
+h1{font-size:25px;margin:0}h2{font-size:21px;margin:5px 0}
+.wrap>div:first-child,.caption strong,.push{margin-right:auto}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:white;padding:7px 12px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:#29aa84}
+button.active,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.top button{color:white;background:transparent;border-color:#66928a}
+.top #save{background:#b5f3cf;color:#123932;border-color:transparent;font-weight:bold}
+header{position:sticky;top:0;z-index:3;background:#eef3f1;padding:12px 0;border-bottom:1px solid var(--line)}
+nav{margin-bottom:9px}nav button{font-weight:600}#query{flex:1;min-width:160px}
+#message{color:#984106}#count{margin-left:auto;font-size:14px}
+section{background:#fff;padding:19px 22px;border:1px solid var(--line);margin:14px 0;border-radius:12px;scroll-margin-top:155px;box-shadow:0 2px 4px #1231}
+small{display:block;color:var(--muted);font-size:14px}p{margin:6px 0 12px}
+a{color:var(--teal);margin-right:12px;text-underline-offset:3px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;min-width:0}figure:only-child{grid-column:1/-1}
+.caption{padding:6px 0;font-size:14px;min-height:42px}
+.caption button{padding:3px 9px}
+.stage{background:#152c2b;height:clamp(270px,27vw,435px);display:grid;place-items:center;border-radius:8px;overflow:hidden;position:relative}
+img,video{display:block;width:100%;height:100%;object-fit:contain;min-height:0;position:absolute}
+img{cursor:crosshair}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#df541c;border:2px solid white;border-radius:50%;color:white;pointer-events:none;width:26px;text-align:center;box-shadow:0 2px 6px #0008}
+.tools{margin:14px 0 8px}.tools small{margin-left:auto}
+textarea{width:100%;resize:vertical;display:block;background:#f8fbfa}
+:focus-visible{outline:3px solid #efb04e}details{margin-top:10px;color:var(--muted)}summary{cursor:pointer}
+#empty{text-align:center;padding:45px}main{padding-bottom:15vh}
+@media(max-width:960px){header{position:static}article{grid-template-columns:1fr}.stage{height:52vw}section{padding:12px}.wrap>div:first-child{width:100%}select{flex:1 1 120px}#count{margin:0}button{padding:7px 9px}section{scroll-margin-top:10px}}
+</style>
+<div class="top"><div class="wrap"><div><div class="brand">NUIST 3D　 /　南京本部　2024–2025</div><h1>实景与模型审核</h1></div>
+<button id="restore">导入记录</button><input id="file" type="file" accept=".json" hidden>
+<button id="save">导出全部审核记录 ↓</button></div></div>
+<header>
+<nav id="tabs"><strong id="count" aria-live="polite"></strong></nav>
+<div class="filters">
+<select id="area" aria-label="区域"></select><select id="kind" aria-label="类型"></select>
+<select id="year" aria-label="发布年份"><option value="">全部发布年份</option><option value="target">2024–2025 发布</option><option value="older">2024 年以前</option><option value="later">2025 年以后</option><option value="unknown">发布日期未知</option></select>
+<select id="state" aria-label="审核状态"></select><input type="search" id="query" placeholder="搜标题、特征或备注" aria-label="搜索">
+<button id="clear">清空筛选</button></div>
+<div id="message" role="status"></div></header>
+<main><details><summary>审核说明　·　仅供本机研究</summary>左侧看实景，右侧看对应模型。点击画面标点，点原图放大。时间默认指发布日。A 为实测或工程记录，B 为多源印证，C 为单项线索，D 为估算。判断和备注自动暂存于当前浏览器。导出后把审核结果.json 放在本页旁边，导入时只补空白项。历史模型仅供查看。漫游链接需要本机 Vite。<br>照片与全景不随项目发布。地图数据 © OpenStreetMap contributors，ODbL。</details>
+<div id="empty" hidden>本组未找到资料，请切换到“全部资料”或清空筛选。</div></main>
+<script>
+const items=/*ITEMS*/[]
+const prefix='nuist-review-v1:'
+const form=[]
+const $=id=>document.getElementById(id)
+const states=['待核','符合记忆','部分符合','地点不对','年代不符','看不清']
+const areas=/*AREAS*/[]
+const choices=(select,labels)=>labels.forEach(label=>el(select,'option',label))
+for(const [id,title,list] of [['area','全部区域',areas],['kind','全部类型',[...new Set(items.map(i=>i.kind))]],['state','全部状态',states]]){
+ el($(id),'option',title).value=''
+ choices($(id),list)
+}
+function read(key){
+ try{return JSON.parse(localStorage.getItem(prefix+key))||{}}
+ catch{$('message').textContent='无法读取暂存，请导出备份。';return {}}
+}
+function persist(data){
+ try{localStorage.setItem(prefix+data.key,JSON.stringify(data))}
+ catch{$('message').textContent='暂存失败，请立即导出。'}
+}
+function el(parent,tag,text=''){
+ const e=document.createElement(tag);e.textContent=text;parent.append(e);return e
+}
+const issues=['外观与轮廓','道路与高差','门窗与台阶','植被与花坛','河岸与水体','设施与标识','材质与颜色','位置与年代','其他']
+function fit(img){
+ const scale=Math.min(img.clientWidth/img.naturalWidth,img.clientHeight/img.naturalHeight)
+ const w=scale*img.naturalWidth,h=scale*img.naturalHeight
+ return {w,h,x:(img.clientWidth-w)/2,y:(img.clientHeight-h)/2}
+}
+const touched=r=>!!(r.note||r.issue||r.pins?.length||r.correctedArea||r.status!=='待核')
+const first=['met','stairs','cross','wenAerial','gym','library','clock','js']
+const rank=i=>first.includes(i.viewId)&&(i.viewId!=='clock'||i.kind==='视频帧')?first.indexOf(i.viewId):100
+items.sort((a,b)=>rank(a)-rank(b)||Number(!!b.comparison)-Number(!!a.comparison))
+let group=items.some(i=>rank(i)<100)?0:2
+const modes=[i=>rank(i)<100,i=>i.comparison,()=>true,i=>i.src&&!i.comparison,(i,f)=>touched(f.entry())]
+const tabs=['首批重点','实景对照','全部资料','未配模型','我的意见'].map((label,i)=>{
+ const b=el($('tabs'),'button',label);$('tabs').insertBefore(b,$('count'))
+ b.onclick=()=>{group=i;filter();window.scrollTo(0,0)}
+ return b
+})
+function update(){
+ tabs.forEach((b,i)=>b.classList.toggle('active',group===i))
+ $('empty').hidden=form.some(f=>!f.s.hidden)
+ $('count').textContent='显示 '+form.filter(f=>!f.s.hidden).length+' 条 · 有意见或判断 '+form.filter(f=>touched(f.entry())).length+' / '+form.length
+}
+function filter(){
+ const q=$('query').value.trim().toLowerCase()
+ for(const f of form){const {s,item,status,note,place,issue}=f
+  const year=Number(item.published?.slice(0,4))
+  const period=!year?'unknown':year<2024?'older':year>2025?'later':'target'
+  const areas=[place.value||item.area,...(item.related||[])]
+  s.hidden=!!(!modes[group](item,f)||($('area').value&&!areas.includes($('area').value))||
+    ($('kind').value&&$('kind').value!==item.kind)||($('state').value&&$('state').value!==status.value)||
+    ($('year').value&&$('year').value!==period)||
+    ![...areas,item.name,item.note,item.topic,item.title,item.key,item.publisher,item.objectId,item.viewId,issue.value,note.value].join(' ').toLowerCase().includes(q))
+ }
+ update()
+}
+for(const id of ['area','kind','state','year','query'])$(id).oninput=filter
+$('clear').onclick=()=>{for(const id of ['area','kind','state','year','query'])$(id).value='';filter()}
+function external(parent,url,title){
+ const a=el(parent,'a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+}
+for(const item of items){
+ const s=el(document.querySelector('main'),'section')
+ el(s,'small',[item.area,item.topic,item.kind,item.grade,item.publisher].filter(Boolean).join(' · '));el(s,'h2',item.name)
+ el(s,'small',['发布 '+(item.published||'未知'),item.event&&'活动 '+item.event,
+  !['文献','工程','地图'].includes(item.kind)&&'拍摄 '+(item.captured||'未知'),item.size?.join(' × ')].filter(Boolean).join('　'))
+ if(item.title)el(s,'small',item.title)
+ const p=el(s,'p',item.note+'　')
+ if(item.url)external(p,item.url,item.times?'视频页':'来源页')
+ if(item.original)external(p,item.original,'原件链接')
+ if(item.attachment)external(p,item.attachment,item.parent?'本地路线 PDF':'本地附件')
+ if(item.alternate)external(p,item.alternate.url,'同路线托福图')
+ for(const t of item.times||[])external(p,item.url+'?t='+t,[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'))
+ let pins=[],reviewedHash='',history=false
+ const shots=el(s,'article')
+ if(item.comparison&&!item.src)el(p,'strong','本机缺少实景原件，仅显示模型。')
+ if(item.seconds!=null)el(p,'b','官网视频 00:'+String(item.seconds).padStart(2,'0'))
+ const stages=[]
+ function draw(){
+  for(const {box,img,side} of stages){
+   box.querySelectorAll('.pin').forEach(n=>n.remove())
+   if(!img.naturalWidth || !box.clientWidth)continue
+   const rect=fit(img)
+   pins.forEach((pt,i)=>{
+    if(pt.side!==side || (side==='model'&&(history||reviewedHash!==item.glbHash)))return
+    const pin=el(box,'span',i+1);pin.className='pin'
+    pin.style.left=rect.x+pt.x*rect.w+'px';pin.style.top=rect.y+pt.y*rect.h+'px'
+   })
+  }
+  undo.disabled=!pins.length
+  summary.textContent=(pins.length?'已标 '+pins.length+' 点 · ':'')+(reviewedHash&&reviewedHash!==item.glbHash?'旧版意见，模型标点已隐藏':'点击图片标点，按编号写备注')
+ }
+ function panel(url,label,side){
+  if(!url)return
+  const fig=el(shots,'figure'),cap=el(fig,'div');cap.className='caption'
+  el(cap,'strong',label)
+  const box=el(fig,'div');box.className='stage'
+  if(item.video){const v=el(box,'video');v.src=url;v.controls=true;v.preload='none';return}
+  const img=el(box,'img');img.loading='lazy';img.alt=item.name+' · '+label
+  stages.push({box,img,side})
+  img.onload=draw
+  img.onerror=()=>{img.hidden=true;img.style.display='none';el(box,'span','预览不可用，请查看原图').style.color='white'}
+  img.src=url
+  new ResizeObserver(draw).observe(box)
+  const prev=item.before||item.model
+  if(side==='model'&&prev){
+   const btn=el(cap,'button',item.before?'修改前':'历史图')
+   btn.onclick=()=>{
+    history=!history
+    img.src=history?prev:url;link.href=img.src
+    btn.textContent=history?'返回对照':item.before?'修改前':'历史图'
+    cap.firstChild.textContent=history?'历史模型':label;draw()
+   }
+  }
+  if(side==='model'&&item.live)external(cap,item.live,'漫游 ↗')
+  external(cap,url,'原图 ↗');const link=cap.lastChild
+  img.onclick=e=>{
+   if(side==='model'&&(history||reviewedHash!==item.glbHash)){
+    summary.textContent=history?'切回对照后可标点':'旧版意见，请先导出留档';return
+   }
+   const r=fit(img),x=(e.offsetX-r.x)/r.w,y=(e.offsetY-r.y)/r.h
+   if(x<0||x>1||y<0||y>1||!img.naturalWidth)return
+   pins.push({side,x:+x.toFixed(5),y:+y.toFixed(5)});draw();commit()
+  }
+ }
+ panel(item.src,item.kind+' · 参考','source')
+ if(item.model&&!item.comparison)external(p,item.model,'查看历史模型')
+ panel(item.comparison,item.current?'当前模型 · '+item.viewId:'存档模型 · '+item.viewId,'model')
+ if(item.comparison)el(s,'small',item.objectId+'　·　参考视角未经标定，请先核对方向和构件，勿直接量距。')
+ const tools=el(s,'div');tools.className='tools'
+ const undo=el(tools,'button','撤销标点')
+ const summary=el(tools,'small')
+ if(!stages.length){undo.hidden=summary.hidden=true}
+ undo.onclick=()=>{pins.pop();draw();commit()}
+ const status=el(tools,'select')
+ choices(status,states);status.ariaLabel='判断'
+ const place=el(tools,'select');place.ariaLabel='修正区域'
+ el(place,'option','保留原分类').value='';choices(place,areas)
+ const issue=el(tools,'select');issue.ariaLabel='问题分类'
+ el(issue,'option','问题分类').value='';choices(issue,issues)
+ tools.append(undo,summary)
+ const note=el(s,'textarea');note.ariaLabel='审核备注';note.placeholder='例　① 雨棚应更深。② 右侧还有一条小路。只写记得的部分即可。'
+ function fill(old){
+  status.value=states.includes(old.status)?old.status:'待核';note.value=old.note||''
+  place.value=areas.includes(old.correctedArea)?old.correctedArea:''
+  issue.value=old.issue||'';pins=old.pins||[]
+  reviewedHash=old.glbHash||item.glbHash;draw()
+ }
+ fill(read(item.key))
+ const entry=()=>({key:item.key,area:item.area,name:item.name,status:status.value,note:note.value,correctedArea:place.value,
+  issue:issue.value,pins,viewId:item.viewId,objectId:item.objectId,pose:item.pose,fov:item.fov,glbHash:reviewedHash,seconds:item.seconds})
+ const next=el(s,'div');next.className='row';next.style.marginTop='12px'
+ for(const [label,step] of [['上一项',-1],['下一项',1]]){
+  const b=el(next,'button',label)
+  b.onclick=()=>{
+   const shown=form.filter(f=>!f.s.hidden)
+   const i=shown.findIndex(f=>f.s===s)+step
+   if(shown[i])shown[i].s.scrollIntoView()
+   else window.scrollTo(0,0)
+  }
+ }
+ const exportButton=el(next,'button','导出全部记录');exportButton.style.marginLeft='auto'
+ exportButton.onclick=()=>$('save').click()
+ const commit=()=>{persist(entry());update()}
+ status.onchange=place.onchange=issue.onchange=note.oninput=commit
+ form.push({entry,status,s,item,note,place,fill,issue})
+
+}
+// Keep the card in place while its reviewer types a note after choosing a status.
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async event=>{
+ try{
+  const data=JSON.parse((await event.target.files[0].text()).replace(/^\uFEFF/,''))
+  if(!Array.isArray(data)||data.some(r=>!r||typeof r.key!=='string'||(r.issue&&!issues.includes(r.issue))||(r.glbHash&&typeof r.glbHash!=='string')||
+    (r.pins!=null&&(!Array.isArray(r.pins)||r.pins.some(p=>!p||!['model','source'].includes(p.side)||![p.x,p.y].every(v=>Number.isFinite(v)&&v>=0&&v<=1))))||!states.includes(r.status)||typeof r.note!=='string'||(r.correctedArea&&!areas.includes(r.correctedArea))))throw Error()
+  let count=0
+  for(const r of data){
+   const f=form.find(f=>f.item.key===r.key)
+   if(!f||touched(f.entry())||!touched(r))continue
+   f.fill(r);persist(f.entry());count++
+  }
+  $('message').textContent='已补入 '+count+' 条，保留已有审核。';filter()
+ }catch{$('message').textContent='无法导入，请选择本页导出的 JSON。'}
+ event.target.value=''
+}
+function openItem(){
+ const id=location.hash.slice(1)
+ if(id&&items.some(i=>i.key===id)){
+  group=2
+  for(const key of ['area','kind','state','year'])$(key).value=''
+  $('query').value=id
+ }
+ filter()
+}
+window.addEventListener('hashchange',openItem)
+openItem()
+document.querySelector('#save').onclick=()=>{
+ const file=new Blob([JSON.stringify(form.map(f=>f.entry()),null,2)],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='审核结果.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+</script></html>
+

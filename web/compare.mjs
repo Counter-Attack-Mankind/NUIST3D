@@ -1,9 +1,11 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-import {mkdirSync} from 'node:fs'
+import {mkdirSync,readFileSync} from 'node:fs'
 const ground=process.argv.includes('--ground')
 const water=process.argv.includes('--water')
-const dir=(water?'../.work/river/':ground?'../.work/env1/':'../.work/stage4/')+(process.argv[2]||'after')
+const flora=process.argv.includes('--flora')
+const east=process.argv.includes('--east')
+const dir=(east?'../.work/e5/':flora?'../.work/flora/':water?'../.work/river/':ground?'../.work/env1/':'../.work/stage4/')+(process.argv[2]||'after')
 mkdirSync(dir,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist']})
 try{
@@ -11,7 +13,8 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text());if(m.text().startsWith('Campus'))console.log(m.text())})
- await p.goto('http://localhost:5173/')
+ const season=process.argv.find(arg=>/^--(spring|autumn)$/.test(arg))?.slice(2)
+ await p.goto('http://localhost:5173/'+(season?'?season='+season:''))
  await p.waitForSelector('#start:enabled',{timeout:60000})
  await p.click('#start')
  await p.waitForSelector('main',{state:'hidden'})
@@ -38,7 +41,14 @@ try{
   ['lakeClose',-549.9,9,349,0,-.58],
   ['stream',-521,25,0,0,-.6]
  ]
- for(const [name,...pose] of water?riverViews:ground?groundViews:[['high',-247,90,110,0,-.65],['low',-246,5,59,.08,-.1],['ding',-246.4,1.65,49.2,.14,-.04],['auto',-425,2,6,1.724,0]]){
+ const floraViews=[groundViews[0],groundViews[2],groundViews[3],groundViews[6],
+  ['stairs',608.7,-6,-161.7,.32,.04],
+  ['row',401,-8.35,-77,.1,.18],
+  ['crown',400,-4,-77,-.04,.2],
+  ['grove',396,5,-47,.04,-.35],
+  ['eastBank',648,-6,-367,-.72,-.25]]
+ const eastViews=JSON.parse(readFileSync(new URL('./src/east.json',import.meta.url),'utf8')).map(v=>[v.id,...v.pose])
+ for(const [name,...pose] of east?eastViews:flora?(season?floraViews.slice(5,7):floraViews):water?riverViews:ground?groundViews:[['high',-247,90,110,0,-.65],['low',-246,5,59,.08,-.1],['ding',-246.4,1.65,49.2,.14,-.04],['auto',-425,2,6,1.724,0]]){
   await p.evaluate(([x,y,z,yaw,pitch])=>{flight.reset();flight.p.set(x,y,z);Object.assign(flight,{yaw,pitch})},pose)
   await p.waitForTimeout(950)
   console.log(name,await p.evaluate(async()=>{

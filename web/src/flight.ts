@@ -1,7 +1,7 @@
 import {World,type Hit} from './world'
 import {Vector3} from 'three'
 export const cfg={
-  cruise:8,slow:2,fast:24,vertical:4,landing:3,response:7,
+  cruise:48/3.6,slow:2,fast:48/3.6,vertical:4,landing:3,response:7,
   spawn:[-247,73],height:15,max:150,radius:.48,sensitivity:.002,
   fov:75,near:.12,far:3200,chase:4,pitch:-.12,limit:1.5
 }
@@ -24,16 +24,18 @@ export class Flight {
     this.p.set(x,this.world.ground(x,z)+cfg.height,z)
     this.yaw=0;this.pitch=cfg.pitch
   }
+  get depth(){return Math.max(0,this.world.water(this.p.x,this.p.z)-this.p.y)}
   get altitude(){return this.p.y-this.world.ground(this.p.x,this.p.z,this.p.y)}
   update(dt:number,keys:Set<string>){
     const down=(k:string)=>Number(keys.has('Key'+k))
-    const s=keys.has('ControlLeft')?cfg.slow:keys.has('ShiftLeft')?cfg.fast:this.speed
+    const s=keys.has('ControlLeft')?cfg.slow:this.speed
     const target=new Vector3(down('D')-down('A'),0,down('S')-down('W'))
       .normalize().multiplyScalar(s).applyAxisAngle(new Vector3(0,1,0),this.yaw)
-    target.y=(down('E')-down('Q'))*cfg.vertical
+    target.y=(Number(keys.has('Space')||down('E'))-Number(keys.has('ShiftLeft')||keys.has('ShiftRight')||down('Q')))*cfg.vertical
+    target.clampLength(0,cfg.fast)
     if(target.lengthSq())this.landing=false
     if(this.landing)target.y=-cfg.landing
-    if(keys.has('Space')){this.stop();this.hit=undefined;this.cost=0;return}
+    if(keys.has('KeyF')){this.stop();this.hit=undefined;this.cost=0;return}
     this.velocity.lerp(target,1-Math.exp(-cfg.response*dt))
     if(this.velocity.lengthSq()<.0001)this.velocity.setScalar(0)
     const start=performance.now()
@@ -44,6 +46,12 @@ export class Flight {
       const steps=Math.ceil(this.velocity.length()*dt/(cfg.radius*.5))
       for(let i=0;i<steps;i++){
         const next=this.p.clone().addScaledVector(this.velocity,dt/steps)
+        if(this.landing){
+          const water=this.world.water(next.x,next.z)
+          if(this.p.y>=water&&next.y<=water+cfg.radius){
+            next.y=water+cfg.radius;this.stop()
+          }
+        }
         for(let j=0;j<5;j++){
           const hit=this.world.contact(next,cfg.radius)
           if(!hit)break

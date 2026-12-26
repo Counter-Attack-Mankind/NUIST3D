@@ -1,0 +1,42 @@
+{
+  "source": ".work/e5/main.blend",
+  "sha256": "5055423932649cb898d0208e9ebd597f1d96975cbda0040bbc18e6d6e5f970f3",
+  "bytes": 59983686,
+  "blender": "5.3.1",
+  "legacy": {
+    "sha256": "9abd00e263ce8b9e5ff25c9512c3675a9e83ad05a50c735163d1a31116e31b12",
+    "bytes": 42273287
+  },
+  "after": {
+    "objects": 5907,
+    "unique": 984,
+    "instances": 4923,
+    "faces": 14513764,
+    "unique_faces": 1966121,
+    "triangles": 17448712
+  },
+  "materials": 186,
+  "packed": 51,
+  "glb": {
+    "nodes": 5907,
+    "meshes": 984,
+    "materials": 181,
+    "images": 48
+  },
+  "assets": {
+    "campus.glb": {
+      "bytes": 189746800,
+      "sha256": "b6a3391ece0d3dd3b43c2977c91dfc5bc1b4c8a798d8ad279e094e6b7ea8a51c"
+    },
+    "campus.json": {
+      "bytes": 44431,
+      "sha256": "aba705da1ff2fb3b4471c95813a5a044d1790f02332ae76bcda6ef5a73b7defd"
+    },
+    "campus.bin": {
+      "bytes": 26712,
+      "sha256": "cee515cabb2023d94d203342ced73b70cb70ff76218fd10cb3c94a01a7c35a04"
+    }
+  },
+  "colliders": 1113,
+  "projectionFallback": {}
+}

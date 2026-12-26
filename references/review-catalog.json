@@ -1,0 +1,765 @@
+{
+  "glbHash": "a671c09e0df52d2610eba255f8a0e85dd3501b73864592cba26fca2b13398a85",
+  "views": {
+    "axis": {
+      "objectId": "E-335",
+      "pose": [
+        611,
+        -6,
+        -48,
+        0.145,
+        0.12
+      ],
+      "live": "http://localhost:5173/?east=axis",
+      "before": "模型对照/ca5b0b22/axis.jpg",
+      "image": "模型对照/a671c09e/axis.jpg",
+      "sha256": "e5fb052a649e221c3a42e334becb8bd420d114c5b5dde2c8307c3567ea1fc39c",
+      "east5Before": "模型对照/b6a3391e/before-axis.jpg"
+    },
+    "canteen": {
+      "objectId": "W862952691",
+      "pose": [
+        367,
+        -7.9,
+        -369,
+        1.05,
+        0.18
+      ],
+      "live": "http://localhost:5173/?east=canteen",
+      "before": "模型对照/ca5b0b22/canteen.jpg",
+      "image": "模型对照/a671c09e/canteen.jpg",
+      "sha256": "c95966077066f231c768defcf176ebe50fa6fd3677168b1e7378627e0a55802e",
+      "east5Before": "模型对照/b6a3391e/before-canteen.jpg"
+    },
+    "clock": {
+      "objectId": "W862959368",
+      "pose": [
+        -490,
+        30,
+        203,
+        0.07,
+        -0.16
+      ],
+      "image": "模型对照/a671c09e/clock.jpg",
+      "sha256": "2c0a499c02ae72492f444c60e49c40016c73d76ad2cd038e593316b9157af5f1",
+      "before": "模型对照/ca5b0b22/clock.jpg"
+    },
+    "court": {
+      "objectId": "E-335",
+      "pose": [
+        605,
+        -8.21,
+        -96,
+        0.145,
+        0.21
+      ],
+      "live": "http://localhost:5173/?east=court",
+      "before": "模型对照/ca5b0b22/court.jpg",
+      "image": "模型对照/a671c09e/court.jpg",
+      "sha256": "b9690739d11dfe11f243acc2d0114986128ec0ca00a3f2703cc5a130d403855c",
+      "east5Before": "模型对照/b6a3391e/before-court.jpg"
+    },
+    "cross": {
+      "objectId": "两楼间道路",
+      "pose": [
+        514,
+        -8.25,
+        -127,
+        -2.97,
+        -0.09
+      ],
+      "live": "http://localhost:5173/?east=cross",
+      "before": "模型对照/ca5b0b22/cross.jpg",
+      "image": "模型对照/a671c09e/cross.jpg",
+      "sha256": "821e442735deafff8fbdb971396c6844928219cdb0d96dca04dcde28cf3038f1",
+      "east5Before": "模型对照/b6a3391e/before-cross.jpg"
+    },
+    "entry": {
+      "objectId": "E-335",
+      "pose": [
+        603.109,
+        5,
+        -119.234,
+        0.14544,
+        -0.18
+      ],
+      "live": "http://localhost:5173/?east=entry",
+      "before": "模型对照/ca5b0b22/entry.jpg",
+      "image": "模型对照/a671c09e/entry.jpg",
+      "sha256": "b5122ed6777def7a65abf55198fbaa4c5cd8345d916137d5025bd27f7678e1c9",
+      "east5Before": "模型对照/b6a3391e/before-entry.jpg"
+    },
+    "gym": {
+      "objectId": "W478388467",
+      "pose": [
+        800,
+        -8,
+        -257,
+        0,
+        0.05
+      ],
+      "image": "模型对照/a671c09e/gym.jpg",
+      "sha256": "fd213535245bedd0a47935151f2b0c487084ae321dcff4f101ae03baa0908013",
+      "before": "模型对照/ca5b0b22/gym.jpg"
+    },
+    "js": {
+      "objectId": "JS-W / JS-NE / JS-E / JS-SE",
+      "pose": [
+        -519,
+        24,
+        355,
+        0,
+        -0.24
+      ],
+      "image": "模型对照/a671c09e/js.jpg",
+      "sha256": "2ed4da69819fc2ebbd5e5825cf60fc071dd193cad3c6324fcae8b442252c1c77",
+      "before": "模型对照/ca5b0b22/js.jpg"
+    },
+    "library": {
+      "objectId": "W862952701",
+      "pose": [
+        -239,
+        43,
+        90,
+        0.14,
+        -0.25
+      ],
+      "image": "模型对照/a671c09e/library.jpg",
+      "sha256": "016c14c354c6a1b56091110241c8d6f4f7bc09c7b16e2c0aec0877277c6e0e2e",
+      "before": "模型对照/ca5b0b22/library.jpg"
+    },
+    "met": {
+      "objectId": "W478390591",
+      "pose": [
+        599.196,
+        -8.227,
+        -145.949,
+        0.14544,
+        0.16
+      ],
+      "live": "http://localhost:5173/?east=met",
+      "before": "模型对照/ca5b0b22/met.jpg",
+      "image": "模型对照/a671c09e/met.jpg",
+      "sha256": "dfe72fddbc643dda13c77ac86d85e798ab05d95c097962c0358bc132c9013fd7",
+      "east5Before": "模型对照/b6a3391e/before-met.jpg"
+    },
+    "meteorology": {
+      "objectId": "W478390591",
+      "pose": [
+        616,
+        38,
+        -76,
+        0.19,
+        -0.16
+      ],
+      "image": "模型对照/a671c09e/meteorology.jpg",
+      "sha256": "d824edfb1ed73db357ccf0b548a4c84ad6aa0baada2bb14577850b8131cfd6b7",
+      "before": "模型对照/ca5b0b22/meteorology.jpg"
+    },
+    "north": {
+      "objectId": "东苑北门",
+      "pose": [
+        378,
+        -7.95,
+        -452,
+        3.35,
+        0.02
+      ],
+      "live": "http://localhost:5173/?east=north",
+      "before": "模型对照/ca5b0b22/north.jpg",
+      "image": "模型对照/a671c09e/north.jpg",
+      "sha256": "2d56448115dc6246b3d16ad9b7f6de7ac7cfd56cfbd68841ee5e5c8b492f666f",
+      "east5Before": "模型对照/b6a3391e/before-north.jpg"
+    },
+    "path": {
+      "objectId": "E-501",
+      "pose": [
+        612,
+        -8.26,
+        -394,
+        3.51,
+        -0.12
+      ],
+      "live": "http://localhost:5173/?east=path",
+      "before": "模型对照/ca5b0b22/path.jpg",
+      "image": "模型对照/a671c09e/path.jpg",
+      "sha256": "4f872efe60420910aca12b0d86f0f05e04c8cbb1b7646c6a02fe0445e65dae8d",
+      "east5Before": "模型对照/b6a3391e/before-path.jpg"
+    },
+    "platform": {
+      "objectId": "E-501",
+      "pose": [
+        643,
+        -7.6,
+        -331,
+        1.72,
+        -0.1
+      ],
+      "live": "http://localhost:5173/?east=platform",
+      "before": "模型对照/ca5b0b22/platform.jpg",
+      "image": "模型对照/a671c09e/platform.jpg",
+      "sha256": "269e13c05bd91151d1537000192a5c688ee15ca16e6b9b93e43ebc8d88061a23",
+      "east5Before": "模型对照/b6a3391e/before-platform.jpg"
+    },
+    "sign": {
+      "objectId": "我爱南信大 · 心形标识",
+      "pose": [
+        754,
+        -8,
+        -24,
+        0.63,
+        0.03
+      ],
+      "image": "模型对照/a671c09e/sign.jpg",
+      "sha256": "bb954692923042a5629ff86cb61ceb6992b5c4096a0a349c8f0f82e287a024f4",
+      "before": "模型对照/ca5b0b22/sign.jpg"
+    },
+    "stairs": {
+      "objectId": "MET-01",
+      "pose": [
+        608.7,
+        -6,
+        -161.7,
+        0.32,
+        0.04
+      ],
+      "live": "http://localhost:5173/?east=stairs",
+      "before": "模型对照/ca5b0b22/stairs.jpg",
+      "image": "模型对照/a671c09e/stairs.jpg",
+      "sha256": "c008d4025d5d61483f55f8967f41237e2da80e8586bf880bb640fc77c45b86ab",
+      "east5Before": "模型对照/b6a3391e/before-stairs.jpg"
+    },
+    "summit": {
+      "objectId": "E-495",
+      "pose": [
+        623.41,
+        -5.628,
+        -407.45,
+        -2.88,
+        -0.15
+      ],
+      "live": "http://localhost:5173/?east=summit",
+      "before": "模型对照/ca5b0b22/summit.jpg",
+      "image": "模型对照/a671c09e/summit.jpg",
+      "sha256": "30b434feff2cc5cd959a7a627d2cedbc1cdd8159b5f633cfcd148f24887f5f70",
+      "east5Before": "模型对照/b6a3391e/before-summit.jpg"
+    },
+    "wen": {
+      "objectId": "W478391045",
+      "pose": [
+        514,
+        -8.283,
+        -96,
+        1.72,
+        0.04
+      ],
+      "live": "http://localhost:5173/?east=wen",
+      "before": "模型对照/ca5b0b22/wen.jpg",
+      "image": "模型对照/a671c09e/wen.jpg",
+      "sha256": "f84a1c60aa1c5a7a0e5f020c7f853199c28767b121a3ff2a9f8776530343f462",
+      "east5Before": "模型对照/b6a3391e/before-wen.jpg"
+    },
+    "wenAerial": {
+      "objectId": "W478391045",
+      "pose": [
+        540,
+        32,
+        -102,
+        1.75,
+        -0.44
+      ],
+      "image": "模型对照/a671c09e/wenAerial.jpg",
+      "sha256": "05a660954f91b0f8f237a9681eb0696796c58b498b4f12db2de92512e636c239",
+      "before": "模型对照/ca5b0b22/wenAerial.jpg"
+    },
+    "wenDoor": {
+      "objectId": "W478391045",
+      "pose": [
+        488,
+        -8.23,
+        -91.7,
+        1.736,
+        0.29
+      ],
+      "live": "http://localhost:5173/?east=wenDoor",
+      "before": "模型对照/ca5b0b22/wenDoor.jpg",
+      "image": "模型对照/a671c09e/wenDoor.jpg",
+      "sha256": "e14affa04cbbf88fd26a89e3f655c03b153514727b79b0f6c4bbd0fbea590aab",
+      "east5Before": "模型对照/b6a3391e/before-wenDoor.jpg"
+    },
+    "rear": {
+      "objectId": "E-334",
+      "pose": [
+        602.5,
+        -8.25,
+        -114,
+        -2.99,
+        0.12
+      ],
+      "image": "模型对照/a671c09e/rear.jpg",
+      "sha256": "3e36b9485e94303b8e6e33fe56ce79178a0d1008947a02b8ece901cdd48b4d75"
+    },
+    "slope": {
+      "objectId": "群英河 · 西岸护栏",
+      "pose": [
+        634,
+        -6,
+        -357,
+        1.16,
+        -0.32
+      ],
+      "image": "模型对照/a671c09e/slope.jpg",
+      "sha256": "b7f5ca4219b05e981c8e2ca426452f6c32a95480143d60f4742024afbefc4e30"
+    },
+    "plaque": {
+      "objectId": "E-495",
+      "pose": [
+        623.41,
+        -6.18,
+        -407.45,
+        -2.98,
+        -0.32
+      ],
+      "image": "模型对照/a671c09e/plaque.jpg",
+      "sha256": "66dbce8eb4147b98beb631db8edd3fa9ae4a57e7fe56041d8b93da0bf778ccd2"
+    },
+    "riverHigh": {
+      "objectId": "Canal",
+      "pose": [
+        629,
+        60,
+        -434,
+        3.4,
+        -0.52
+      ],
+      "image": "模型对照/a671c09e/riverHigh.jpg",
+      "sha256": "e969f607ee15e18dca0166cdf351a26e0d967e72d25d4fd37cea70ff54a93aa7"
+    },
+    "motto": {
+      "objectId": "R7 · 立己达人",
+      "pose": [
+        681,
+        -7,
+        -187,
+        1.0,
+        0.03
+      ],
+      "image": "模型对照/a671c09e/motto.jpg",
+      "sha256": "1ddffc4f7f210e7519906301543ef0bf4816d2cfe7b1e6dcf8418ce17eef1e47"
+    },
+    "approach": {
+      "objectId": "E-495",
+      "pose": [
+        606,
+        -6.3,
+        -403,
+        -1.25,
+        -0.08
+      ],
+      "image": "模型对照/a671c09e/approach.jpg",
+      "sha256": "9a46315546a9078a1f633dcf18bd7d45f4ee93499605fa8e9e65fb432a4f5371"
+    },
+    "jse": {
+      "objectId": "JS-E",
+      "pose": [
+        -443,
+        15,
+        290,
+        1.14,
+        -0.22
+      ],
+      "image": "模型对照/a671c09e/jse.jpg",
+      "sha256": "f0ad3c6262cbf2c3eb8ff4cc0ca962d5072541d1b6a5abb0ba63261bde302eb6"
+    }
+  },
+  "bindings": {
+    "2780c3fefb19049e6f3867cf89995586638a5c624249b41b5575b72dd15a234f": "gym",
+    "e5d7f433ca8c3149e2335da8a03b98c2adc55fd9886299d05c783e1275de5349": "sign",
+    "8ced2504cb936556aa2b8f125a05a8a02ab27972b041fac374181aaa4544ff37": "clock",
+    "f43477d91cd3eb5345467c1e19f561061fc56bc17198734e09c789e75b56f6ce": "meteorology",
+    "e177f1f3b47e3330919181c8e62fed15f80a7973e9d7301baea370c30a06f5c8": "wenAerial",
+    "7381e0c182325e362f47ebc8c9fa8cd40fc2c3b7578b787c9453a3558c2db18a": "clock",
+    "a1ed837d7190d748ecd2d54ec224991732bd53a19d9d5d9ef95113ef0f6e1720": "library",
+    "e1c9795be779e4a8405da92b460a7d682a413429d0798c430fd82a99bb4abc17": "js",
+    "0baf2fc45e605a198b2005f3bf4e0fbd789156cfa00fd979cd8d2aa1c771ef5c": "met",
+    "44729d9db2de9537e2fa7c6e7b52776d4aa17b0fd58431613b360eda3d1cf76a": "axis",
+    "e0e3c8312726e61da576b8c5617fac8b1e86c27c1ccc558b6d189308b8b12d50": "wen",
+    "392ee6fd953a0bffc2a93101a82e1b406fa02f2509fbeff755d6f769d7be913b": "summit",
+    "e9e8286f33ac2cb64fe8109461e9b445d1c3f057437701774209dcc1a5572043": "path",
+    "e38791c92b3d70e09c6e4ffaa0146adad6b0f5ffaffa169289e3a1db951b3376": "court",
+    "c23450aaa31342809a1dc58bc3f9104ef60d88ee8b8b9dd585b24049789cc258": "stairs",
+    "c30d227aa6f90779dea29864404273064c8d35733840c95686d95db75c566c73": "entry",
+    "9c1128f3c6ee4e9290aec5f042b1b86c44908b82241355f9b7dd6fdf1c1b8bc7": "cross",
+    "b12cf9c181de04bb931ca64f89c2551154381a829eaa8078bff480d1befce7d0": "wen",
+    "c64dcea8f4b0822ba911f4f11045f13699dd6d245930208bbbbcc8679700c20f": "wenDoor",
+    "f9146e1a3972c8f4c992fe715fa3fdbf71d1f207a30947e59a92b3e86975e687": "platform",
+    "40fc9f31237f94a44f7a7d61248e6c164098af506f4c5c02ba937e5e2dc11fd8": "canteen",
+    "aae4b0491d31d9d80e8b651d644373c2175e321e3f8877e6ae847db71915b8cb": "north",
+    "f523c72b19f100180a5cc1033d8e24b23c77934a95782e3919c95bed20e85e22": "wenDoor",
+    "24cc05fc105ee922079090c8f5f587efd51eada88a54d46b58455695e54fc653": "meteorology",
+    "ca32262f48efe146935e91a2236ffa913b453b703993909945e4b5d9dce3bd6b": "platform",
+    "08fe97e0b1ca1dae17b973fe7a32dcad8a8c65f339f24246bd7bc7b692636e9d": "wen",
+    "1a55c3bbc06f9d60ab893584fdf28f26855ddef992b768ef748bcd87ce65cb64": "motto",
+    "bf4192a4ce84f5ebb409e6693b7070d37ae7edd7efe11e983138e1f7cf759576": "rear",
+    "d29d38a358b693344b6ace464cb0105d8ead9b19356c7e14422b597b007b63cf": "wen"
+  },
+  "sources": [
+    {
+      "area": "跨区/02_健步走",
+      "name": "三苑健步走路线",
+      "url": "https://webs.nuist.edu.cn/_s66/2025/0314/c2331a283623/page.psp",
+      "published": "2025-03-14",
+      "note": "仅核对地点顺序，斜视图不能量距。",
+      "original": "https://webs.nuist.edu.cn/_upload/article/images/6a/1e/9db12d1e4013bb42c97cf13b0db5/1779739e-f369-4b28-9000-2676e3ec3150.jpg",
+      "kind": "地图",
+      "size": [
+        798,
+        398
+      ],
+      "key": "7d602eef4d93fcecba51d33b52ba2105cf967b7fb6f9f1cf57673f3aa80a940d",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "跨区/02_健步走/公开参考/三苑健步走路线.jpg"
+    },
+    {
+      "area": "东苑/08_体育馆",
+      "name": "体育馆南广场",
+      "url": "https://webs.nuist.edu.cn/_s66/2024/0329/c2330a240425/page.psp",
+      "published": "2024-03-29",
+      "note": "核对挑檐、支撑和玻璃雨棚，忽略活动装饰。",
+      "original": "https://webs.nuist.edu.cn/_upload/article/images/58/fb/f8003ac943ff976d2bc896ff4635/775c1e2b-c6a5-4741-8c4f-124296a0b6c5.jpg",
+      "kind": "实景",
+      "size": [
+        508,
+        299
+      ],
+      "key": "2780c3fefb19049e6f3867cf89995586638a5c624249b41b5575b72dd15a234f",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "东苑/08_体育馆/公开参考/体育馆南广场.jpg"
+    },
+    {
+      "area": "00_待定位",
+      "name": "健步走 · 支树与绿带",
+      "url": "https://webs.nuist.edu.cn/_s66/2024/0329/c2330a240425/page.psp",
+      "published": "2024-03-29",
+      "note": "仅参考支撑、地被和路缘，校区待核。",
+      "original": "https://webs.nuist.edu.cn/_upload/article/images/58/fb/f8003ac943ff976d2bc896ff4635/8a6779ef-a3e4-4ef4-bbd9-6ad2acdf01bd.jpg",
+      "kind": "实景",
+      "size": [
+        508,
+        267
+      ],
+      "key": "43235264765cfbe688157c1c8b7aa0a2cd0c3ce8b8f1160d742d026b2fa822b3",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/健步走 · 支树与绿带.jpg"
+    },
+    {
+      "area": "00_待定位",
+      "name": "健步走 · 树阵与道路",
+      "url": "https://webs.nuist.edu.cn/_s66/2024/0329/c2330a240425/page.psp",
+      "published": "2024-03-29",
+      "note": "活动含两个校区，路段待定位。",
+      "original": "https://webs.nuist.edu.cn/_upload/article/images/58/fb/f8003ac943ff976d2bc896ff4635/1de0f956-a408-4106-bfef-a4c125e29329.png",
+      "kind": "实景",
+      "size": [
+        508,
+        266
+      ],
+      "key": "97aff3ca1b0467c809ccd7fcb46d4fda6c9c0633c69b738fc9502c63acd8c956",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/健步走 · 树阵与道路.png"
+    },
+    {
+      "area": "00_待定位",
+      "name": "开学雨天街景",
+      "url": "https://www.nuist.edu.cn/info/1171/64614.htm",
+      "published": "2025-09-10",
+      "note": "路灯、抬高绿带、标线、校车，路段待核。",
+      "original": "https://www.nuist.edu.cn/__local/5/D3/5A/373CE6B9C7A87777DA054D5ED8B_6AE75E32_5035C.jpg",
+      "kind": "实景",
+      "size": [
+        1280,
+        853
+      ],
+      "key": "f97e88a949ffa20f530cbb7664f2baeb94996d314ed63cf748caf536eec91c2a",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/开学雨天街景.jpg"
+    },
+    {
+      "area": "东苑/09_心形标识",
+      "name": "心形标识与气象楼",
+      "url": "https://www.nuist.edu.cn/info/1171/65878.htm",
+      "published": "2025-12-11",
+      "note": "照片英文、模型中文。是否为同一装置或不同面？",
+      "original": "https://www.nuist.edu.cn/__local/9/82/E7/96F263F60E5951F938428BEF99E_6A789A8E_13BE0A.png",
+      "kind": "实景",
+      "size": [
+        1080,
+        720
+      ],
+      "key": "e5d7f433ca8c3149e2335da8a03b98c2adc55fd9886299d05c783e1275de5349",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "东苑/09_心形标识/公开参考/心形标识与气象楼.png"
+    },
+    {
+      "area": "00_待定位",
+      "name": "春季柳枝与岸线",
+      "url": "https://www.nuist.edu.cn/info/1171/63015.htm",
+      "published": "2025-05-07",
+      "note": "水域未定。",
+      "original": "https://www.nuist.edu.cn/__local/D/57/E9/0BBC98D63DC35DFB32A2E73441C_D44FF142_4F32D2.gif",
+      "kind": "实景",
+      "size": [
+        568,
+        320
+      ],
+      "key": "085da36935e95b5502636103f667bb93fe55e334552e2b3ec1e8ed2cf4a681a9",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/春季柳枝与岸线.gif"
+    },
+    {
+      "area": "00_待定位",
+      "name": "林下石板小径",
+      "url": "https://www.nuist.edu.cn/info/1171/65878.htm",
+      "published": "2025-12-11",
+      "note": "待定位，勿推定为友谊林。",
+      "original": "https://www.nuist.edu.cn/__local/D/B0/4E/CA1B7F32512697857F72E2EC04F_12B031D0_18CC8E.png",
+      "kind": "实景",
+      "size": [
+        1080,
+        720
+      ],
+      "key": "05ddec1c8ac8437be4df843d399bb72c19c54338ec7466b2262705b9b12272e9",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/林下石板小径.png"
+    },
+    {
+      "area": "00_待定位",
+      "name": "秋日树列与路缘",
+      "url": "https://www.nuist.edu.cn/info/1171/65878.htm",
+      "published": "2025-12-11",
+      "note": "路段待核，忽略横幅。",
+      "original": "https://www.nuist.edu.cn/__local/D/BC/4A/3BD14F0FF4259D4F3E5FE3B94C9_F768786A_39C34.jpg",
+      "kind": "实景",
+      "size": [
+        1077,
+        718
+      ],
+      "key": "bd11383b04edb4a39a34a21da8e6eb6255d16fed46505e4dbd475405d1612f3c",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/秋日树列与路缘.jpg"
+    },
+    {
+      "area": "中苑/05_老校门",
+      "name": "老校门与林荫道",
+      "url": "https://www.nuist.edu.cn/info/1171/65878.htm",
+      "published": "2025-12-11",
+      "note": "树冠合拢、球墩与门洞。",
+      "original": "https://www.nuist.edu.cn/__local/6/B3/CF/02D51D14AF6A8417E66737B36EC_590A51B8_2144B.jpg",
+      "kind": "实景",
+      "size": [
+        1080,
+        720
+      ],
+      "key": "f0b42462abb6b8a1759ca2a3d980bbfb059c18f9c05130ea584e945cf7f463eb",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "中苑/05_老校门/公开参考/老校门与林荫道.jpg"
+    },
+    {
+      "area": "00_待定位",
+      "name": "花树与校车道",
+      "url": "https://www.nuist.edu.cn/info/1171/63015.htm",
+      "published": "2025-05-07",
+      "note": "对照季相与道路边界。",
+      "original": "https://www.nuist.edu.cn/__local/C/72/C8/998A0A956770FFF54BD94DE2BDE_1B1F7ED5_77F3AD.gif",
+      "kind": "实景",
+      "size": [
+        568,
+        320
+      ],
+      "key": "8618e02354b2a46088129ce4275edfe6a4e089f6ee61db28127de68fd9840ac3",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/花树与校车道.gif"
+    },
+    {
+      "area": "中苑/03_逸夫楼",
+      "name": "逸夫楼远景",
+      "url": "https://www.nuist.edu.cn/info/1171/65878.htm",
+      "published": "2025-12-11",
+      "note": "看尖拱、钟面和屋脊关系，勿按远景推算距离。",
+      "original": "https://www.nuist.edu.cn/__local/F/48/66/9448C6DAE3128E010FDA463EA17_30DA113B_17E0B5.png",
+      "kind": "实景",
+      "size": [
+        1080,
+        741
+      ],
+      "key": "8ced2504cb936556aa2b8f125a05a8a02ab27972b041fac374181aaa4544ff37",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "中苑/03_逸夫楼/公开参考/逸夫楼远景.png"
+    },
+    {
+      "area": "东苑/10_东大门",
+      "name": "校门列柱 · 校方航拍",
+      "note": "校门方位待复核，勿与北门混用。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 2,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "b9ca2d6af0c1f0a24a0ee9c24b6b29ec027e068a57901d786824a609790694db",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "东苑/10_东大门/公开参考/film2.jpg"
+    },
+    {
+      "area": "东苑/01_气象楼南入口与前庭",
+      "name": "气象楼 · 校方航拍",
+      "note": "核对竖向窗肋、顶部校名与雷达球支架。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 13,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "f43477d91cd3eb5345467c1e19f561061fc56bc17198734e09c789e75b56f6ce",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "东苑/01_气象楼南入口与前庭/公开参考/film13.jpg"
+    },
+    {
+      "area": "东苑/02_文德楼与银杏友谊林",
+      "name": "文德楼 · 校方航拍",
+      "note": "屋顶分格、侧翼外楼梯和退入门厅。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 18,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "e177f1f3b47e3330919181c8e62fed15f80a7973e9d7301baea370c30a06f5c8",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "东苑/02_文德楼与银杏友谊林/公开参考/film18.jpg"
+    },
+    {
+      "area": "00_待定位",
+      "name": "运动场地 · 校方航拍",
+      "note": "先确认场地，不能直接认定为风云赛场。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 29,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "55de0ae09178e89b683d76af53a5279a62ff3bd858ec75508b27d055cbec72fd",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "00_待定位/公开参考/film29.jpg"
+    },
+    {
+      "area": "中苑/03_逸夫楼",
+      "name": "逸夫楼 · 校方航拍",
+      "note": "核对钟面尖拱和塔顶比例。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 34,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "7381e0c182325e362f47ebc8c9fa8cd40fc2c3b7578b787c9453a3558c2db18a",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "中苑/03_逸夫楼/公开参考/film34.jpg"
+    },
+    {
+      "area": "中苑/01_图书馆南广场",
+      "name": "图书馆 · 校方航拍",
+      "note": "拱窗分布、檐口和屋面老虎窗。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 40,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "a1ed837d7190d748ecd2d54ec224991732bd53a19d9d5d9ef95113ef0f6e1720",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "中苑/01_图书馆南广场/公开参考/film40.jpg"
+    },
+    {
+      "area": "中苑/04_见山园",
+      "name": "见山园 · 校方航拍",
+      "note": "核对屋脊、深色屋面和竖向窗。模型朝向待配准。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 45,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "e1c9795be779e4a8405da92b460a7d682a413429d0798c430fd82a99bb4abc17",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "中苑/04_见山园/公开参考/film45.jpg"
+    },
+    {
+      "area": "中苑/06_长望塔",
+      "name": "长望塔 · 校方航拍",
+      "note": "夜景仅看球罩、塔身轮廓和亮字。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 51,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "33c59fffbb2454efdca612edbfc3551a660a702033c8b99ae2dd9e7ace365843",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "中苑/06_长望塔/公开参考/film51.jpg"
+    },
+    {
+      "area": "西苑/02_临江楼",
+      "name": "临江楼 · 校方航拍",
+      "note": "夜景只看轮廓与标识。",
+      "url": "https://www.nuist.edu.cn/info/1092/66105.htm",
+      "published": "2025-12-12",
+      "seconds": 56,
+      "kind": "视频帧",
+      "size": [
+        1920,
+        1080
+      ],
+      "key": "e6a12e5c0caae7915fd1ceda5c54c145ae3f990d5e58e2b354a7fe5a65837cae",
+      "publisher": "南京信息工程大学",
+      "grade": "C",
+      "file": "西苑/02_临江楼/公开参考/film56.jpg"
+    }
+  ]
+}

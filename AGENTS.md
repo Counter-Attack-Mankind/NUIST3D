@@ -6,6 +6,8 @@
 
 ## 每次开始
 
+- 涉及实景搜集、资料审核或区域精修时，先读 [区域重建交接](references/区域重建交接.md)，检查本机 references/校园实景/ 下的来源索引.json 和已有审核结果.json。
+
 - 以本地最新工程为准。检查工作目录、分支、提交、未提交文件、README.md、web/README.md、STAGE4.md、data/verification-current.json 和相关区域最新记录。核对实际 Blender、GLB 和浏览器画面。历史报告不能替代复核。
 - 修改主工程前建立可恢复备份，核对 SHA-256 并用 Blender 回读。保护未保存工作和已有手工、MCP 精修。优先在副本上执行可重复的增量脚本，记录来源和受影响对象。scripts/campus.py 从历史基线重建，禁止直接覆盖主文件。不得破坏性操作 Git，未经授权不发布、不改域名和博客。
 - 复用 Windows 本地 Blender、Python、pnpm、Chrome、Playwright 及已运行的 Vite。MCP 仅监听本机回环。先查路径和未保存状态，适合局部调试、视口核对与协同精修。大规模统计、生成、验证和导出用后台 bpy。MCP 不可用时继续独立工作。只返回必要摘要和关键机位。

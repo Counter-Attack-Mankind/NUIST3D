@@ -1,42 +1,48 @@
 {
   "source": "NUIST.blend",
-  "sha256": "21c07916711c7e843908c7d6ab0fc9cc82aec75603ae32be72bd0bf2e6279d1a",
-  "bytes": 44240812,
+  "sha256": "0e306bc585c41b5d2d4bc0a252692c30e44df1b56c8ca36b037a46bcab3b3221",
+  "bytes": 61019139,
   "blender": "5.3.1",
   "legacy": {
     "sha256": "9abd00e263ce8b9e5ff25c9512c3675a9e83ad05a50c735163d1a31116e31b12",
     "bytes": 42273287
   },
   "after": {
-    "objects": 5754,
-    "unique": 955,
-    "instances": 4799,
-    "faces": 13377210,
-    "unique_faces": 1813699,
-    "triangles": 16148858
+    "objects": 5992,
+    "unique": 1002,
+    "instances": 4990,
+    "faces": 14679433,
+    "unique_faces": 2015535,
+    "triangles": 17651056
   },
-  "materials": 155,
-  "packed": 26,
+  "materials": 193,
+  "packed": 49,
   "glb": {
-    "nodes": 5754,
-    "meshes": 955,
-    "materials": 151,
-    "images": 25
+    "nodes": 5992,
+    "meshes": 1002,
+    "materials": 193,
+    "images": 48
   },
   "assets": {
     "campus.glb": {
-      "bytes": 153997296,
-      "sha256": "0240bf59abb52b6b21d7d9e737f50edb95a4da6dd8378e25cc755e3fba5883fe"
+      "bytes": 193426372,
+      "sha256": "a671c09e0df52d2610eba255f8a0e85dd3501b73864592cba26fca2b13398a85"
     },
     "campus.json": {
-      "bytes": 43940,
-      "sha256": "43e2b22ef4d338ff23c00b67ad164e360535df074011aac4035aba95c330d7e8"
+      "bytes": 45169,
+      "sha256": "a0bec89af28708545b56d2987d5c059d93d64a97117627cb4802558a751f53a5"
     },
     "campus.bin": {
-      "bytes": 26544,
-      "sha256": "acb1802b07f32c5bd1afeb0548f952428332052ef9d8a33222aec2e0e2f7fb65"
+      "bytes": 27072,
+      "sha256": "2d139d835822faa33f47a10b6bc1e6bb790104027ed8e829e5673010dbfe7514"
     }
   },
-  "colliders": 1106,
-  "projectionFallback": {}
+  "colliders": 1128,
+  "projectionFallback": {
+    "E5 · 前庭拼砖": 1,
+    "E5 · 地被": 1,
+    "E5 · 桥面细石": 3,
+    "E5 · 芝麻灰": 4,
+    "West asphalt": 1
+  }
 }

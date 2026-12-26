@@ -1,7 +1,8 @@
+import {grass} from './grass'
 import * as T from 'three'
 import {Sky} from 'three/addons/objects/Sky.js'
 import {cfg,Flight} from './flight'
-import {waterTime} from './water'
+import {waterTime,reflect} from './water'
 
 export function graphics(){
   const renderer=new T.WebGLRenderer({antialias:true})
@@ -63,8 +64,10 @@ export function graphics(){
   const center=new T.Vector3(Infinity,0,0)
   wire.frustumCulled=false
   scene.add(wire)
+  const blades=grass(scene)
   function draw(f:Flight,third:boolean,dt:number){
     waterTime.value+=dt
+    blades(f.p,f.world,f.altitude)
     wire.visible=f.debug
     if(f.debug&&center.distanceTo(f.p)>2){
       center.copy(f.p)
@@ -92,6 +95,11 @@ export function graphics(){
     sky.position.copy(camera.position)
     sun.target.position.copy(f.p)
     sun.position.set(100,150,65).add(f.p)
+    const depth=f.world.water(camera.position.x,camera.position.z)-camera.position.y
+    const fog=scene.fog as T.FogExp2
+    fog.color.setHex(depth>0?0x145052:0xd1e2eb)
+    fog.density=depth>0 ? .13+.035*depth : .00135
+    if(depth<=0)reflect(renderer,scene,camera,f.world)
     renderer.render(scene,camera)
   }
   return {renderer,scene,draw,quality}

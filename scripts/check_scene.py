@@ -196,7 +196,18 @@ if qa.get('perimeter'):
     row=sorted((o for o in os if o.get('plant11')=='银杏'),key=lambda o:o.location.y)
     assert len(row)>=27 and row[0].location.y<12 and row[-1].location.y>178
     assert all((a.location-b.location).length<8.5 for a,b in zip(row,row[1:]))
-    assert sum(report['planting'].values())==sum(bool(o.get('plant11'))for o in os)
+    parked=[o for o in s.objects if o.get('parked_env3')]
+    if s.get('flora_patch')=='env3':
+        assert len(parked)==25 and all(o.hide_render and o.hide_viewport and
+            o.name.startswith('东苑 · 花坛') and o.get('plant11')=='花坛' for o in parked)
+        assert len(row)==30 and {o.data.name for o in row}=={'Tevy · Ginkgo biloba v1'}
+        assert len(row[0].data.loop_triangles)==22586
+        assert all(n.image.packed_file for m in row[0].data.materials for n in m.node_tree.nodes if n.type=='TEX_IMAGE')
+        assert len([o for o in os if o.name.startswith('MET · 花池绿植')])==28
+        assert s.objects['MET · 南阶双侧花池']['collision']
+    else:
+        assert not parked
+    assert sum(report['planting'].values())==sum(bool(o.get('plant11'))for o in os)+len(parked)
     for k in ['匹克球场','蓝色轮滑场']:
         net=s.objects[k+' · 绿色围网及入口']
         assert {'Fence6','Wire6'}<={m.name for m in net.data.materials}
