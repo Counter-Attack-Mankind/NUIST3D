@@ -11,7 +11,7 @@ __pycache__/
 /v04/local/
 /v04/renders/windows/
 /detail_recon/local/
-/.work/
+.work/
 /backup/
 *.blend[0-9]*
 /.venv/
@@ -47,3 +47,48 @@ __pycache__/
 # Local package stores and dependencies
 .pnpm-store/
 node_modules/
+/references/游戏资产/
+/web/src/evac/local/
+
+# Local reference material. Keep text sources and public model assets visible.
+/references/download/
+/references/downloads/
+/references/**/*.jpg
+/references/**/*.jpeg
+/references/**/*.png
+/references/**/*.webp
+/references/**/*.heic
+/references/**/*.zip
+/references/**/*.mp3
+/references/**/*.wav
+/references/**/*.m4a
+/references/**/*.mkv
+/references/**/*.avi
+/references/**/审核结果*.json
+
+# Local Blender projects, trial exports and release archives
+*.blend
+/*.glb
+/*.gltf
+/*.zip
+/web/dist/
+/web/public/campus.*
+/web/.vite/
+/web/coverage/
+/web/playwright-report/
+/web/test-results/
+/campus-reference/web/dist/
+
+# Local credentials and editor state
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+Desktop.ini
