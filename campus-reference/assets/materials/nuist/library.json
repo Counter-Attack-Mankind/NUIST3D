@@ -1,0 +1,270 @@
+{
+  "NUIST_Wall_Ivory": {
+    "srgb": "dedbd0",
+    "roughness": 0.77,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Wall_Tile": {
+    "srgb": "c4b9ab",
+    "roughness": 0.59,
+    "metallic": 0,
+    "metres": 2.4,
+    "grid": [
+      4,
+      8
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Wall_Concrete": {
+    "srgb": "aba9a3",
+    "roughness": 0.85,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Brick_Red": {
+    "srgb": "924f41",
+    "roughness": 0.82,
+    "metallic": 0,
+    "metres": 1.2,
+    "grid": [
+      5,
+      16
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Granite_Grey": {
+    "srgb": "777575",
+    "roughness": 0.69,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Glass_Window": {
+    "srgb": "405565",
+    "roughness": 0.23,
+    "metallic": 0.12,
+    "metres": 1,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Glass_Curtain": {
+    "srgb": "354956",
+    "roughness": 0.16,
+    "metallic": 0.18,
+    "metres": 1,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Frame_Aluminium": {
+    "srgb": "403d3b",
+    "roughness": 0.38,
+    "metallic": 0.65,
+    "metres": 1,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Metal_Railing": {
+    "srgb": "929799",
+    "roughness": 0.34,
+    "metallic": 0.8,
+    "metres": 1,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Roof_Tile": {
+    "srgb": "974e3a",
+    "roughness": 0.8,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [
+      8,
+      8
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Asphalt": {
+    "srgb": "606166",
+    "roughness": 0.9,
+    "metallic": 0,
+    "metres": 2.8,
+    "grid": [],
+    "grade": "D",
+    "pixels": 512
+  },
+  "NUIST_Asphalt_Aged": {
+    "srgb": "757477",
+    "roughness": 0.94,
+    "metallic": 0,
+    "metres": 2.8,
+    "grid": [],
+    "grade": "D",
+    "pixels": 512
+  },
+  "NUIST_Concrete_Path": {
+    "srgb": "a9a6a0",
+    "roughness": 0.89,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [
+      1,
+      1
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Paving_Block": {
+    "srgb": "9b9792",
+    "roughness": 0.81,
+    "metallic": 0,
+    "metres": 1.6,
+    "grid": [
+      8,
+      16
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Granite_Pavement": {
+    "srgb": "a5a4a1",
+    "roughness": 0.77,
+    "metallic": 0,
+    "metres": 2.4,
+    "grid": [
+      4,
+      4
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Kerbstone": {
+    "srgb": "aaa69e",
+    "roughness": 0.83,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Road_Marking": {
+    "srgb": "e1dfd4",
+    "roughness": 0.78,
+    "metallic": 0,
+    "metres": 1,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Grass": {
+    "srgb": "617838",
+    "roughness": 0.94,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Soil": {
+    "srgb": "74604b",
+    "roughness": 0.93,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Tree_Bark": {
+    "srgb": "655547",
+    "roughness": 0.93,
+    "metallic": 0,
+    "metres": 1,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_River_Stone": {
+    "srgb": "777469",
+    "roughness": 0.92,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Water": {
+    "srgb": "235254",
+    "roughness": 0.18,
+    "metallic": 0,
+    "metres": 2,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Wood": {
+    "srgb": "865638",
+    "roughness": 0.68,
+    "metallic": 0,
+    "metres": 1,
+    "grid": [],
+    "grade": "D",
+    "pixels": 256
+  },
+  "NUIST_Skirting": {
+    "srgb": "526067",
+    "roughness": 0.46,
+    "metallic": 0,
+    "metres": 1.2,
+    "grid": [
+      6,
+      12
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  },
+  "NUIST_Sign_Red": {
+    "srgb": "a02621",
+    "roughness": 0.53,
+    "metallic": 0.05,
+    "metres": 1,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Sign_Blue": {
+    "srgb": "16538c",
+    "roughness": 0.53,
+    "metallic": 0.05,
+    "metres": 1,
+    "grid": [],
+    "grade": "D"
+  },
+  "NUIST_Clay": {
+    "srgb": "765449",
+    "roughness": 0.81,
+    "metallic": 0,
+    "metres": 1.2,
+    "grid": [
+      5,
+      16
+    ],
+    "grade": "D",
+    "pixels": 512,
+    "joint_m": 0.006
+  }
+}

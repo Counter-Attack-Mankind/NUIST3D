@@ -1,0 +1,936 @@
+[
+  {
+    "id": "mark00",
+    "name": "滨江北路渐变与过街",
+    "pose": [
+      -684.84152,
+      -275.28719,
+      5.25705,
+      915.7011481780817,
+      -28.64788975654116,
+      0,
+      75
+    ],
+    "after": "current/mark00.webp",
+    "before": "previous/mark00.webp"
+  },
+  {
+    "id": "mark01",
+    "name": "东岸红道和下层栈道",
+    "pose": [
+      -546.48616,
+      -329.96217,
+      3.60507,
+      510.161620784485,
+      -13.636395524113592,
+      0,
+      75
+    ],
+    "after": "current/mark01.webp",
+    "before": "previous/mark01.webp"
+  },
+  {
+    "id": "mark02",
+    "name": "车道与支路接口",
+    "pose": [
+      -461.19015,
+      -161.99499,
+      2.77258,
+      141.29139227926103,
+      -18.105466326134014,
+      0,
+      75
+    ],
+    "after": "current/mark02.webp",
+    "before": "previous/mark02.webp"
+  },
+  {
+    "id": "mark03",
+    "name": "支路纵向纹理",
+    "pose": [
+      -757.19577,
+      -421.84041,
+      4.46523,
+      -201.6811438860498,
+      -20.05352282957881,
+      0,
+      75
+    ],
+    "after": "current/mark03.webp",
+    "before": "previous/mark03.webp"
+  },
+  {
+    "id": "mark04",
+    "name": "楼间人行铺装",
+    "pose": [
+      -755.11713,
+      -426.66788,
+      4.46523,
+      -114.13319279006,
+      -4.698253920072751,
+      0,
+      75
+    ],
+    "after": "current/mark04.webp",
+    "before": "previous/mark04.webp"
+  },
+  {
+    "id": "mark05",
+    "name": "转角衔接",
+    "pose": [
+      -739.02393,
+      -450.09992,
+      4.46523,
+      -184.95077626822976,
+      -33.46073523564007,
+      0,
+      75
+    ],
+    "after": "current/mark05.webp",
+    "before": "previous/mark05.webp"
+  },
+  {
+    "id": "mark06",
+    "name": "路口边线",
+    "pose": [
+      -677.58463,
+      -473.92109,
+      10.63745,
+      -185.0653678272559,
+      -39.07572162792215,
+      0,
+      75
+    ],
+    "after": "current/mark06.webp",
+    "before": "previous/mark06.webp"
+  },
+  {
+    "id": "mark07",
+    "name": "沁园弯道",
+    "pose": [
+      -32.9387,
+      -43.29884,
+      6.8871,
+      92.7045712521672,
+      -37.35684824252967,
+      0,
+      75
+    ],
+    "after": "current/mark07.webp",
+    "before": "previous/mark07.webp"
+  },
+  {
+    "id": "mark08",
+    "name": "剧场侧路",
+    "pose": [
+      38.41034,
+      -33.97321,
+      5.03591,
+      186.55505809459603,
+      -17.647100090029355,
+      0,
+      75
+    ],
+    "after": "current/mark08.webp",
+    "before": "previous/mark08.webp"
+  },
+  {
+    "id": "mark09",
+    "name": "剧场墙脚与过街",
+    "pose": [
+      80.1118,
+      -32.59188,
+      8.08132,
+      0.5729577951308232,
+      -39.992454100131454,
+      0,
+      75
+    ],
+    "after": "current/mark09.webp",
+    "before": "previous/mark09.webp"
+  },
+  {
+    "id": "mark10",
+    "name": "中心线与铺装",
+    "pose": [
+      146.59448,
+      8.53354,
+      5.20173,
+      86.17285238767582,
+      -25.095551426730058,
+      0,
+      75
+    ],
+    "after": "current/mark10.webp",
+    "before": "previous/mark10.webp"
+  },
+  {
+    "id": "mark11",
+    "name": "十字路口",
+    "pose": [
+      123.21392,
+      157.33307,
+      5.20173,
+      -7.563042895726867,
+      -22.230762451075943,
+      0,
+      75
+    ],
+    "after": "current/mark11.webp",
+    "before": "previous/mark11.webp"
+  },
+  {
+    "id": "mark12",
+    "name": "文达西口",
+    "pose": [
+      250.0815,
+      182.07699,
+      3.90738,
+      125.82153181072879,
+      -20.282705947631143,
+      0,
+      75
+    ],
+    "after": "current/mark12.webp",
+    "before": "previous/mark12.webp"
+  },
+  {
+    "id": "mark13",
+    "name": "藕舫楼前支路",
+    "pose": [
+      258.07315,
+      230.86501,
+      8.83137,
+      -34.606650825901724,
+      -35.408791739084876,
+      0,
+      75
+    ],
+    "after": "current/mark13.webp",
+    "before": "previous/mark13.webp"
+  },
+  {
+    "id": "mark14",
+    "name": "文达两侧梯道",
+    "pose": [
+      309.31256,
+      187.32255,
+      -4.93966,
+      88.00631733209445,
+      -14.782311114375238,
+      0,
+      75
+    ],
+    "after": "current/mark14.webp",
+    "before": "previous/mark14.webp"
+  },
+  {
+    "id": "mark15",
+    "name": "滨江楼北立面",
+    "pose": [
+      -741.19924,
+      -305.84776,
+      4.36476,
+      136.36395524113593,
+      -13.178029288008934,
+      0,
+      75
+    ],
+    "after": "current/mark15.webp",
+    "before": "previous/mark15.webp"
+  },
+  {
+    "id": "mark16",
+    "name": "基嘉至明德",
+    "pose": [
+      184.91894,
+      173.74488,
+      3.90738,
+      -1.0313240312354817,
+      -21.772396214971284,
+      0,
+      75
+    ],
+    "after": "current/mark16.webp",
+    "before": "previous/mark16.webp"
+  },
+  {
+    "id": "r17",
+    "name": "下层栈道",
+    "pose": [
+      -547.18,
+      -312,
+      1.651,
+      13,
+      -3,
+      0,
+      49,
+      18.5,
+      1
+    ],
+    "after": "current/r17.webp",
+    "before": "previous/r17.webp"
+  },
+  {
+    "id": "r18",
+    "name": "七级木阶",
+    "pose": [
+      -545,
+      -311.55,
+      1.32,
+      71,
+      -4,
+      0,
+      56,
+      11,
+      1
+    ],
+    "after": "current/r18.webp",
+    "before": "previous/r18.webp"
+  },
+  {
+    "id": "r19",
+    "name": "湖岸",
+    "pose": [
+      -546.63,
+      -312.1,
+      1.61,
+      330,
+      -2,
+      0,
+      53,
+      18.7,
+      1
+    ],
+    "after": "current/r19.webp",
+    "before": "previous/r19.webp"
+  },
+  {
+    "id": "r20",
+    "name": "悬挑平台",
+    "pose": [
+      -547.05,
+      -309,
+      1.59,
+      14,
+      1,
+      0,
+      44,
+      16,
+      1
+    ],
+    "after": "current/r20.webp",
+    "before": "previous/r20.webp"
+  },
+  {
+    "id": "r21",
+    "name": "对岸夜景",
+    "pose": [
+      -546,
+      -310.22,
+      1.51,
+      252,
+      3,
+      0,
+      62,
+      18.73,
+      1
+    ],
+    "after": "current/r21.webp",
+    "before": "previous/r21.webp"
+  },
+  {
+    "id": "r22",
+    "name": "板缝与草坡",
+    "pose": [
+      -547,
+      -304,
+      1.51,
+      17,
+      4,
+      0,
+      54,
+      16,
+      1
+    ],
+    "after": "current/r22.webp",
+    "before": "previous/r22.webp"
+  },
+  {
+    "id": "west",
+    "name": "文园 10 幢西门",
+    "pose": [
+      -756.55,
+      28.14,
+      1.68,
+      88,
+      -2,
+      0,
+      60
+    ],
+    "after": "current/west.webp",
+    "before": "previous/west.webp"
+  },
+  {
+    "id": "side",
+    "name": "文园 10 幢西门侧面",
+    "pose": [
+      -754,
+      23.79,
+      1.69,
+      62,
+      -2,
+      0,
+      59
+    ],
+    "after": "current/side.webp",
+    "before": "previous/side.webp"
+  },
+  {
+    "id": "east",
+    "name": "文园 10 幢东门推算",
+    "pose": [
+      -732.24,
+      29.21,
+      1.64,
+      -94,
+      0,
+      0,
+      56
+    ],
+    "after": "current/east.webp",
+    "before": "previous/east.webp"
+  },
+  {
+    "id": "seventeen",
+    "name": "文园 17 幢出发点",
+    "pose": [
+      -851.5,
+      281.62,
+      1.69,
+      182,
+      -3,
+      0,
+      57
+    ],
+    "after": "current/seventeen.webp",
+    "before": "previous/seventeen.webp"
+  },
+  {
+    "id": "n0",
+    "name": "滨江楼北侧 R 1716 秒",
+    "pose": [
+      -755.4918075024326,
+      -309.1358767858521,
+      1.62,
+      149.463,
+      10,
+      0,
+      54
+    ],
+    "after": "current/n0.webp",
+    "before": "previous/n0.webp"
+  },
+  {
+    "id": "n1",
+    "name": "滨江楼北侧 R 1717 秒",
+    "pose": [
+      -748.0687058433774,
+      -325.65548821467604,
+      1.62,
+      149.463,
+      12,
+      0,
+      54
+    ],
+    "after": "current/n1.webp",
+    "before": "previous/n1.webp"
+  },
+  {
+    "id": "n2",
+    "name": "滨江楼北侧 R 1719 秒",
+    "pose": [
+      -734.771383715528,
+      -336.3877398064068,
+      1.62,
+      167.463,
+      16,
+      0,
+      54
+    ],
+    "after": "current/n2.webp",
+    "before": "previous/n2.webp"
+  },
+  {
+    "id": "n3",
+    "name": "滨江楼北侧 R 1718 秒",
+    "pose": [
+      -749.902766100216,
+      -318.6101902809982,
+      27,
+      149.463,
+      -27,
+      0,
+      54
+    ],
+    "after": "current/n3.webp",
+    "before": "previous/n3.webp"
+  },
+  {
+    "id": "n4",
+    "name": "滨江楼北侧 R 1722 秒",
+    "pose": [
+      -769.6446668300146,
+      -344.1886451908394,
+      4,
+      117.463,
+      9,
+      0,
+      54
+    ],
+    "after": "current/n4.webp",
+    "before": "previous/n4.webp"
+  },
+  {
+    "id": "n5",
+    "name": "滨江楼北侧 R 1721 秒",
+    "pose": [
+      -739.8277332733411,
+      -347.4977951235149,
+      1.8,
+      130.463,
+      7,
+      0,
+      54
+    ],
+    "after": "current/n5.webp",
+    "before": "previous/n5.webp"
+  },
+  {
+    "id": "n6",
+    "name": "滨江楼北侧 R 1723 秒",
+    "pose": [
+      -729.0708845101357,
+      -353.92354058108833,
+      1.7,
+      149.463,
+      0,
+      0,
+      54
+    ],
+    "after": "current/n6.webp",
+    "before": "previous/n6.webp"
+  },
+  {
+    "id": "deck-1",
+    "name": "文达 B 131 秒",
+    "pose": [
+      331.21465011999527,
+      182.49513730947507,
+      -9.24,
+      83,
+      -5,
+      0,
+      66
+    ],
+    "after": "current/deck-1.webp",
+    "before": "previous/deck-1.webp"
+  },
+  {
+    "id": "exit-1",
+    "name": "文达 B 130 秒",
+    "pose": [
+      333.4811123113353,
+      182.95512743812102,
+      -9.26,
+      -95,
+      -2,
+      0,
+      66
+    ],
+    "after": "current/exit-1.webp",
+    "before": "previous/exit-1.webp"
+  },
+  {
+    "id": "deck1",
+    "name": "文达 B 129 秒",
+    "pose": [
+      329.6807498800047,
+      195.8070626905249,
+      -9.24,
+      83,
+      -5,
+      0,
+      66
+    ],
+    "after": "current/deck1.webp",
+    "before": "previous/deck1.webp"
+  },
+  {
+    "id": "exit1",
+    "name": "文达 B 132 秒",
+    "pose": [
+      331.89128768866465,
+      195.85807256187897,
+      -9.26,
+      -95,
+      -2,
+      0,
+      66
+    ],
+    "after": "current/exit1.webp",
+    "before": "previous/exit1.webp"
+  },
+  {
+    "id": "cross0",
+    "name": "滨江北路",
+    "pose": [
+      -684.84152,
+      -275.28719,
+      5.25705,
+      915.7011481780817,
+      -28.64788975654116,
+      0,
+      75,
+      13,
+      0
+    ],
+    "after": "current/cross0.webp"
+  },
+  {
+    "id": "tunnel0",
+    "name": "文达",
+    "pose": [
+      309.31256,
+      187.32255,
+      -4.93966,
+      88.00631733209445,
+      -14.782311114375238,
+      0,
+      75,
+      13,
+      0
+    ],
+    "after": "current/tunnel0.webp"
+  },
+  {
+    "id": "glass0",
+    "name": "临水栏杆",
+    "pose": [
+      -546.58,
+      -315,
+      1.615,
+      2,
+      -3,
+      0,
+      54,
+      13,
+      0
+    ],
+    "after": "current/glass0.webp"
+  },
+  {
+    "id": "lamps1",
+    "name": "文园路灯",
+    "pose": [
+      -768,
+      17.6,
+      1.6,
+      1,
+      -1,
+      0,
+      62,
+      18.47,
+      0
+    ],
+    "after": "current/lamps1.webp"
+  },
+  {
+    "id": "glass1",
+    "name": "临水栏杆",
+    "pose": [
+      -546.58,
+      -315,
+      1.615,
+      2,
+      -3,
+      0,
+      54,
+      18.47,
+      0
+    ],
+    "after": "current/glass1.webp"
+  },
+  {
+    "id": "front1",
+    "name": "文园门厅",
+    "pose": [
+      -756.55,
+      28.14,
+      1.68,
+      88,
+      -2,
+      0,
+      60,
+      18.47,
+      0
+    ],
+    "after": "current/front1.webp"
+  },
+  {
+    "id": "willows1",
+    "name": "岸边柳树",
+    "pose": [
+      -546.88,
+      -309.86,
+      1.78,
+      -112,
+      1,
+      0,
+      54,
+      18.47,
+      0
+    ],
+    "after": "current/willows1.webp"
+  },
+  {
+    "id": "library1",
+    "name": "图书馆",
+    "pose": [
+      -247,
+      -73,
+      15,
+      0,
+      -9,
+      0,
+      63,
+      18.47,
+      0
+    ],
+    "after": "current/library1.webp"
+  },
+  {
+    "id": "lamps2",
+    "name": "文园路灯",
+    "pose": [
+      -768,
+      17.6,
+      1.6,
+      1,
+      -1,
+      0,
+      62,
+      21,
+      0
+    ],
+    "after": "current/lamps2.webp"
+  },
+  {
+    "id": "glass2",
+    "name": "临水栏杆",
+    "pose": [
+      -546.58,
+      -315,
+      1.615,
+      2,
+      -3,
+      0,
+      54,
+      21,
+      0
+    ],
+    "after": "current/glass2.webp"
+  },
+  {
+    "id": "front2",
+    "name": "文园门厅",
+    "pose": [
+      -756.55,
+      28.14,
+      1.68,
+      88,
+      -2,
+      0,
+      60,
+      21,
+      0
+    ],
+    "after": "current/front2.webp"
+  },
+  {
+    "id": "willows2",
+    "name": "岸边柳树",
+    "pose": [
+      -546.88,
+      -309.86,
+      1.78,
+      -112,
+      1,
+      0,
+      54,
+      21,
+      0
+    ],
+    "after": "current/willows2.webp"
+  },
+  {
+    "id": "library2",
+    "name": "图书馆",
+    "pose": [
+      -247,
+      -73,
+      15,
+      0,
+      -9,
+      0,
+      63,
+      21,
+      0
+    ],
+    "after": "current/library2.webp"
+  },
+  {
+    "id": "lamps3",
+    "name": "文园路灯",
+    "pose": [
+      -768,
+      17.6,
+      1.6,
+      1,
+      -1,
+      0,
+      62,
+      18.7,
+      2
+    ],
+    "after": "current/lamps3.webp"
+  },
+  {
+    "id": "glass3",
+    "name": "临水栏杆",
+    "pose": [
+      -546.58,
+      -315,
+      1.615,
+      2,
+      -3,
+      0,
+      54,
+      18.7,
+      2
+    ],
+    "after": "current/glass3.webp"
+  },
+  {
+    "id": "back3",
+    "name": "文园 10 幢门厅向外",
+    "pose": [
+      -750,
+      28.25,
+      2,
+      -91,
+      -3,
+      0,
+      61,
+      18.7,
+      2
+    ],
+    "after": "current/back3.webp"
+  },
+  {
+    "id": "lamps4",
+    "name": "文园路灯",
+    "pose": [
+      -768,
+      17.6,
+      1.6,
+      1,
+      -1,
+      0,
+      62,
+      21,
+      3
+    ],
+    "after": "current/lamps4.webp"
+  },
+  {
+    "id": "glass4",
+    "name": "临水栏杆",
+    "pose": [
+      -546.58,
+      -315,
+      1.615,
+      2,
+      -3,
+      0,
+      54,
+      21,
+      3
+    ],
+    "after": "current/glass4.webp"
+  },
+  {
+    "id": "back4",
+    "name": "文园 10 幢门厅向外",
+    "pose": [
+      -750,
+      28.25,
+      2,
+      -91,
+      -3,
+      0,
+      61,
+      21,
+      3
+    ],
+    "after": "current/back4.webp"
+  },
+  {
+    "id": "lamps5",
+    "name": "文园路灯",
+    "pose": [
+      -768,
+      17.6,
+      1.6,
+      1,
+      -1,
+      0,
+      62,
+      13,
+      2
+    ],
+    "after": "current/lamps5.webp"
+  },
+  {
+    "id": "glass5",
+    "name": "临水栏杆",
+    "pose": [
+      -546.58,
+      -315,
+      1.615,
+      2,
+      -3,
+      0,
+      54,
+      13,
+      2
+    ],
+    "after": "current/glass5.webp"
+  },
+  {
+    "id": "back5",
+    "name": "文园 10 幢门厅向外",
+    "pose": [
+      -750,
+      28.25,
+      2,
+      -91,
+      -3,
+      0,
+      61,
+      13,
+      2
+    ],
+    "after": "current/back5.webp"
+  }
+]

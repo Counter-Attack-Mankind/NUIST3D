@@ -1,0 +1,8 @@
+{
+  "roads":["R422681312_0","R588006881_0"],
+  "roadZ":0.04634,"substrateZ":-0.18,
+  "crossSlope":0,"longSlope":0,
+  "entrance":{"id":"R1114843843_0","walkZ":0.094,"kerbZ":0.155,
+      "endTaper":2.1,"cover":[-768.95,302.7,0.33]},
+  "grade":"D"
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>NUIST3D · 南京信息工程大学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182932;color:white;font:14px system-ui;overflow:hidden;font-variant-numeric:tabular-nums}
+canvas{display:block}header,footer,main{position:fixed;display:flex;align-items:center;gap:16px}
+header{inset:22px 3% auto}footer{bottom:24px;left:3%}b{font-size:21px;letter-spacing:1px}em{color:#80efd5;font-style:normal}
+section,button,main{background:#10222dda;backdrop-filter:blur(14px);border:1px solid #ffffff30;border-radius:12px;padding:12px 18px}
+button,select{font:inherit;color:white;cursor:pointer}button:hover{border-color:#80efd5}
+#brand{margin-right:auto}main{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,94vw);padding:28px;display:block}
+h1{font-size:24px;margin:0 0 14px}p{line-height:2;color:#ccdae2}label{display:flex;justify-content:space-between;margin:18px 0}
+select{background:#253e49}#start{width:100%;background:#80efd5;color:#123438;font-weight:bold}progress{width:100%;accent-color:#80efd5}
+[hidden]{display:none}#fps{color:#a9e8dc}#aim{position:fixed;top:50%;left:50%;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 3px #000}
+#radar{position:fixed;right:3%;top:88px;background:#12333ce8;border:2px solid #fff;border-radius:12px;overflow:hidden;box-shadow:0 5px 26px #0003;text-align:center;font-size:12px;line-height:26px}
+#mini{width:clamp(165px,18vw,265px);aspect-ratio:1;height:auto}
+#map{position:fixed;inset:0;z-index:3;background:#102830ed;padding:3vh 4vw;flex-direction:column;gap:10px}
+#map:not([hidden]){display:flex}
+#map>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#map button{padding:7px 14px}#closeMap{margin-left:auto}
+#atlas{width:100%;height:0;flex:1;border-radius:12px;cursor:crosshair}
+#destination{color:#99efda}#sites{font-size:13px}#map small{color:#b9d6dc}
+@media(max-width:650px){#radar{top:72px}#mini{width:145px}#brand{font-size:0}header{gap:6px}footer{font-size:11px}footer section{padding:8px}footer b{font-size:14px}}
+#telemetry{white-space:pre-line;line-height:1.6;background:#10232b;padding:6px 3px;color:#dcfbf5}
+#folder{padding:6px 10px}#album{font-size:12px;color:#bcdfd8;overflow-wrap:anywhere}
+#notice{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#10222df0;padding:10px 18px;border-radius:9px}
+main{max-height:96vh;overflow:auto}#sites{max-height:22vh;overflow:auto}
+@media(max-height:620px){#mini{width:162px}#radar{top:68px;font-size:11px}}
+</style></head><body class="loading">
+<header><section id="brand"><b>NUIST<em>3D</em></b>　南京信息工程大学</section><button id="openHudMap" hidden>地图</button><button id="full">全屏</button><button id="pause">暂停</button></header>
+<pre hidden id="info" style="position:fixed;top:65px;left:16px;background:#14202ace;padding:10px;color:white"></pre><div id="aim"></div>
+<aside id="radar" hidden><canvas id="mini" aria-label="邻近建筑"></canvas><div id="telemetry"></div><span> M 地图 · P 拍照 · K 复制</span></aside>
+<div id="map" hidden role="dialog" aria-label="全校地图">
+<div><b>校园地图</b><span>红点为当前位置 · 点击传送</span><button id="closeMap">返回　M</button></div>
+<div class="mapbar"><canvas id="atlas" aria-label="校园地图，拖动平移"></canvas>
+<div id="zoom"><button id="zoomOut" aria-label="缩小">−</button><button id="scope">全校</button><button id="zoomIn" aria-label="放大">＋</button></div></div><div id="sites"><span id="destination">快捷定位</span></div>
+<small>北向上　·　模型平面示意　·　? 表示位置或名称待核　·　© OpenStreetMap contributors / ODbL</small></div>
+<footer><section><span id="mode">无人机</span>　 <b id="speed">0</b> km/h　 <span id="measure">离地</span> <b id="height">—</b> m　 <span id="fps">— FPS</span></section></footer>
+<main>
+<div class="mark">NUIST <i></i> 校园漫游</div>
+<div class="heading"><h1 id="title">载入校园</h1><button id="mapOpen" class="explore" type="button">校园地图 ↗</button></div>
+<progress max="1"></progress>
+<p class="ref" id="reference"></p>
+<div class="explore settings">
+<div class="row"><span class="label">出行方式</span><span id="state"></span></div>
+<div class="choices" id="modes">
+<button data-mode="drone"><svg viewBox="0 0 32 32"><circle cx="7" cy="7" r="5"/><circle cx="25" cy="7" r="5"/><circle cx="7" cy="25" r="5"/><circle cx="25" cy="25" r="5"/><path d="m7 7 18 18m0-18L7 25"/><rect x="12" y="11" width="8" height="10" rx="3"/></svg>无人机</button>
+<button data-mode="foot"><svg viewBox="0 0 32 32"><circle cx="18" cy="5" r="3"/><path d="m6 17 4-6 7-2-3 11-6 9m6-9 6 2 2 7M17 10l4 5 5 1"/></svg>步行</button>
+<button data-mode="bike"><svg viewBox="0 0 32 32"><circle cx="7" cy="22" r="6"/><circle cx="25" cy="22" r="6"/><path d="M7 22l5-10 4 10H7m9 0 6-10H12m13 10L21 7h4m-13 5-2-4M7 8h6"/></svg>单车</button>
+<button data-mode="scooter"><svg viewBox="0 0 32 32"><circle cx="7" cy="23" r="4.5"/><circle cx="25" cy="23" r="4.5"/><path d="M7 23h11l5-7 2 7m-2-7L20 6h-4M2 17q5-6 11 0l1 2h3l5-7M4 12h9m9-5 3-1 1 4h-5"/></svg>电瓶车</button>
+</div>
+<label class="line">起点<select id="spot" aria-label="出发位置"><option value="">当前位置</option><option value="start">文园 17 幢</option><option value="meet">文园 10 幢</option><option value="lake">天鹅湖木栈道</option><option value="north">滨江楼北门</option><option value="library">图书馆南广场</option></select></label>
+<div class="scenery">
+<div class="row"><span id="hour">13:00</span><button id="cycle" aria-pressed="false">自动昼夜</button></div>
+<input type="range" id="clock" min="0" max="23.98333" value="13" step=".083333333" aria-label="时刻">
+<div class="row" id="phases"><button data-hour="6">清晨</button><button data-hour="13">白天</button><button data-hour="18.5">黄昏</button><button data-hour="21">夜晚</button></div>
+</div>
+<div class="choices" id="weather">
+<button data-sky="sun">晴天</button><button data-sky="cloud">多云</button><button data-sky="rain">雨天</button><button data-sky="storm">雷暴</button>
+</div>
+<details id="journey">
+<summary>结伴漫步<span>文园 · 天鹅湖</span></summary>
+<div class="detail">
+<label>自动步行<select id="leg"><option value="">自由探索</option><option value="first">文 17 → 文 10</option><option value="second">文 10 → 水边廊道</option></select></label>
+<label>同行者<input type="checkbox" id="friend"></label>
+<label>演奏音乐<input type="file" id="song" accept="audio/*"></label>
+<button type="button" id="clearSong" hidden>移除所选音乐</button>
+<textarea rows="2" maxlength="180" id="letter" autocomplete="off" placeholder="写下想说的话，弹琴时可展开" aria-label="私人留言"></textarea>
+<small>音乐和文字只在本次页面中使用。到湖边后点「弹吉他」或按 J 播放所选音频。</small>
+</div></details>
+</div>
+<details id="prefs">
+<summary>声音、画质与操作<span id="settingsTag">标准</span></summary>
+<div class="detail">
+<div class="explore"><div class="row"><label>环境音<input type="checkbox" id="natural" checked></label><label>轻音乐<input type="checkbox" id="music" checked></label></div>
+<label>音量<input type="range" id="volume" min="0" max="1" step=".01" value=".46"></label></div>
+<label>画质<select id="quality"><option value=".72">节能</option><option value="1" selected>标准</option><option value="1.5">高清</option></select></label>
+<label>视角灵敏度<input id="sense" type="range" min=".25" max="2" step=".05" value="1"></label>
+<div class="explore">
+<p class="help">W A S D 移动　鼠标环视　C 切换视角<br>Tab 切换步行和无人机　M 地图　Esc 暂停<br>空格 / Shift 升降　滚轮调速　L 降落<br>Ctrl 慢速　F 悬停　R 复位　N 穿行　B 碰撞<br>Shift 快走　G 自动漫步　U 雨伞　E 上下车<br>小地图蓝点为单车，紫点为电瓶车<br>空格刹车　F 车铃　J 吉他　H 留言<br>P 拍照　K 复制机位链接</p>
+<button id="folder">选择照片文件夹</button> <span id="album">默认下载</span>
+</div></div>
+</details>
+<div class="launch"><button disabled id="start">准备中</button></div>
+</main>
+<div id="hud" hidden>
+<div id="skyLabel"></div>
+<div id="focus" hidden></div>
+<div id="prompt"></div>
+<div id="stick"><div></div></div>
+<div id="touchkeys">
+<button id="viewBtn">视角</button><button id="switchBtn">步行</button>
+<button id="upBtn">升高</button><button id="downBtn">下降</button>
+<button id="rideBtn">骑车</button><button id="umbrellaBtn">撑伞</button>
+<button id="guideBtn">漫步</button><button id="actionBtn">快走</button>
+</div>
+<div id="words" hidden></div>
+</div>
+<output id="notice" hidden></output><script type="module" src="/src/main.ts"></script></body></html>

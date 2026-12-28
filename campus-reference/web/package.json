@@ -1,0 +1,21 @@
+{
+  "name": "nuist3d-lite-source",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "meshoptimizer": "1.1.1"
+  }
+}

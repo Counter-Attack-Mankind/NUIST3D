@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "逸夫楼附近",
+    "file": "review/road1.webp",
+    "query": "?pose=-436.11705,4.40859,164.03078,-25.474,-0.314,0,0",
+    "source": "cdfe78f4"
+  },
+  {
+    "id": 2,
+    "name": "沁园 35 栋附近",
+    "file": "review/road2.webp",
+    "query": "?pose=-348.38494,4.40859,121.20237,-25.61,-0.678,0,0",
+    "source": "cdfe78f4"
+  },
+  {
+    "id": 3,
+    "name": "沁园 35 栋附近",
+    "file": "review/road3.webp",
+    "query": "?pose=-325.32833,4.40859,106.18594,-24.894,-0.432,0,0",
+    "source": "cdfe78f4"
+  },
+  {
+    "id": 4,
+    "name": "沁园 35 栋附近",
+    "file": "review/road4.webp",
+    "query": "?pose=-325.32566,4.40859,106.19691,-24.894,-0.432,0,0",
+    "source": "cdfe78f4"
+  },
+  {
+    "id": 5,
+    "name": "沁园 35 栋附近",
+    "file": "review/road5.webp",
+    "query": "?pose=-325.27745,4.40859,109.1655,-28.24,-0.492,0,0",
+    "source": "cdfe78f4"
+  }
+]

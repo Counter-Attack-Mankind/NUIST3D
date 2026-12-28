@@ -1,0 +1,46 @@
+{
+  "source": "NUIST.blend",
+  "sha256": "cdfe78f4bf9bea3e39827920a184e7845bc0cbe6196794b9b3a2c981b24e8004",
+  "bytes": 179268123,
+  "blender": "5.3.1",
+  "legacy": {
+    "sha256": "9abd00e263ce8b9e5ff25c9512c3675a9e83ad05a50c735163d1a31116e31b12",
+    "bytes": 42273287
+  },
+  "after": {
+    "objects": 11696,
+    "unique": 1835,
+    "instances": 9861,
+    "faces": 21796770,
+    "unique_faces": 3567881,
+    "triangles": 27722363
+  },
+  "materials": 474,
+  "packed": 215,
+  "glb": {
+    "nodes": 11696,
+    "meshes": 1835,
+    "materials": 459,
+    "images": 193
+  },
+  "assets": {
+    "campus.glb": {
+      "bytes": 483537940,
+      "sha256": "e1e1be47ed04f23a5e53b3c561de9ad28ecb7c5e8ec25f0f9b19b3f2a275783e"
+    },
+    "campus.json": {
+      "bytes": 109795,
+      "sha256": "4544220a11765d74caf4a06bf9a5dc30a76cda5e6d79f7f50c1db6daf9dd515e"
+    },
+    "campus.bin": {
+      "bytes": 61680,
+      "sha256": "8125fdc90201e7f6f2bb4edd63bc307f079073ec9c502968a209c5455da9e9fa"
+    },
+    "campus.meshopt.glb": {
+      "bytes": 293837660,
+      "sha256": "d5212b24afc4fc863f946dd40bb77bac0b6438fd610e88f8e57dc78efbf4dac2"
+    }
+  },
+  "colliders": 2570,
+  "projectionFallback": {}
+}

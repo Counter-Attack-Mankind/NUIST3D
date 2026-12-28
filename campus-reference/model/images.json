@@ -1,0 +1,1538 @@
+[
+  {
+    "image": 0,
+    "name": "leafy_grass",
+    "path": "textures/000.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "5392127e9c6e44794327c17289b9c68bd3687d3d3e299444cfc9249f054f0d9e"
+  },
+  {
+    "image": 1,
+    "name": "Granite_Grey_normal",
+    "path": "textures/001.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "ae623af2d5939cd6c982d2c7beeaa8ffcc28774de49fb0559988d264a95b1872"
+  },
+  {
+    "image": 2,
+    "name": "Granite_Grey_orm",
+    "path": "textures/002.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "1039d2353723b4fa81234b9de7f13861d85a830c0746a74802919f8aef5c7cbe"
+  },
+  {
+    "image": 3,
+    "name": "Granite_Grey_color",
+    "path": "textures/003.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "1a1fe613546750ea3cce9c9a2196aa91710644bd0328e5462ec00028071f4a9a"
+  },
+  {
+    "image": 4,
+    "name": "Concrete_Path_normal",
+    "path": "textures/004.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "a7e55ecd6a84aca1678f7000846eace339880ae22f7eefd4ba53c5cc22d76b35"
+  },
+  {
+    "image": 5,
+    "name": "Concrete_Path_orm",
+    "path": "textures/005.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "495e12e68afa3327e322cf566e9f72d36d7a92c11c65e02d80f9e1cb8fa73862"
+  },
+  {
+    "image": 6,
+    "name": "Concrete_Path_color",
+    "path": "textures/006.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "6dca0404e65073991e42e6eca47754697829b14405bfa791631a761800e11f52"
+  },
+  {
+    "image": 7,
+    "name": "Paint_normal",
+    "path": "textures/007.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "cecd040b08b875a44f60b9e5ed99024666b525c982ed8f3c035e4d1c4b01926f"
+  },
+  {
+    "image": 8,
+    "name": "Paint_orm",
+    "path": "textures/008.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "a989dbc25f05d37131d969a429133e9b63a2942f9d805e66ecfee62c460727fb"
+  },
+  {
+    "image": 9,
+    "name": "Paint_color",
+    "path": "textures/009.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "c22e16eab0c7b182f2831b3ebb49ecfc6a85438511355a00085e8504514206ba"
+  },
+  {
+    "image": 10,
+    "name": "porcelain-normal",
+    "path": "textures/010.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "217ad785de479a66f7c8b56afab9a2d124018967146d3c55d8428860adf9ff09"
+  },
+  {
+    "image": 11,
+    "name": "porcelain-orm",
+    "path": "textures/011.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "90cc6093d6865b6fec65deca71694da06ae064bb00e3bc0b11df6c9ac1a88470"
+  },
+  {
+    "image": 12,
+    "name": "porcelain-color",
+    "path": "textures/012.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "9ef2ec39a011c3f4238607a353c4b3922e21f5142e7f139a56b465712a3271af"
+  },
+  {
+    "image": 13,
+    "name": "pearl-normal",
+    "path": "textures/013.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "b51486ffcfc72290d7c9f7cba32dd5ebacc0998d2bf9b9d235c34ca52abe9d26"
+  },
+  {
+    "image": 14,
+    "name": "pearl-orm",
+    "path": "textures/014.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "d0c7a099de5236cbe02665a59c05261619967bba6639626a2e88279563bfb7cd"
+  },
+  {
+    "image": 15,
+    "name": "pearl-color",
+    "path": "textures/015.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "aa7f29eb4910ec86ab990efc79d51bb1aed8fd3adaa06ad8c6100191cf9525ab"
+  },
+  {
+    "image": 16,
+    "name": "dressed-normal",
+    "path": "textures/016.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "430e7f037acb22abd9edf73a04c1cd7e41681af4824b360f68b35ccaf0cd494c"
+  },
+  {
+    "image": 17,
+    "name": "dressed-orm",
+    "path": "textures/017.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "a0fbc6db378b0fb2d57a0624098c0067c18c4d019be5ce2d4f50ad22a83023e7"
+  },
+  {
+    "image": 18,
+    "name": "dressed-color",
+    "path": "textures/018.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "f57be70cc574c6dd5943bd00fe11e7fcc37c805b9cc8e8ce67af60fa280fea4a"
+  },
+  {
+    "image": 19,
+    "name": "Wall_Ivory_normal",
+    "path": "textures/019.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "c6e43cd323bdedf66a78ec7b433f44415df77968978a896c46bfbd7c05099caa"
+  },
+  {
+    "image": 20,
+    "name": "Wall_Ivory_orm",
+    "path": "textures/020.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "09454e86e0da163c6dafc463a7ccc6ad826bf77b6d8b61d4c91c1c0fc6e9dd62"
+  },
+  {
+    "image": 21,
+    "name": "Wall_Ivory_color",
+    "path": "textures/021.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "a7e0afadfee5543b0f5b125f4d0e6d96d1032d5173397e574934723fc92a6143"
+  },
+  {
+    "image": 22,
+    "name": "chalk panels-normal",
+    "path": "textures/022.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "9c79a69794faab7264166dd06c76367e4419bf4b1886bd105317769f25dba6f3"
+  },
+  {
+    "image": 23,
+    "name": "chalk panels-orm",
+    "path": "textures/023.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "13cf763c75535747104b0a51eef41745df894e69fc41db9295e23736e5476207"
+  },
+  {
+    "image": 24,
+    "name": "chalk panels-color",
+    "path": "textures/024.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "bbbcabcbf1e1db31d2ebd16bb4a30bfacedd20bc68cb62edd2f91f59c462b08f"
+  },
+  {
+    "image": 25,
+    "name": "Granite_Pavement_normal",
+    "path": "textures/025.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "047606640e7940743d7dbe000412dc41c396ae03fd95dea13afcbc6c196d0a26"
+  },
+  {
+    "image": 26,
+    "name": "Granite_Pavement_orm",
+    "path": "textures/026.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "78be4ae58abff9ab93d6b6366c7ef60ce55cd95b8bac506a2c5ab3a6e7aa4b0c"
+  },
+  {
+    "image": 27,
+    "name": "Granite_Pavement_color",
+    "path": "textures/027.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "a74311feb5e5ae6ae9cbedcd5131d3cb28170b5e30b52d5941ad1cbda800931f"
+  },
+  {
+    "image": 28,
+    "name": "E5 · 地被 Normal",
+    "path": "textures/028.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "07c9853fa736039d97048ce253581eac51839e3e3fa9669b7b03b00756f56629"
+  },
+  {
+    "image": 29,
+    "name": "E5 · 地被 Base Color",
+    "path": "textures/029.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "7d905e875f6745a5dbff12efd40ede1d2cf226d58114e54509a4f3a66a138948"
+  },
+  {
+    "image": 30,
+    "name": "E5 · 桥面细石 Normal",
+    "path": "textures/030.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "2d61c0bd38d03d182fbdd89d8a3f69ed7b6a896108803535885fdfb3a0412aa6"
+  },
+  {
+    "image": 31,
+    "name": "E5 · 桥面细石 Base Color",
+    "path": "textures/031.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "074e0166172dcfe54a572cac9f08095163944fb3b7476b3b5e905ac514642038"
+  },
+  {
+    "image": 32,
+    "name": "pavement_01_diff_1k",
+    "path": "textures/032.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "4bdd9035e97ffd35defb4564b208c1df29130f82cc566f66dd365ee1da659c97"
+  },
+  {
+    "image": 33,
+    "name": "pavement_01_rough_1k",
+    "path": "textures/033.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "a7ac783d3e203f6f05de9c9efb52436702d6f185cf52ecff2272359da3c7031c"
+  },
+  {
+    "image": 34,
+    "name": "Kerbstone_normal",
+    "path": "textures/034.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "a07f32bc82393dece1c680f8cae21c354363d78f9f22ae0216cae6e28620ed78"
+  },
+  {
+    "image": 35,
+    "name": "Kerbstone_orm",
+    "path": "textures/035.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "6bd295ad642aca74e797c1c5c84435f70d31ad49c6ef15e56f4e5f381682f28c"
+  },
+  {
+    "image": 36,
+    "name": "Kerbstone_color",
+    "path": "textures/036.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "c68a3b56ea421f7dcc9ea0a8b915f24cc66a650e2d6bc6229e4fc644817e43f7"
+  },
+  {
+    "image": 37,
+    "name": "Grass_normal",
+    "path": "textures/037.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "5c91b6450d96bcc9241fd7f72ba8f2d5c313c5dfcdf389e340cf4fbbd7cb5c73"
+  },
+  {
+    "image": 38,
+    "name": "Grass_orm",
+    "path": "textures/038.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "11ec4ed9737e7d02b99da9ae47f2cb7c37261d48afb2292514200949f436778f"
+  },
+  {
+    "image": 39,
+    "name": "Grass_color",
+    "path": "textures/039.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "b803f9f45c107b3c63ec92d0d084e58685bfa028c7fcbf27903889aabd9e7723"
+  },
+  {
+    "image": 40,
+    "name": "Soil_normal",
+    "path": "textures/040.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "51bac1a7df4be2103d366b3a3ef35dd89535dfe448ea2912d834bc0ba9fb5e4d"
+  },
+  {
+    "image": 41,
+    "name": "Soil_orm",
+    "path": "textures/041.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "a34e90606fbe555ca753229d30d8a4276cd5192e07127907cad9d00b235e1c34"
+  },
+  {
+    "image": 42,
+    "name": "Soil_color",
+    "path": "textures/042.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "7f0462b7ba646b0f472196961fca4998053df5ed3870111662ca2e493ae333b0"
+  },
+  {
+    "image": 43,
+    "name": "Walk_normal",
+    "path": "textures/043.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "e47267e958ed8a5c1d7227b8bcf7a40500a7fa48b3162da994cca34a7baf348d"
+  },
+  {
+    "image": 44,
+    "name": "Walk_orm",
+    "path": "textures/044.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "75c559122962f3bda539478a6a1fd242ad0aeea66ca3e96068f8bf7aa271ae45"
+  },
+  {
+    "image": 45,
+    "name": "Walk_color",
+    "path": "textures/045.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "46be880cf13cd883a75bd4157923e1123a46dd47f7c3f8f3be4e281331259301"
+  },
+  {
+    "image": 46,
+    "name": "E5 · 前庭拼砖 Normal",
+    "path": "textures/046.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "a55d672e9cb7eb64b7514dbbb7ba9b2009b85b68a97758525f2f710f3a129f5e"
+  },
+  {
+    "image": 47,
+    "name": "E5 · 前庭拼砖 Base Color",
+    "path": "textures/047.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "9de9da4226cfa231d9f0f4370b0d8401614c06713c343603703f10861a8d71ec"
+  },
+  {
+    "image": 48,
+    "name": "Wall_Tile_normal",
+    "path": "textures/048.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "0831d01110eda878625a51c81a44c7557a147f3a038acddcaf9a94ed7de82ba7"
+  },
+  {
+    "image": 49,
+    "name": "Wall_Tile_orm",
+    "path": "textures/049.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "26a7c0249bed5f33f92ac67dcb93fccb62d1b3f2c615d638166f04510ab21a9e"
+  },
+  {
+    "image": 50,
+    "name": "Wall_Tile_color",
+    "path": "textures/050.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "897732a239df88361cf6f39b08ee0bfdaf89640497faf3f44a5dea6469410521"
+  },
+  {
+    "image": 51,
+    "name": "Clay_normal",
+    "path": "textures/051.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "e9061057d64c68636f9fa11c1e75e449e90706a400c803d38f58b8eefa9cd327"
+  },
+  {
+    "image": 52,
+    "name": "Clay_orm",
+    "path": "textures/052.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "da7e6a4e2d4b168ebdf1c377502075a83e262a56df33ee8fd72ce6e5eba2c62d"
+  },
+  {
+    "image": 53,
+    "name": "Clay_color",
+    "path": "textures/053.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "29409e2e41c0a2515e663a6d72e902eb293be3901cc0a738aabd310253eb72cc"
+  },
+  {
+    "image": 54,
+    "name": "canteen-normal",
+    "path": "textures/054.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "461edb9ad67be19047cafe8e05fb1ea13cfcd4750fefd39900eee8277f14fa1d"
+  },
+  {
+    "image": 55,
+    "name": "canteen-orm",
+    "path": "textures/055.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "0cf5881c5e5300be3d1d0be290c028c37e9b514088e4a5de15d1e43dbba13aaf"
+  },
+  {
+    "image": 56,
+    "name": "canteen-color",
+    "path": "textures/056.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "2e66f9093a95189c7b1ba35f5ec0cd525c3121beac7a22ed6bffdc895ed7762a"
+  },
+  {
+    "image": 57,
+    "name": "plane_bark_color_256",
+    "path": "textures/057.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "49e72a1d2b03e5e4228ea388288746251cd3f1a134ca29995c96eba3e153d9c1"
+  },
+  {
+    "image": 58,
+    "name": "plane_leaves_color_512",
+    "path": "textures/058.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "57f7008580e896f26100ddacd84c0548e9d7e84c583cabeec8eb47151577a269"
+  },
+  {
+    "image": 59,
+    "name": "stele-normal",
+    "path": "textures/059.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "64efb8066ab827470881b95322aa9f92470ace2f06e2f5b05f5e7c6ef0f291c6"
+  },
+  {
+    "image": 60,
+    "name": "stele-orm",
+    "path": "textures/060.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "90e193ae62b96cdc3381b33b8f4609874c83fb56759bfebaf8f5267a1dcaab73"
+  },
+  {
+    "image": 61,
+    "name": "stele-color",
+    "path": "textures/061.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "d3b0805b8018f23f7ec65e2909c22af302d457f0124615125068accf9bfa2dc3"
+  },
+  {
+    "image": 62,
+    "name": "cloud-normal",
+    "path": "textures/062.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "66c17669224568a40c12f6b414f4f5042d57af40630b214447e8d757f1b09842"
+  },
+  {
+    "image": 63,
+    "name": "cloud-orm",
+    "path": "textures/063.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "eece35ef09d8376d2fc3d74e80fa90de323517feef5eda5e90f653bc56356e78"
+  },
+  {
+    "image": 64,
+    "name": "cloud-color",
+    "path": "textures/064.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "9e0600ad6df78056c8650c7dbbce0d54e7679627dc5a80c3146aab55b1731e68"
+  },
+  {
+    "image": 65,
+    "name": "Tarmac_normal",
+    "path": "textures/065.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "eae11ae2f640f4fef1da5e9d547365d940a246c8b046d69216b8faba906dc5c0"
+  },
+  {
+    "image": 66,
+    "name": "Tarmac_orm",
+    "path": "textures/066.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "8a89c0a68f9297a2be6034563e9b282b20088c7415e1b7cd2e9db712c4ce5b77"
+  },
+  {
+    "image": 67,
+    "name": "Tarmac_color",
+    "path": "textures/067.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "f6c2d883b53b1177e140687986739f7b822506d4cb41240bf554cf75b3f6b722"
+  },
+  {
+    "image": 68,
+    "name": "hazel_leaves_color_256",
+    "path": "textures/068.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "657ce392f305e30f6f246600948660f76e4a58c598959ed5bfd6ca3b281d72b6"
+  },
+  {
+    "image": 69,
+    "name": "hazel_bark_color_16",
+    "path": "textures/069.png",
+    "width": 16,
+    "height": 64,
+    "sha256": "edf3ccfe62977ebc1bbd986946a709912448693c1ac0c0671b3f1ae1db249232"
+  },
+  {
+    "image": 70,
+    "name": "grate-normal",
+    "path": "textures/070.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "d892173d301b7a6e5b0dde56f51269bf20e3db451e6d9b721a8110dc302699d5"
+  },
+  {
+    "image": 71,
+    "name": "grate-orm",
+    "path": "textures/071.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "5c65b0855fe80d1c92ceb7e398551f33c8b4e8c3b58ef31b54b64063228681af"
+  },
+  {
+    "image": 72,
+    "name": "grate-color",
+    "path": "textures/072.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e7c728e9c4b944b134ab225a775cbbad9c024717700cbacac9781e35edcf98e2"
+  },
+  {
+    "image": 73,
+    "name": "wood deck-normal",
+    "path": "textures/073.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "dd7808406f5a1e74839603baea57aff442287558a6f8565f74e77536872dabab"
+  },
+  {
+    "image": 74,
+    "name": "wood deck-orm",
+    "path": "textures/074.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "272e3bc3c83bd5534b694098ed9e9814fc3613c35eee083a923fb027da9de243"
+  },
+  {
+    "image": 75,
+    "name": "wood deck-color",
+    "path": "textures/075.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "9eee85a873cb49cc9de1aff0c14387ace16288ecb2ee8f2420d43c74c87ca9f5"
+  },
+  {
+    "image": 76,
+    "name": "Block_normal",
+    "path": "textures/076.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "10224186a53c2b90f578aa7d99a48dbf7caa069242edefc6d7cdc120c4a622aa"
+  },
+  {
+    "image": 77,
+    "name": "Block_orm",
+    "path": "textures/077.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "61fa58428d48e0e43d097ae4cdb01553e300af799c1e6f36b3bfaf0cba839c22"
+  },
+  {
+    "image": 78,
+    "name": "Block_color",
+    "path": "textures/078.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "8c352cc144eb2595809df40e56004f6f8ec95185c92ff72f3907f8eaded2b5a6"
+  },
+  {
+    "image": 79,
+    "name": "runup-normal",
+    "path": "textures/079.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "6b40570ef30cafd74cdf836a066412860098271ccf2e0d88d0dae4bdba009267"
+  },
+  {
+    "image": 80,
+    "name": "runup-orm",
+    "path": "textures/080.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "3f5d8784baa1e31c89d1b11f98658888538a8669cc1e7e120c8b7cbcb26644e4"
+  },
+  {
+    "image": 81,
+    "name": "runup-color",
+    "path": "textures/081.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "7e11d98c0bf99544c59a757d2165e3a226c2441b369b535d8ace05d68f837a75"
+  },
+  {
+    "image": 82,
+    "name": "alu-normal",
+    "path": "textures/082.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "248fa32a0e80bce8c2acdc543c13debf3cd454fad3260c37ced02b10c477f207"
+  },
+  {
+    "image": 83,
+    "name": "alu-orm",
+    "path": "textures/083.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "21d724690b8ea4c1045eee267a047ffd208208a3447e2dd821679302e84c14a6"
+  },
+  {
+    "image": 84,
+    "name": "alu-color",
+    "path": "textures/084.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ec0e005ac81436bb44b457d006c52ad6db0064236c2781a0c1795e8d516ac457"
+  },
+  {
+    "image": 85,
+    "name": "rose-normal",
+    "path": "textures/085.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "69edbc7924106139a0cad9d97536f288609ecb6852ccbbb72d11fb4fd70808e7"
+  },
+  {
+    "image": 86,
+    "name": "rose-orm",
+    "path": "textures/086.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e9c8e6d0fb5cbe7e7ff8424e64ed1e9c93e1edb14c487590318cb6fd50e63640"
+  },
+  {
+    "image": 87,
+    "name": "rose-color",
+    "path": "textures/087.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e25f2702b0b7b77be7e6a35a7d6cc0e9ee40a541fdb61aee402f61f7da9bf9e5"
+  },
+  {
+    "image": 88,
+    "name": "quartz-normal",
+    "path": "textures/088.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "f63a195ee57d675f9b0802b603e365f7ef5390e19a0aa1c6d94b152f992a3a95"
+  },
+  {
+    "image": 89,
+    "name": "quartz-orm",
+    "path": "textures/089.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "328d0fbd759076689d15a2979edd8ec7beb616629df69a4deb2116e6a781de7a"
+  },
+  {
+    "image": 90,
+    "name": "quartz-color",
+    "path": "textures/090.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ef12d611dc707e48d97ace9ea4507434827a3b8828ca0f0f8f07d8eb86515be1"
+  },
+  {
+    "image": 91,
+    "name": "slate-normal",
+    "path": "textures/091.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "ba43550334640758ec4a1429e9679c27f9c4ec3863321f57fed97d3fca6d0151"
+  },
+  {
+    "image": 92,
+    "name": "slate-orm",
+    "path": "textures/092.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "4c29c1da93a1328b8c37a82b1f3ae1d78f212e80c0361eb202a00976418d2e60"
+  },
+  {
+    "image": 93,
+    "name": "slate-color",
+    "path": "textures/093.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "031bc8e81b93e48eba3983eb3aecc99ebc5550f13fe8682e15c45354962b09ff"
+  },
+  {
+    "image": 94,
+    "name": "beech_bark_color_128",
+    "path": "textures/094.webp",
+    "width": 128,
+    "height": 256,
+    "sha256": "ad68419faf23cd13b584223161e879754dfa0e306542fdf9eb2f43ba950d7f66"
+  },
+  {
+    "image": 95,
+    "name": "beech_leaves_color_512",
+    "path": "textures/095.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "6d3d2caafb936e42d88cdaad98080ce4607b3bbaad0ce1b6c8b5da34f51ba8d0"
+  },
+  {
+    "image": 96,
+    "name": "cherry_blossom_color_1024",
+    "path": "textures/096.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "fab9617a2b5e271b004befa2eb21a0c74823732b0e5c89ebcde023fa86ee321e"
+  },
+  {
+    "image": 97,
+    "name": "cherry_bark_color_256",
+    "path": "textures/097.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "e28213a7e8183532d392a1fa324d49b38a20528f52f3444ee656d854520ea251"
+  },
+  {
+    "image": 98,
+    "name": "cherry_bark_color_256.001",
+    "path": "textures/098.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "e28213a7e8183532d392a1fa324d49b38a20528f52f3444ee656d854520ea251"
+  },
+  {
+    "image": 99,
+    "name": "black sand-normal",
+    "path": "textures/099.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "854a5beadfcd21a96b41456c98661ecbe25b854431e1c8b2d0e75eaa2e27e2e8"
+  },
+  {
+    "image": 100,
+    "name": "black sand-orm",
+    "path": "textures/100.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "7658edc6cf12c3fd18e9435f65b10c29e657213352aaab60479091df8019972e"
+  },
+  {
+    "image": 101,
+    "name": "black sand-color",
+    "path": "textures/101.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ee1e8971533f009c837a504cf9e9ad5d0a61750260585c66991f36d3d173d3d0"
+  },
+  {
+    "image": 102,
+    "name": "guide-normal",
+    "path": "textures/102.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "8f569cf7845a6b7d4af921ad9625fa9ab4f01c4b257b8704eb1599e47bf79a79"
+  },
+  {
+    "image": 103,
+    "name": "guide-orm",
+    "path": "textures/103.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "60bf124dc82910ac0d92e794f0d4cb194252f9c4425ac3e0b8e31a46049af343"
+  },
+  {
+    "image": 104,
+    "name": "guide-color",
+    "path": "textures/104.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "20059e23f8116a20e39384b6f8a45c5f72a60d5548a0c42f2d895076205def3d"
+  },
+  {
+    "image": 105,
+    "name": "Paving_Block_normal",
+    "path": "textures/105.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "dfdd009a5c2b4d725a64bfbffa91158726863583cc6eb37f93ee42ba5f728262"
+  },
+  {
+    "image": 106,
+    "name": "Paving_Block_orm",
+    "path": "textures/106.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "451348767b8851f97abd2bef705e9bbb1c02abb1005991d9c55e41c12f76533c"
+  },
+  {
+    "image": 107,
+    "name": "Paving_Block_color",
+    "path": "textures/107.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "400334b7a2696acf334553ede405bf9bbeeb88a66ad49572ba5bf637bc52d865"
+  },
+  {
+    "image": 108,
+    "name": "travertine-normal",
+    "path": "textures/108.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "4df22f2d5cc5305efa0a264ae27e0f7dea253eebeda3d7b90381b0a47f9c1694"
+  },
+  {
+    "image": 109,
+    "name": "travertine-orm",
+    "path": "textures/109.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "8ebf1b5541bd1856475a2721d06efbdbaadf76faef26f5a9001d79c590ae726c"
+  },
+  {
+    "image": 110,
+    "name": "travertine-color",
+    "path": "textures/110.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ec9e09b79f8725e56571076350ad8ff6fae450f345b452365b978cfcf0f90c47"
+  },
+  {
+    "image": 111,
+    "name": "juniper_needles_color_256",
+    "path": "textures/111.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "0434e424f6dcb02001f60498cff005db05b3a9965b1f0a0d7cbeec74f898dd3c"
+  },
+  {
+    "image": 112,
+    "name": "juniper_bark_color_16",
+    "path": "textures/112.png",
+    "width": 16,
+    "height": 64,
+    "sha256": "b82c55647d44b53255b12f274fd3d019f5f54912906b90c0bcfcfff982d02dd4"
+  },
+  {
+    "image": 113,
+    "name": "E5 · 芝麻灰 Normal",
+    "path": "textures/113.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "2d61c0bd38d03d182fbdd89d8a3f69ed7b6a896108803535885fdfb3a0412aa6"
+  },
+  {
+    "image": 114,
+    "name": "E5 · 芝麻灰 Base Color",
+    "path": "textures/114.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ea9a4a2e38baf2ad321cf36a104ffe97f6b685a3ff8a836205819d30f49098e6"
+  },
+  {
+    "image": 115,
+    "name": "E5 · 蓝灰玻璃 Base Color",
+    "path": "textures/115.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "0ceecc794e05882fb7ba1dd94733a7eb5d82bc864ae378709842097b2b913f60"
+  },
+  {
+    "image": 116,
+    "name": "R11 · 岸石 Normal",
+    "path": "textures/116.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "81142dd848f009e269f8adfd58fd954ae8e2ab0581c3c7c1fe6574526110bbfd"
+  },
+  {
+    "image": 117,
+    "name": "R11 · 岸石 Base Color",
+    "path": "textures/117.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "85ee094fb1eb35529a0769c615a965ea1dd85c3f71751fcd45eb9a9be5f12001"
+  },
+  {
+    "image": 118,
+    "name": "R11 · 深水线 Base Color",
+    "path": "textures/118.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e3eeabd243eb8406e9ff5cf5036d3e481a9343e87eb17bb1e6be0970f723943c"
+  },
+  {
+    "image": 119,
+    "name": "brown_planks_07_nor_gl_1k",
+    "path": "textures/119.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "df8361390b384fb6d759c6db7046a5e1adc43fb045341d6a2efce6caf283a87b"
+  },
+  {
+    "image": 120,
+    "name": "brown_planks_07_diff_1k",
+    "path": "textures/120.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "23e001c82519fd7785bbc92e1346517f214d688f8f57ba6ff5609cb7a4a451f3"
+  },
+  {
+    "image": 121,
+    "name": "E5 · 红色慢行道 Normal",
+    "path": "textures/121.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "d9242e36f6942d7bfb8e77b292c90765048ac60a9d1e8504e4be026e0643ed34"
+  },
+  {
+    "image": 122,
+    "name": "E5 · 红色慢行道 Base Color",
+    "path": "textures/122.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e0b32abd342058461058b3df86ef35f1cf90502d1e0b173a199da61d81c0004b"
+  },
+  {
+    "image": 123,
+    "name": "R11 · 桥拱灰石 Normal",
+    "path": "textures/123.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "3d0d7f86837f628f6fd135dfb1098d7d2ba2e156b27ce67fbcbce2c9b3f7440a"
+  },
+  {
+    "image": 124,
+    "name": "R11 · 桥拱灰石 Base Color",
+    "path": "textures/124.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "0ec832e9f42578430dfe8c9ab5464f738931037fc6503c949a0cd71ce6c87888"
+  },
+  {
+    "image": 125,
+    "name": "R11 · 风化汉白石 Normal",
+    "path": "textures/125.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "143fd6356ac7f37f53f0f628dabe0d22bc7e6f7e456cf3689d708860c98658cb"
+  },
+  {
+    "image": 126,
+    "name": "R11 · 风化汉白石 Base Color",
+    "path": "textures/126.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "77c2ffa9801e995e448054d5b978feeefbe57bc835194fd947d9f71c48e35f69"
+  },
+  {
+    "image": 127,
+    "name": "LIB-SOUTH · 04 斑点灰花岗岩 normal",
+    "path": "textures/127.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "ff4db969f58fd7f84e95540f1d2ecae9bf727fc5f4c17babc5c50d69469de1c7"
+  },
+  {
+    "image": 128,
+    "name": "LIB-SOUTH · 04 斑点灰花岗岩 color",
+    "path": "textures/128.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "bfa9473b0e84ffd92e6b340378168af51e60a9c0a558c1c963c97ac098199a38"
+  },
+  {
+    "image": 129,
+    "name": "LIB-SOUTH · 04 铸铜 color",
+    "path": "textures/129.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "5ec0aa03d9bbabf425de848dd029886dd41d014b44c9532bc6b88f2e73025742"
+  },
+  {
+    "image": 130,
+    "name": "Porcelain_normal",
+    "path": "textures/130.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "202151795d64444825ae63b7776c55479689ee52b40397cbda9cde7d6f13f839"
+  },
+  {
+    "image": 131,
+    "name": "Porcelain_orm",
+    "path": "textures/131.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "248d48f54a50b33a4818345902b27f92c909f29f72c6ad29793fc06566d6fe5f"
+  },
+  {
+    "image": 132,
+    "name": "Porcelain_color",
+    "path": "textures/132.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "81626fe2fed5ae812e5d76dd40d406a4af0374e029c83b0ea3c77b5b85afaf15"
+  },
+  {
+    "image": 133,
+    "name": "Wall_Concrete_normal",
+    "path": "textures/133.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "d4cc7995b0090780cb598eec1613d4e7ddb7b8e477ecca5552d49e1b9ce08a27"
+  },
+  {
+    "image": 134,
+    "name": "Wall_Concrete_orm",
+    "path": "textures/134.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "7cd89e64ba3b3f213c1c8f25731729c7ecba8e5bfff666dbcf3ef41396b20823"
+  },
+  {
+    "image": 135,
+    "name": "Wall_Concrete_color",
+    "path": "textures/135.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "e26204552809ba3a99cdd7740302c4e83e5a9b466ada07f41f402446bf9672bf"
+  },
+  {
+    "image": 136,
+    "name": "standing-normal",
+    "path": "textures/136.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "45afe442348e786add0910123e4ca9d7fb4c65be4b35e6059c4b62d830d71731"
+  },
+  {
+    "image": 137,
+    "name": "standing-orm",
+    "path": "textures/137.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "2be59fad54d44f43fc7cb11dbd92059b2a119f7f8efaab940aa137a6e755f6dd"
+  },
+  {
+    "image": 138,
+    "name": "standing-color",
+    "path": "textures/138.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "7d7ef87e4c70ba7d44791da4edc21b0dfb920a4488aff37eeeb590acaab8627f"
+  },
+  {
+    "image": 139,
+    "name": "Asphalt_Aged_normal",
+    "path": "textures/139.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "73faf86f6880fe83cd969ceb2207ab11c90840f240c010750ace4e963ffca0ad"
+  },
+  {
+    "image": 140,
+    "name": "Asphalt_Aged_orm",
+    "path": "textures/140.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "0fb59767a949973176904775addd970e548ce472db2627f1e8942ca84a9c7f2c"
+  },
+  {
+    "image": 141,
+    "name": "pebbles",
+    "path": "textures/141.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "2d6ae0da44c6fdd561654880a450f2cd8c257658d9870aa61eb7f4a4892c4621"
+  },
+  {
+    "image": 142,
+    "name": "Stone_normal",
+    "path": "textures/142.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "d5cac1fdf65ff3e95b2bbaeeb8d230a7d2747de3a5504ff829dd563af2591b50"
+  },
+  {
+    "image": 143,
+    "name": "Stone_orm",
+    "path": "textures/143.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ad3fb5fe038be25ea27b88ba2fa845e2de40b937bbc0a029265dfd72df7c739f"
+  },
+  {
+    "image": 144,
+    "name": "Stone_color",
+    "path": "textures/144.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "1a9eace090f101af3696e8378307e4625b9abc09f584b49047e078b3915ec91f"
+  },
+  {
+    "image": 145,
+    "name": "Road_Marking_normal",
+    "path": "textures/145.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "c9d3868fd93c8871a95074269eea5e2d95e019842225626a065098d5c26f8b37"
+  },
+  {
+    "image": 146,
+    "name": "Road_Marking_orm",
+    "path": "textures/146.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "1558489d29e90b8c8b96aa5580e20767ef84e1a35e5055d84017a20136834caa"
+  },
+  {
+    "image": 147,
+    "name": "Road_Marking_color",
+    "path": "textures/147.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "3f6fb70d57f1b13023927096cc97626c368ade6345ca1d1740977d9ebd4582da"
+  },
+  {
+    "image": 148,
+    "name": "PlaneBarkMottle",
+    "path": "textures/148.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "a9000c64a9c3d89d04c365afe410bdcf4f3a6605bcba933bf3125cdd2ff50f0c"
+  },
+  {
+    "image": 149,
+    "name": "PlaneLeafClusters",
+    "path": "textures/149.png",
+    "width": 512,
+    "height": 256,
+    "sha256": "ebd70561726966b76e8159bbd0887156a953a133dc277298f31fd74ddce02597"
+  },
+  {
+    "image": 150,
+    "name": "E5 · 防腐木 Normal",
+    "path": "textures/150.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "517e74559cf6ef05b369408da734d6dfaaf225599b4116f90f4efdceb6156895"
+  },
+  {
+    "image": 151,
+    "name": "E5 · 防腐木 Base Color",
+    "path": "textures/151.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "62ae4afbf5163d78478c6a97e1f879e6a917b8f21733d6061a76ca46d7e36e4a"
+  },
+  {
+    "image": 152,
+    "name": "R11_kc3_tile",
+    "path": "textures/152.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "dc33b5f058e374dd055b2f60c945bf6440b581745bbfb6397a847987b921b911"
+  },
+  {
+    "image": 153,
+    "name": "ginkgo_bark_0 color",
+    "path": "textures/153.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "4a247308ee59d7ebda9757a3f5b714310db9a688355d3119daa6db79c2a62f25"
+  },
+  {
+    "image": 154,
+    "name": "ginkgo_twig_0 color",
+    "path": "textures/154.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "4a247308ee59d7ebda9757a3f5b714310db9a688355d3119daa6db79c2a62f25"
+  },
+  {
+    "image": 155,
+    "name": "ginkgo_leaves_0 color",
+    "path": "textures/155.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "ceef26c42442a2afd3fa346efaa25e38acf785420efdfbba2725a55fae1e56ac"
+  },
+  {
+    "image": 156,
+    "name": "R11_flags",
+    "path": "textures/156.webp",
+    "width": 1024,
+    "height": 512,
+    "sha256": "ba0af693f8ed9eb8757874a12da34d426056ff6352c222caccf844ab020ad86b"
+  },
+  {
+    "image": 157,
+    "name": "asphalt_01_diff_1k",
+    "path": "textures/157.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "afc4b956dab8cc8a3451bdf7a7bc84656f5229fa319198e7dad86fb12a809133"
+  },
+  {
+    "image": 158,
+    "name": "asphalt_01_rough_1k",
+    "path": "textures/158.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "08fc7377d9a05478228224a39937fbe50ad9bec9489ebd6c38e1d7fdf0a503e7"
+  },
+  {
+    "image": 159,
+    "name": "Asphalt_Aged_color",
+    "path": "textures/159.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "33aa285658cffc05ced160de4192d9aa560a67621e46629f783d39afe01b1c6c"
+  },
+  {
+    "image": 160,
+    "name": "Boundary_normal",
+    "path": "textures/160.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "34d90b2fc26c0d3d70f0ad7858e4f5cd07f1e9c56354cebddfccad1c29fcf822"
+  },
+  {
+    "image": 161,
+    "name": "Boundary_orm",
+    "path": "textures/161.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "99abe110c6c2d462c5aca05e92ab1991ceec1ab8fa61454f56fa5384c6285ee8"
+  },
+  {
+    "image": 162,
+    "name": "Boundary_color",
+    "path": "textures/162.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "8d64df442a1ffddd532de1b81e563ff55f8239da6f3247a4310b8bb0a5c6b082"
+  },
+  {
+    "image": 163,
+    "name": "Apron_normal",
+    "path": "textures/163.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "eff2c1e1e6cf1724529007f5ab9184469fbe739e7cb56362dca9cb2fbf8bb2e4"
+  },
+  {
+    "image": 164,
+    "name": "Apron_orm",
+    "path": "textures/164.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "7ccf34e5f687be707fec6263603f3410499d96aea58d7f42513b74268c0d9852"
+  },
+  {
+    "image": 165,
+    "name": "Apron_color",
+    "path": "textures/165.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "7d419e9b84ced28d8d672ae376ed84d5513c721bf05a8ceb2a89975a0ded127d"
+  },
+  {
+    "image": 166,
+    "name": "Repair_normal",
+    "path": "textures/166.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "63fb23e81dce39e7254918201ab09e7ad7a13beda9e656a27d2c6eeab60384bd"
+  },
+  {
+    "image": 167,
+    "name": "Repair_orm",
+    "path": "textures/167.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "73cd883b735a2651aa7a536d2de3476138d8486fadb5ebf0db440123f89075d2"
+  },
+  {
+    "image": 168,
+    "name": "Repair_color",
+    "path": "textures/168.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "a127058864c4d0ed342bc1f17088833e9f74310ac27528ac4d3f58dc1d38d2dc"
+  },
+  {
+    "image": 169,
+    "name": "BlueStone_normal",
+    "path": "textures/169.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "40850ca173a7926b8ef91e175613b5e696ea873fa11167a0be6ca6c3d0bb4cf8"
+  },
+  {
+    "image": 170,
+    "name": "BlueStone_orm",
+    "path": "textures/170.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "da25f41d499cf39e12e5d4d64e9ca56300d939ceb5a25d04b917e7fd17ac23f5"
+  },
+  {
+    "image": 171,
+    "name": "BlueStone_color",
+    "path": "textures/171.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "440489728c2fa4059977acac5f211c47156a3119003897cd326f5fd0a1c76d15"
+  },
+  {
+    "image": 172,
+    "name": "E5 · 窗扇 Base Color",
+    "path": "textures/172.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "ffb700d7bab8240d30dd5949be97c9f3211a6379b16f6c0f28f1dc279d362a24"
+  },
+  {
+    "image": 173,
+    "name": "E5 · 浅色面砖 Normal",
+    "path": "textures/173.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "ae7d867a4b939536a4c2d112f36a8953ba1e421e06c6c650ce8196557842235d"
+  },
+  {
+    "image": 174,
+    "name": "E5 · 浅色面砖 Base Color",
+    "path": "textures/174.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "522f93429cf6db3a64eb6205ddec257eb257cd635eed24ad6d6094be8ee2f87f"
+  },
+  {
+    "image": 175,
+    "name": "E5 · 暖红外墙砖 Normal",
+    "path": "textures/175.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "9a07862f5bd77897b0d2d17b5ffd1520ea1478dde55cebcae6a4a13de40cc0d8"
+  },
+  {
+    "image": 176,
+    "name": "E5 · 暖红外墙砖 Base Color",
+    "path": "textures/176.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "edc652cc2d696a23ffb01d95c892893ca2a8676780d4157b3d5568ee408f4c3f"
+  },
+  {
+    "image": 177,
+    "name": "indigo tile-normal",
+    "path": "textures/177.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "b02331e64682a19a757b9a6ba71fc903644d21ab01f3cc1001e9a026b7971feb"
+  },
+  {
+    "image": 178,
+    "name": "indigo tile-orm",
+    "path": "textures/178.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "31d7dd8e510ee91df821b3ea776608be083f32c4c435e95a3fd7bf3ec666695c"
+  },
+  {
+    "image": 179,
+    "name": "indigo tile-color",
+    "path": "textures/179.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e157dfe581d2bd2a2eae42280c753c3dc4445101dc8c967a6edba97e3ffb5e9a"
+  },
+  {
+    "image": 180,
+    "name": "kiln-normal",
+    "path": "textures/180.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "f77e04d4208e9bee803a30fcb6f05decbda8720c747b23f24410373da4727227"
+  },
+  {
+    "image": 181,
+    "name": "kiln-orm",
+    "path": "textures/181.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "bf60b9b884b07361a837df9826ec935262863208d9603054369d987b78ecff34"
+  },
+  {
+    "image": 182,
+    "name": "kiln-color",
+    "path": "textures/182.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "5ee17fbf63bdaa4cd9e496f8c9985dd0a3288fb3888bbaf660525838a6694d2d"
+  },
+  {
+    "image": 183,
+    "name": "bamboo_prop_color_128",
+    "path": "textures/183.png",
+    "width": 128,
+    "height": 128,
+    "sha256": "317691b8a5f61872e36ccdcea509b46dbed2f8953c41b793ced18e8692b7dfa3"
+  },
+  {
+    "image": 184,
+    "name": "garden_pine_needles_color_512",
+    "path": "textures/184.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "31aff73c05e43b67fbfdb61511d27b5f706377b4028bbed6169ce2ed53eb68ef"
+  },
+  {
+    "image": 185,
+    "name": "pine_bark_color_256",
+    "path": "textures/185.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "b9faf061dd609112960327bffc4add677707fe1bf9cba86525541814b330fa99"
+  },
+  {
+    "image": 186,
+    "name": "turf-normal",
+    "path": "textures/186.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "4e8197364068a06cce7efc28fa0cb6e0c1e003c610815f0c310cd01ce5143513"
+  },
+  {
+    "image": 187,
+    "name": "turf-orm",
+    "path": "textures/187.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "e647b21993f4e55ab58f8d6ca6fb349d4ba41eb85b5bd59bb6ca70c94cd9c0bf"
+  },
+  {
+    "image": 188,
+    "name": "turf-color",
+    "path": "textures/188.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "752c6915537bd07ab5f4ad59a15777a3166b44748831887f935f957433f32b69"
+  },
+  {
+    "image": 189,
+    "name": "cinder-normal",
+    "path": "textures/189.webp",
+    "width": 256,
+    "height": 256,
+    "sha256": "53c692948b2e53ae19dfe2a6c6cc7c3c8d34f663683b97d79255d7d3028725ea"
+  },
+  {
+    "image": 190,
+    "name": "cinder-orm",
+    "path": "textures/190.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "424cd7de997ef65ab7f8d77738ef6e7140235719a276dd4ef9f1f5feac5d9a2d"
+  },
+  {
+    "image": 191,
+    "name": "cinder-color",
+    "path": "textures/191.webp",
+    "width": 384,
+    "height": 384,
+    "sha256": "bd1f63a136ae649ca681a97102553bcda5221f15bd17d02ad2bd21c98b493893"
+  }
+]
