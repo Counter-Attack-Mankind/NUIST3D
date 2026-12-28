@@ -1,0 +1,379 @@
+[
+  {
+    "id": "sun",
+    "positionWeb": [
+      -424.7,
+      2.5,
+      146.9
+    ],
+    "yawRadians": -1.0471975511965976,
+    "pitchRadians": -0.07330382858376185,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/sun-original.jpg",
+    "final": "comparison/sun-final.jpg"
+  },
+  {
+    "id": "cloud",
+    "positionWeb": [
+      -424.7,
+      2.5,
+      146.9
+    ],
+    "yawRadians": -1.0471975511965976,
+    "pitchRadians": -0.07330382858376185,
+    "hour": 13,
+    "weather": "cloud",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/cloud-original.jpg",
+    "final": "comparison/cloud-final.jpg"
+  },
+  {
+    "id": "rain",
+    "positionWeb": [
+      -424.7,
+      2.5,
+      146.9
+    ],
+    "yawRadians": -1.0471975511965976,
+    "pitchRadians": -0.07330382858376185,
+    "hour": 8.166666666666666,
+    "weather": "storm",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/rain-original.jpg",
+    "final": "comparison/rain-final.jpg"
+  },
+  {
+    "id": "dusk",
+    "positionWeb": [
+      -424.7,
+      2.5,
+      146.9
+    ],
+    "yawRadians": -1.0471975511965976,
+    "pitchRadians": -0.07330382858376185,
+    "hour": 18.5,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/dusk-original.jpg",
+    "final": "comparison/dusk-final.jpg"
+  },
+  {
+    "id": "night",
+    "positionWeb": [
+      -424.7,
+      2.5,
+      146.9
+    ],
+    "yawRadians": -1.0471975511965976,
+    "pitchRadians": -0.07330382858376185,
+    "hour": 21,
+    "weather": "rain",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/night-original.jpg",
+    "final": "comparison/night-final.jpg"
+  },
+  {
+    "id": "west-near",
+    "positionWeb": [
+      -755.49,
+      1.76,
+      309.136
+    ],
+    "yawRadians": -2.6086,
+    "pitchRadians": 0.086,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "west-entry",
+    "positionWeb": [
+      -762.3,
+      4,
+      -27.31
+    ],
+    "yawRadians": -1.686,
+    "pitchRadians": -0.16,
+    "hour": 18.5,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/west-entry-original.jpg",
+    "final": "comparison/west-entry-final.jpg"
+  },
+  {
+    "id": "west-air",
+    "positionWeb": [
+      -654,
+      86,
+      397
+    ],
+    "yawRadians": 0.62,
+    "pitchRadians": -0.98,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "west-night",
+    "positionWeb": [
+      -768,
+      1.67,
+      -17.6
+    ],
+    "yawRadians": -1.57,
+    "pitchRadians": -0.11,
+    "hour": 21,
+    "weather": "rain",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "central-near",
+    "positionWeb": [
+      -424.7,
+      1.7,
+      146.9
+    ],
+    "yawRadians": -1.199,
+    "pitchRadians": -0.09,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "central-entry",
+    "positionWeb": [
+      -436.11705,
+      4.40859,
+      164.03078
+    ],
+    "yawRadians": -25.474,
+    "pitchRadians": -0.314,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "central-air",
+    "positionWeb": [
+      -242,
+      82,
+      144
+    ],
+    "yawRadians": -0.036,
+    "pitchRadians": -0.77,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "central-night",
+    "positionWeb": [
+      -416,
+      1.65,
+      -84.2
+    ],
+    "yawRadians": 0.8,
+    "pitchRadians": -0.19,
+    "hour": 21,
+    "weather": "rain",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "east-near",
+    "positionWeb": [
+      599.196,
+      -8.227,
+      -145.949
+    ],
+    "yawRadians": 0.14544,
+    "pitchRadians": 0.16,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "east-entry",
+    "positionWeb": [
+      378,
+      -7.95,
+      -452
+    ],
+    "yawRadians": 3.35,
+    "pitchRadians": 0.02,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "east-air",
+    "positionWeb": [
+      611,
+      76,
+      -267
+    ],
+    "yawRadians": -2.93,
+    "pitchRadians": -0.81,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/east-air-original.jpg",
+    "final": "comparison/east-air-final.jpg"
+  },
+  {
+    "id": "east-night",
+    "positionWeb": [
+      409.8,
+      -8.35,
+      -22.9
+    ],
+    "yawRadians": 0.74,
+    "pitchRadians": -0.19,
+    "hour": 21,
+    "weather": "rain",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "lake",
+    "positionWeb": [
+      -539.8,
+      15,
+      299
+    ],
+    "yawRadians": 1.64,
+    "pitchRadians": -0.48,
+    "hour": 13,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19
+  },
+  {
+    "id": "car",
+    "positionWeb": [
+      -416,
+      1.65,
+      -84.2
+    ],
+    "yawRadians": 0.8,
+    "pitchRadians": -0.19,
+    "hour": 22,
+    "weather": "sun",
+    "size": [
+      1919,
+      917
+    ],
+    "fov": 75,
+    "exposure": 0.83,
+    "seed": 19,
+    "original": "comparison/car-original.jpg",
+    "final": "comparison/car-final.jpg"
+  }
+]

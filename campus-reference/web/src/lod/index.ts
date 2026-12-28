@@ -1,5 +1,7 @@
 import * as T from 'three'
+import {isPaving} from '../lighting/surfaces'
 import {grove,MIRROR} from './grove'
+import {distantTrim} from './horizon'
 import {visibility} from './visibility'
 import {levels,plant,ready} from './geometry'
 
@@ -66,7 +68,7 @@ export async function createLod(root:T.Object3D,buckets:Map<string,T.Mesh[]>,geo
     const sphere=((o as T.InstancedMesh).boundingSphere||o.geometry.boundingSphere!).clone().applyMatrix4(o.matrixWorld)
     if(sphere.radius<140)far.push({mesh:o,center:sphere.center,radius:sphere.radius,max:o.material.transparent?Infinity:Math.min(1530,305+64*sphere.radius)})
   })
-  const reflected:{mesh:T.Mesh,box:T.Box3,max:number}[]=[]
+  const reflected:{mesh:T.Mesh,box:T.Box3,max:number,paved:boolean}[]=[]
   const vegetation=batches.filter(b=>b.plant)
   const originals=new Set<T.Mesh>(vegetation.map(b=>b.mesh))
   root.traverse(o=>{
@@ -80,22 +82,28 @@ export async function createLod(root:T.Object3D,buckets:Map<string,T.Mesh[]>,geo
     o.intersectsFrustum=f=>f.intersectsBox(box)
     if(o.material.transparent||o.name.startsWith('河床'))return
     const span=box.getSize(new T.Vector3()).length()
-    if(span>1.3)reflected.push({mesh:o,box,max:Math.min(316,28+span*4.4)})
+    if(span>1.3)reflected.push({mesh:o,box,paved:isPaving(o.material.name),max:Math.min(316,28+span*4.4)})
   })
   const vis=visibility(root)
+  const updateTrim=distantTrim(root)
   const compact=query.get('grove')!=='off'&&query.get('lod')!=='off'
   const plants=compact?grove(root,vegetation,close,middle):undefined
   if(!plants)for(const b of vegetation)b.mesh.layers.enable(MIRROR)
   root.updateMatrixWorld(true)
   root.traverse(o=>{o.matrixAutoUpdate=false;o.matrixWorldAutoUpdate=false})
-  function prepare(camera:T.PerspectiveCamera,water?:number){
+  function prepare(camera:T.PerspectiveCamera,water?:number,foliage=1,street=false){
     if(water!==undefined){
-      for(const {mesh,box,max} of reflected){
-        if(mesh.visible&&box.distanceToPoint(camera.position)<max)mesh.layers.enable(MIRROR)
+      for(const {mesh,box,max,paved} of reflected){
+        // Do not feed a two-sided receiver back into its own reflected view.
+        if(street&&(paved||box.max.y<=water+.045)){
+          mesh.layers.disable(MIRROR)
+          continue
+        }
+        if(mesh.visible&&box.distanceToPoint(camera.position)<(street?Math.min(max,98):max))mesh.layers.enable(MIRROR)
         else mesh.layers.disable(MIRROR)
       }
     }
-    plants?.(camera,lastScale,water)
+    plants?.(camera,lastScale,water,foliage)
   }
   const prev=new T.Vector3(Infinity,0,0)
   let lastScale=0,lastRange=0
@@ -112,6 +120,7 @@ export async function createLod(root:T.Object3D,buckets:Map<string,T.Mesh[]>,geo
     stats.tiers.fill(0);stats.hidden=0
     let dirty=false
     stats.culled=0
+    updateTrim(p,scale,off)
     for(const b of far){
       const cutoff=Math.min(fogRange+b.radius,b.max*Math.sqrt(scale))*(b.mesh.visible?1.06:1)
       b.mesh.visible=off||p.distanceToSquared(b.center)<cutoff*cutoff

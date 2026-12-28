@@ -26,5 +26,12 @@ export default {
   base:'./',publicDir:runtime,resolve:{alias},
   define:{'import.meta.env.VITE_LITE':'"1"','import.meta.env.VITE_ASSET_BASE':'""'},
   server:{host:'127.0.0.1',fs:{allow:[site,resolve(here,'..'),resolve(here,'node_modules')]}},
-  build:{assetsInlineLimit:2048}
+  build:{
+    assetsInlineLimit:2048,
+    // The six texture aliases already carry the content hash from campus-lite.
+    // Preserve those file names when rebuilding the viewer from this checkout.
+    rolldownOptions:{output:{assetFileNames:({names})=>
+      names.some(n=>/-[\w-]{8}\.webp$/.test(n))
+        ?'assets/[name][extname]':'assets/[name]-[hash][extname]'}}
+  }
 }

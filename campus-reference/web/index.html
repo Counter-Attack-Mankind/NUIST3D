@@ -50,12 +50,17 @@ main{max-height:96vh;overflow:auto}#sites{max-height:22vh;overflow:auto}
 </div>
 <label class="line">起点<select id="spot" aria-label="出发位置"><option value="">当前位置</option><option value="start">文园 17 幢</option><option value="meet">文园 10 幢</option><option value="lake">天鹅湖木栈道</option><option value="north">滨江楼北门</option><option value="library">图书馆南广场</option></select></label>
 <div class="scenery">
-<div class="row"><span id="hour">13:00</span><button id="cycle" aria-pressed="false">自动昼夜</button></div>
+<div class="row"><span id="hour">13:00</span><select id="dayLength" aria-label="校园一天的时长">
+<option value="300">5 分钟</option><option value="545.4545454545455">约 9 分钟</option>
+<option value="600">10 分钟</option><option value="1200" selected>20 分钟</option>
+<option value="2400">40 分钟</option><option value="86400">实时</option>
+</select><button id="cycle" aria-pressed="false">自动昼夜</button></div>
 <input type="range" id="clock" min="0" max="23.98333" value="13" step=".083333333" aria-label="时刻">
 <div class="row" id="phases"><button data-hour="6">清晨</button><button data-hour="13">白天</button><button data-hour="18.5">黄昏</button><button data-hour="21">夜晚</button></div>
 </div>
 <div class="choices" id="weather">
-<button data-sky="sun">晴天</button><button data-sky="cloud">多云</button><button data-sky="rain">雨天</button><button data-sky="storm">雷暴</button>
+<button data-sky="sun">晴天</button><button data-sky="cloud">多云</button><button data-sky="overcast">阴天</button><button id="autoWeather" aria-pressed="false">自动天气</button>
+<button data-sky="drizzle">小雨</button><button data-sky="rain">大雨</button><button data-sky="storm">雷暴</button><button data-sky="after">雨后</button>
 </div>
 <details id="journey">
 <summary>结伴漫步<span>文园 · 天鹅湖</span></summary>
@@ -73,10 +78,12 @@ main{max-height:96vh;overflow:auto}#sites{max-height:22vh;overflow:auto}
 <div class="detail">
 <div class="explore"><div class="row"><label>环境音<input type="checkbox" id="natural" checked></label><label>轻音乐<input type="checkbox" id="music" checked></label></div>
 <label>音量<input type="range" id="volume" min="0" max="1" step=".01" value=".46"></label></div>
+<label>目标帧率<select id="target"><option value="auto">自动 · 60 优先</option><option value="60">写实 · 60</option><option value="90">均衡 · 90</option><option value="120">高刷 · 120</option></select></label>
+<label>自适应画质 <small id="scaleNote"></small><input type="checkbox" id="adaptive"></label>
 <label>画质<select id="quality"><option value=".72">节能</option><option value="1" selected>标准</option><option value="1.5">高清</option></select></label>
 <label>视角灵敏度<input id="sense" type="range" min=".25" max="2" step=".05" value="1"></label>
 <div class="explore">
-<p class="help">W A S D 移动　鼠标环视　C 切换视角<br>Tab 切换步行和无人机　M 地图　Esc 暂停<br>空格 / Shift 升降　滚轮调速　L 降落<br>Ctrl 慢速　F 悬停　R 复位　N 穿行　B 碰撞<br>Shift 快走　G 自动漫步　U 雨伞　E 上下车<br>小地图蓝点为单车，紫点为电瓶车<br>空格刹车　F 车铃　J 吉他　H 留言<br>P 拍照　K 复制机位链接</p>
+<p class="help">W A S D 移动　鼠标环视　C 切换视角<br>Tab 切换步行和无人机　M 地图　Esc 暂停<br>空格 / Shift 升降　滚轮调速　L 降落<br>Ctrl 慢速　F 悬停　R 复位　N 穿行　B 碰撞<br>步行时 Shift 跑步　空格跳跃　G 自动漫步　U 雨伞　E 上下车<br>小地图蓝点为单车，紫点为电瓶车<br>空格刹车　F 车铃　J 吉他　H 留言<br>P 拍照　K 复制机位链接</p>
 <button id="folder">选择照片文件夹</button> <span id="album">默认下载</span>
 </div></div>
 </details>
@@ -91,7 +98,7 @@ main{max-height:96vh;overflow:auto}#sites{max-height:22vh;overflow:auto}
 <button id="viewBtn">视角</button><button id="switchBtn">步行</button>
 <button id="upBtn">升高</button><button id="downBtn">下降</button>
 <button id="rideBtn">骑车</button><button id="umbrellaBtn">撑伞</button>
-<button id="guideBtn">漫步</button><button id="actionBtn">快走</button>
+<button id="guideBtn">漫步</button><button id="actionBtn">跑步</button>
 </div>
 <div id="words" hidden></div>
 </div>

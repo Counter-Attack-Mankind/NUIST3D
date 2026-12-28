@@ -31,6 +31,8 @@ select,textarea{border:1px solid var(--line);background:#20323f;padding:6px 9px;
 .line select{min-width:59%}
 .scenery{padding:13px 16px 8px;border-radius:13px;background:linear-gradient(115deg,#234653,#264657 44%,#594439);box-shadow:inset 0 1px 0 #fff1}
 #hour{font-weight:400;letter-spacing:.04em;font-size:23px;line-height:1.2}
+#dayLength{width:auto;max-width:38%;font-size:12px;padding:4px 7px}
+#weather button{min-height:33px;padding:5px 1px}
 #cycle{padding:4px 9px;border-radius:22px;font-size:11px;letter-spacing:.06em}
 #clock{width:100%;appearance:none;height:5px;background:linear-gradient(90deg,#2c4667,#9c7bb4 19%,#ffcb8d 26%,#a7d9ec 45%,#a0cce3 61%,#edab74 75%,#635c8b 84%,#20334f);border-radius:9px;margin:15px 0 4px;display:block}
 #clock::-webkit-slider-thumb{appearance:none;background:#fff;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 2px #15273144,0 0 10px #fff4}

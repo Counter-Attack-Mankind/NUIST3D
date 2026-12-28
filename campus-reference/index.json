@@ -1,8 +1,8 @@
 {
   "title": "南京信息工程大学南京本部 · E12",
-  "version": 1,
+  "version": 2,
   "modelSource": "cdfe78f4bf9bea3e39827920a184e7845bc0cbe6196794b9b3a2c981b24e8004",
-  "liteCommit": "a54036c60a8265c56b99e3cdf0a5c11577c5206d",
+  "liteCommit": "a841473682047d5965d8e320a938ffdeb967b1de",
   "base": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/",
   "site": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-lite/",
   "entries": {
@@ -28,7 +28,14 @@
     "decoder": "web/src/explore/compact.ts",
     "render": "web/src/render.ts",
     "walk": "web/src/explore/path.ts",
-    "files": "files.json"
+    "files": "files.json",
+    "realism": "data/realism/README.md",
+    "realismViews": "data/realism/views.json",
+    "comparisonGallery": "data/realism/views.md",
+    "performance": "data/realism/performance.md",
+    "trials": "data/realism/metrics.csv",
+    "realismCoverage": "data/realism/coverage.csv",
+    "thirdParty": "data/realism/CREDITS.md"
   },
   "urls": {
     "guide": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/README.md",
@@ -53,12 +60,20 @@
     "decoder": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/web/src/explore/compact.ts",
     "render": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/web/src/render.ts",
     "walk": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/web/src/explore/path.ts",
-    "files": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/files.json"
+    "files": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/files.json",
+    "realism": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/README.md",
+    "realismViews": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/views.json",
+    "comparisonGallery": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/views.md",
+    "performance": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/performance.md",
+    "trials": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/metrics.csv",
+    "realismCoverage": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/coverage.csv",
+    "thirdParty": "https://raw.githubusercontent.com/Counter-Attack-Mankind/NUIST3D/main/campus-reference/data/realism/CREDITS.md"
   },
   "paths": {
     "views": "views/",
     "roadReview": "views/",
-    "images": "./"
+    "images": "./",
+    "realismViews": "data/realism/"
   },
   "units": "metres",
   "nodeAxes": [
@@ -90,7 +105,13 @@
     "images": 192,
     "views": 60,
     "comparisons": 38,
-    "publicSourceRecords": 100
+    "publicSourceRecords": 100,
+    "realismViews": 19,
+    "realismPairs": 8,
+    "lamps": 214,
+    "parkedPanes": 111,
+    "trimInstances": 6,
+    "trimTriangles": 2048
   },
   "nodeChunks": [
     {
@@ -213,5 +234,6 @@
       "stop": 11653,
       "path": "model/objects/11500.csv"
     }
-  ]
+  ],
+  "viewerRevision": "E12-W01"
 }

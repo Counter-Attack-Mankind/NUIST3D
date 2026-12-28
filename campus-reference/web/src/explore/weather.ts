@@ -4,23 +4,16 @@ import type {World} from '../world'
 import {lanterns,skyMix,flash,seconds} from './light'
 import {clearMirror} from '../water'
 
-export const conditions={sun:'晴天',cloud:'多云',rain:'下雨',storm:'雷暴'}
-export type Weather=keyof typeof conditions
-const phases={dawn:6,day:13,dusk:18.5,night:21}
+import {Climate,randomStream} from '../weather/simulation'
+import {localRain,rainHeights} from '../weather/drops'
+export {conditions,type Weather} from '../weather/simulation'
+
 const parameter=new URLSearchParams(location.search)
-const phase=parameter.get('time')??'day'
-let initial=Object.hasOwn(phases,phase)?phases[phase as keyof typeof phases]:Number(phase)
-if(!Number.isFinite(initial)||initial<0||initial>=24)initial=13
-const arg=parameter.get('weather')||parameter.get('sky')||''
 const overcast=parameter.get('sky')==='cloud'||(parameter.has('video')&&!parameter.has('sky'))
 const mix=T.MathUtils.lerp,smooth=T.MathUtils.smoothstep
-export const climate={
-  hour:initial,
-  weather:(Object.hasOwn(conditions,arg)?arg:overcast?'cloud':'sun') as Weather,
-  cover:false,thunder:0,drops:0,night:0,glow:0,animate:false,
-  get wet(){return this.weather==='rain'||this.weather==='storm'},
-  get time(){const mins=Math.round(this.hour*60)%1440;return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')}
-}
+export const climate=Object.assign(new Climate(parameter),{
+  impacts:Array.from({length:8},()=>new T.Vector4(0,0,1,0))
+})
 
 // Layer the sunset, atmospheric haze and night dome over three.js's integrated daytime sky.
 function skyDome(sky:Sky){
@@ -64,8 +57,8 @@ function skyDome(sky:Sky){
 }
 function shower(scene:T.Scene){
   const g=new T.BufferGeometry()
-  let seed=18871
-  function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+  const rnd=randomStream(climate.seed^0xa95f)
+  const heights=rainHeights()
   const count=4740
   const a=new Float32Array(count*6),b=new Float32Array(count*2)
   for(let i=0;i<count;i++){
@@ -74,25 +67,34 @@ function shower(scene:T.Scene){
   }
   g.setAttribute('position',new T.BufferAttribute(a,3))
   g.setAttribute('tail',new T.BufferAttribute(b,1))
-  const uniforms={clock:seconds,sky:skyMix,base:{value:0},wind:{value:0},guard:{value:0}}
+  const uniforms={sky:skyMix,base:{value:0},wind:{value:0},guard:{value:0},
+    roof:{value:heights.texture},drift:{value:new T.Vector3()}}
   const rain=new T.LineSegments(g,new T.ShaderMaterial({
     transparent:true,depthWrite:false,uniforms,
     vertexShader:`
-      uniform float clock,base,wind,guard;
+      uniform float base,wind,guard;
       uniform vec4 sky;
+      uniform sampler2D roof;
+      uniform vec3 drift;
       attribute float tail;
       varying float opacity;
       void main(){
         vec3 volume=vec3(28.,16.,28.);
-        float speed=10.62+fract(position.x*7.6)*5.8+wind*4.;
+        float speed=10.62+fract(position.x*7.6)*5.8;
         vec3 direction=vec3(.119+wind*.22,-1.,.03);
-        vec3 p=position+direction*clock*speed;
+        vec3 p=position+drift*speed;
         p=mod(p-cameraPosition+volume*.5,volume)-volume*.5;
-        p+=tail*(.149+.117*wind)*direction;
+        p+=tail*(.11+.07*wind)*direction;
         float nearFade=smoothstep(.41,1.67,length(p));
         float umbrella=mix(1.,smoothstep(.42,.86,length(p.xz)),guard);
-        opacity=nearFade*umbrella*(1.-.75*tail)*(1.-smoothstep(6.,14.,length(p)))*(.44-.167*sky.x);
+        opacity=nearFade*umbrella*(1.-.75*tail)*(1.-smoothstep(6.,14.,length(p)))*(.39-.14*sky.x)*smoothstep(.0,.17,sky.z);
+        vec2 cell=floor((p.xz+cameraPosition.xz)*.5);
+        vec2 local=cell-floor(cameraPosition.xz*.5);
         p+=cameraPosition;
+        if(all(greaterThanEqual(local,vec2(-4.)))&&all(lessThan(local,vec2(4.)))){
+          float top=texture2D(roof,(mod(cell,8.)+.5)/8.).r;
+          opacity*=smoothstep(-.04,.21,p.y-top);
+        }
         opacity*=smoothstep(-.16,.167,p.y-base);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
@@ -102,7 +104,7 @@ function shower(scene:T.Scene){
   rain.frustumCulled=false
   rain.renderOrder=9
   scene.add(rain)
-  return {rain,uniforms}
+  return {rain,uniforms,heights}
 }
 
 function lightning(scene:T.Scene){
@@ -132,63 +134,60 @@ export function weather(scene:T.Scene,sky:Sky,sun:T.DirectionalLight,hemi:T.Hemi
   const baseTime=overcast?2.04:1.5
   const updateLights=lanterns(scene)
   skyDome(sky)
-  const {rain,uniforms}=shower(scene),bolt=lightning(scene)
+  const {rain,uniforms,heights}=shower(scene),bolt=lightning(scene)
+  const impacts=localRain(scene,climate.impacts,randomStream(climate.seed^0xc4d2))
   const lastCheck=new T.Vector3(1e6,0,0)
   const shade=new T.Vector3(0,1,0)
   const noFlash=matchMedia('(prefers-reduced-motion: reduce)').matches||parameter.has('noflash')
   const fog=scene.fog as T.FogExp2
-  let previous='',delay=3.4,strike=0,boom=0,check=0
+  let previous='',strikeId=0,check=0,skyTime=0
   const ahead=new T.Vector3()
-  function before(camera:T.PerspectiveCamera,dt:number,world:World,detail:number,under:number,umbrella:boolean){
+  function before(camera:T.PerspectiveCamera,dt:number,world:World,detail:number,under:number,umbrella:number|boolean=false){
+    if(document.hidden||!Number.isFinite(dt)||dt<0)dt=0
     seconds.value+=dt
-    if(climate.animate)climate.hour=(climate.hour+dt*.044)%24
-    const h=climate.hour,w=climate.weather
-    const wet=climate.wet,storm=w==='storm'
+    climate.advance(dt)
+    const {hour:h,wet,storm,rainRate,wind,cloud:blend,strike}=climate
     const night=1-smooth(h,4.8,6.31)+smooth(h,18.59,19.88)
     const dawn=1-smooth(Math.abs(h-6.148),.16,1.64)
     const sunset=Math.max(dawn,1-smooth(Math.abs(h-18.48),.12,2.26))
-    const blend=storm?1:w==='rain'?.954:w==='cloud'?.747:0
     climate.night=night;climate.glow=sunset
-    const key=Math.round(h*20)+w
+    const key=Math.round(h*20)+'/'+Math.round(blend*16)+'/'+Math.round(rainRate*8)
     const changed=previous!==key
     if(changed){previous=key;clearMirror()}
     if(wet){
-      if(check<=0||lastCheck.distanceToSquared(camera.position)>1){
+      if(check<=0||lastCheck.distanceToSquared(camera.position)>.16){
         const from=camera.position.clone()
         // Protect the path below the inclined street and all modelled awnings.
         climate.cover=world.occluded(from,shade,18)
-        uniforms.base.value=world.ground(from.x,from.z,from.y)
+        const base=world.ground(from.x,from.z,from.y)
+        uniforms.base.value=Number.isFinite(base)?base:-200
         lastCheck.copy(from);check=.319
       }
       check-=dt
     }else{climate.cover=false;check=0}
-    let lite=0
-    const wetness=storm?1:wet?.81:0
-    skyMix.value.set(night,sunset,wetness,blend)
+    skyMix.value.set(night,sunset,rainRate,blend)
     rain.visible=wet&&!climate.cover&&under<=0
-    climate.drops=rain.visible?wetness:0
-    rain.geometry.setDrawRange(0,detail<1?2520:storm?9480:6470)
-    uniforms.wind.value=storm?1:.2
-    uniforms.guard.value=umbrella?1:0
-    if(storm){
-      delay-=dt
-      if(delay<=0){
-        delay=8.15+Math.random()*14.16
-        strike=.72
-        camera.getWorldDirection(ahead)
-        ahead.y=0
-        ahead.normalize().applyAxisAngle(shade,Math.random()*.88-.44)
-        bolt.position.copy(camera.position).addScaledVector(ahead,540)
-        bolt.position.y=3
-        bolt.rotation.y=Math.random()*.67
-        boom=1.24+Math.random()*1.7
-      }
-      if(boom>0){boom-=dt;if(boom<=0)climate.thunder++}
-      if(strike>0){
-        strike-=dt
-        lite=Math.pow(Math.max(0,strike/.72),3)*(noFlash?.07:.74)
-      }
-    }else{strike=boom=0;delay=3.4}
+    climate.drops=rain.visible?rainRate:0
+    const guard=T.MathUtils.clamp(Number(umbrella),0,1)
+    if(rain.visible){
+      heights.update(camera.position,world)
+      rain.geometry.setDrawRange(0,2*Math.round((detail<1?1260:4740)*rainRate))
+      uniforms.wind.value=wind
+      uniforms.guard.value=guard
+      const d=uniforms.drift.value
+      d.x+=(.119+.22*wind)*dt;d.y-=dt;d.z+=.03*dt
+    }
+    impacts(dt,camera.position,world,climate.drops,wind,guard)
+    if(strikeId!==strike.id){
+      strikeId=strike.id
+      camera.getWorldDirection(ahead)
+      ahead.y=0
+      ahead.normalize().applyAxisAngle(shade,strike.angle)
+      bolt.position.copy(camera.position).addScaledVector(ahead,540)
+      bolt.position.y=3
+      bolt.rotation.y=strike.rotation
+    }
+    const lite=noFlash?0:Math.pow(strike.remaining/.72,3)*.74
     flash.value=lite
     bolt.visible=!noFlash&&lite>.045
     bolt.material.opacity=lite
@@ -197,22 +196,23 @@ export function weather(scene:T.Scene,sky:Sky,sun:T.DirectionalLight,hemi:T.Hemi
     sunVector.set(176*Math.cos(Math.PI*T.MathUtils.clamp((h-6)/14,0,1)),Math.max(7.6,180*Math.cos((h-12)*.241)),48)
       .lerp(original,1-sunMove).lerp(ahead.set(72,101,-157),night)
     dome.sunPosition.value.copy(sunVector)
-    dome.time.value=seconds.value*(storm?3.4:.47)
+    skyTime+=dt*(.47+2.93*storm)
+    dome.time.value=skyTime
     sun.color.copy(sunTint).lerp(morning.setHex(0xff983e),sunset).lerp(morning.setHex(0xa3bdff),night)
       .lerp(morning.setHex(0xe9f1ff),blend*.46)
     sun.intensity=mix(mix(strength,1.78,sunset),.184,night)*(1-blend*.84)+lite*2.9
     hemi.color.copy(originalHemi).lerp(skyColor.setHex(0xf5c1b7),sunset)
       .lerp(skyColor.setHex(0x849ad6),night).lerp(skyColor.setHex(0xdce7ff),lite*.8)
     hemi.groundColor.copy(ground).lerp(land.setHex(0xb36f5f),sunset).lerp(land.setHex(0x504963),night)
-    hemi.intensity=mix(mix(baseTime,1.08,sunset)+blend*.153,.396,night)*(storm?.72:wet?.884:1)+lite*1.8
+    hemi.intensity=mix(mix(baseTime,1.08,sunset)+blend*.153,.396,night)*(1-.16*rainRate-.12*storm)+lite*1.8
     renderer.toneMappingExposure=.83+.056*sunset+.156*night
     scene.environmentIntensity=mix(.035,.004,night)
     if(under>0){fog.color.setHex(0x145052);fog.density=.13+.035*under}
     else{
       fog.color.setHex(0xd1e2eb).lerp(fogDay.setHex(0xffb699),sunset)
-        .lerp(fogDay.setHex(storm?0x738394:0xb6c3ce),blend)
+        .lerp(fogDay.setHex(0xb6c3ce),blend).lerp(fogDay.setHex(0x738394),storm)
         .lerp(fogDay.setHex(0x1d2d50),night).lerp(fogDay.setHex(0xacbad8),lite)
-      fog.density=.00135+sunset*.00082+night*.00158+(storm?.00526:wet?.00296:blend*.00058)
+      fog.density=.00135+sunset*.00082+night*.00158+climate.fog
     }
     updateLights(camera)
     return changed

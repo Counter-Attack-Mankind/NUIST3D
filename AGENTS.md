@@ -4,6 +4,9 @@
 
 复原 2024—2025 年南京信息工程大学南京本部，采用写实、轻量、自由探索的三维校园。校园真实性优先于主观美化。让熟悉学校的人凭道路、树列、入口、地形和周边设施辨认地点。无人机是现阶段的漫游载体。保留准确的主体布局、空间关系、空地、草坪和前庭。不得因为空旷就加景、随机密植或虚构设施。
 
+
+核查 E12 漫游时先读 [版本说明](campus-reference/data/realism/README.md)、[性能记录](campus-reference/data/realism/performance.md) 和 [资源许可](campus-reference/data/realism/CREDITS.md)。公开工程由 campus-reference 与 campus-lite 配套使用。核对 index.json 中的 modelSource 与分块指纹，区分碰撞网格和近景装饰。不要将 D 级候选断面当作已测绘的正式路网。
+
 ## 每次开始
 
 - 涉及实景搜集、资料审核或区域精修时，先读 [区域重建交接](references/区域重建交接.md)，检查本机 references/校园实景/ 下的来源索引.json 和已有审核结果.json。

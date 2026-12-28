@@ -2,7 +2,8 @@ import * as T from 'three'
 import type {World,Hit} from '../world'
 
 export const HEIGHT=1.73
-export const EYES=1.614
+// MPFB eye joint 1.620 m above the origin, sole at -0.017 m.
+export const EYES=1.637
 const n=new T.Vector3(),point=new T.Vector3()
 const heading=new T.Vector3()
 const vec=new T.Vector3()
@@ -14,6 +15,10 @@ export class Footing{
   readonly p=new T.Vector3()
   surface=''
   hit?:Hit
+  grounded=true
+  verticalVelocity=0
+  landing=0
+  private previousGround=new T.Vector3()
   private trial=new T.Vector3()
   constructor(private world:World){}
   canStand(p:T.Vector3,height=HEIGHT,r=.226){
@@ -46,9 +51,85 @@ export class Footing{
     }
   }
   place(p:T.Vector3){
+    this.stopJump()
     this.p.copy(p)
     this.surface=this.world.surface(p.x,p.z,p.y+.107).material
     this.hit=undefined
+  }
+  stopJump(){
+    this.grounded=true
+    this.verticalVelocity=this.landing=0
+  }
+  // Only the manual walking path enters this solver. Other modes still use
+  // advance(), with their own step and clearance limits.
+  walk(dt:number,dx:number,dz:number,jump:boolean){
+    if(!(dt>0&&Number.isFinite(dt)))return
+    if(jump&&this.grounded){
+      this.previousGround.copy(this.p)
+      this.grounded=false
+      this.verticalVelocity=Math.sqrt(2*9.81*.34)
+    }
+    this.landing=Math.max(0,this.landing-dt/.17)
+    if(this.grounded){
+      if(!dx&&!dz)return
+      if(this.advance(dx,dz)||this.hit)return
+      // A clear ledge just above normal step height can be walked down.
+      const {p}=this
+      const d=Math.min(1,.08/Math.hypot(dx,dz))
+      const edge=this.trial.set(p.x+dx*d,p.y,p.z+dz*d)
+      const below=this.world.surface(edge.x,edge.z,p.y+.02,false,n)
+      if(below.material==='Water'||Math.abs(n.y)<.72||p.y-below.height<.255||
+        p.y-below.height>1.04||!this.canStand(edge))return
+      this.previousGround.copy(p)
+      this.grounded=false
+      p.copy(edge)
+      return
+    }
+    this.hit=undefined
+    const count=Math.ceil(dt*90),h=dt/count
+    for(let i=0;i<count;i++){
+      if(this.grounded){
+        this.advance(dx*(count-i)/count,dz*(count-i)/count)
+        break
+      }
+      const {p}=this
+      const next=this.trial.set(p.x+dx/count,p.y,p.z+dz/count)
+      // A new column must be clear at our current height and have a valid
+      // landing surface on this level. A bridge above us never becomes floor.
+      const test=this.world.surface(next.x,next.z,p.y+.026,false,n)
+      if(test.height>=this.previousGround.y-1.04&&test.material!=='Water'&&
+        Math.abs(n.y)>.718&&this.canStand(next)){
+        p.x=next.x;p.z=next.z
+      }
+      const y=p.y+h*(this.verticalVelocity-4.905*h)
+      this.verticalVelocity-=9.81*h
+      const ground=this.world.surface(p.x,p.z,p.y+.026)
+      next.copy(p)
+      next.y=Math.max(y,ground.height)
+      if(!this.canStand(next)){
+        if(this.verticalVelocity>0){this.verticalVelocity=0;continue}
+        // Landing against a ledge with no capsule clearance. Use the last
+        // confirmed support rather than falling through the collision mesh.
+        this.place(this.previousGround)
+        break
+      }
+      p.y=next.y
+      if(y<=ground.height&&this.verticalVelocity<=0){
+        this.stopJump()
+        this.surface=ground.material
+        this.landing=1
+      }
+    }
+  }
+  floor(x:number,z:number){
+    const hit=this.world.surface(x,z,this.p.y+.223)
+    const dy=hit.height-this.p.y
+    return hit.material==='Water'||Math.abs(dy)>.224?0:dy
+  }
+  canopyClear(){
+    const q=point.copy(this.p)
+    q.y+=2.019
+    return !this.world.blocked(q,.24)
   }
   private tryStep(dx:number,dz:number,ride:boolean,yaw:number){
     const p=this.p,x=p.x+dx,z=p.z+dz

@@ -1,5 +1,6 @@
 import {compactScene} from './explore/compact'
 import {cellSize,createLod} from './lod'
+import {installPlants} from './vegetation/materials'
 import {isLawn} from './grass'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -11,6 +12,9 @@ import {basins} from './basin'
 import {inlandWater,waterTime} from './water'
 import {aerators} from './aerators'
 import {Fleet} from './explore/fleet'
+import {isolateParkedPanes} from './lighting/parked'
+import {frameReturns} from './frame-returns'
+import {isolateEntranceGlass,installSurfaces} from './surfaces'
 import {localLight} from './explore/light'
 import {westLight} from './west-light'
 
@@ -35,6 +39,18 @@ const patina=(stone:T.Texture):Compile=>shader=>{
     `)
 }
 
+// The full, self-contained GLB has two transient array buffers in Three r188:
+// FileLoader's response and GLTFBinaryExtension's copy of the BIN chunk.
+// Geometry uses sliced bufferViews or Meshopt output. Only release the two
+// owned containers after all E12 dependencies have resolved. Older browsers
+// fall back to ordinary garbage collection. Never detach a shared cache entry.
+function releaseContainer(value:unknown){
+  if(value instanceof ArrayBuffer&&value.byteLength&&!T.Cache.enabled){
+    const owned=value as ArrayBuffer & {transfer?:(bytes:number)=>ArrayBuffer}
+    owned.transfer?.(0)
+  }
+}
+
 export async function campus(progress:(n:number)=>void){
   const base=import.meta.env.VITE_ASSET_BASE || import.meta.env.BASE_URL
   async function fullScene(){
@@ -48,8 +64,15 @@ export async function campus(progress:(n:number)=>void){
     get('json').then(r=>r.json()),get('bin').then(r=>r.arrayBuffer())
   ])
   const packed=MeshoptDecoder.supported && data.meshoptBytes>0 && !new URLSearchParams(location.search).has('raw')
-  const load=(ext:string)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(url(ext),e=>progress(e.total?e.loaded/e.total:0))
+  const load=async(ext:string)=>{
+    const file=url(ext)
+    const bytes=await new T.FileLoader().setResponseType('arraybuffer')
+      .loadAsync(file,e=>progress(e.total?e.loaded/e.total:0))
+    try{
+      return await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+        .parseAsync(bytes,T.LoaderUtils.extractUrlBase(file))
+    }finally{releaseContainer(bytes)}
+  }
   const g=packed?await load('meshopt.glb').catch(()=>load('glb')):await load('glb')
   return {data,grid,g}
   }
@@ -64,12 +87,18 @@ export async function campus(progress:(n:number)=>void){
   const root=g.scene
   root.updateMatrixWorld(true)
   const nodes=await g.parser.getDependencies('node')
+  // Separate the glass before instancing or installing the room lighting hooks.
+  const panes=isolateParkedPanes(nodes,g.parser.json)
+  const entries=isolateEntranceGlass(nodes,g.parser.json)
+  if(import.meta.env.DEV)console.info('Parked glass',JSON.stringify(panes))
 
   const geometryName=new Map<T.BufferGeometry,string>()
   const buckets=new Map<string,T.Mesh[]>()
   const season=new URLSearchParams(location.search).get('season')
   // Share the GLB's Poly Haven Leafy Grass albedo across all lawns.
   const materials:T.MeshStandardMaterial[]=await g.parser.getDependencies('material')
+  const frames=frameReturns(root,nodes,g.parser.json,materials)
+  if(import.meta.env.DEV)console.info('Close returns',frames)
   const lawn=materials.find(m=>m.name==='中苑 · 春草')?.map
   const loader=new T.TextureLoader()
   const [normal,stone]=await Promise.all([loader.loadAsync(grassNormal),loader.loadAsync(pebbles)])
@@ -165,11 +194,19 @@ export async function campus(progress:(n:number)=>void){
   })
   await westLight(Array.from(active))
   localLight(active)
+  const surfaces=installSurfaces(active)
+  if(import.meta.env.DEV)console.info('Surface finish',JSON.stringify({entries,surfaces}))
   const beds=basins(water,stone)
   const world=new World(data,new Float32Array(grid),nodes,beds)
   root.add(...beds)
   const fleet=new Fleet(nodes,world)
   const lod=await createLod(root,buckets,geometryName,fleet.batch)
+  // Install the actual plant programs before compiling the main and reflected views.
+  const plants=new URLSearchParams(location.search)
+  if(plants.get('vegetation')!=='off')installPlants(root,plants)
   if(nodes.some((o:T.Object3D)=>o.userData.name==='R11 · 临江楼 · 湖面两处喷泉浮体'))root.add(aerators(waterTime))
+  if(!lite&&!g.parser.json.buffers[0].uri){
+    releaseContainer(await g.parser.getDependency('buffer',0))
+  }
   return {root,world,lod,fleet,source:String(data.source)}
 }

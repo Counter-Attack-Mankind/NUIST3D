@@ -40,7 +40,14 @@ export function controls(f:Flight,walk:Explorer,audio:Ambience,canvas:HTMLCanvas
     start.textContent=leg.value?'开始漫步':hasStarted&&mode===walk.mode&&!spot.value?'继续探索':
       mode==='drone'?'开始飞行':mode==='foot'?'开始步行':'找到车辆并骑行'
   }
+  const dayLength=el('dayLength') as HTMLSelectElement
   function environment(){
+    const day=String(climate.daySeconds)
+    if(!Array.from(dayLength.options).some(o=>o.value===day)){
+      dayLength.add(new Option((climate.daySeconds/60).toFixed(1)+' 分钟',day))
+    }
+    dayLength.value=day
+    el('autoWeather').setAttribute('aria-pressed',String(climate.autoWeather))
     el('hour').textContent=climate.time
     input('clock').value=String(climate.hour)
     el('cycle').setAttribute('aria-pressed',String(climate.animate))
@@ -58,8 +65,10 @@ export function controls(f:Flight,walk:Explorer,audio:Ambience,canvas:HTMLCanvas
     settings()
   }
   for(const b of skies)b.onclick=()=>{climate.weather=b.dataset.sky as Weather;update()}
-  for(const b of list('[data-hour]'))b.onclick=()=>{climate.hour=Number(b.dataset.hour);update()}
-  input('clock').oninput=()=>{climate.hour=Number(input('clock').value);update()}
+  for(const b of list('[data-hour]'))b.onclick=()=>{climate.hour=Number(b.dataset.hour);climate.animate=false;update()}
+  input('clock').oninput=()=>{climate.hour=Number(input('clock').value);climate.animate=false;update()}
+  dayLength.onchange=()=>{climate.daySeconds=Number(dayLength.value);climate.animate=true;update()}
+  el('autoWeather').onclick=()=>{climate.autoWeather=!climate.autoWeather;update()}
   el('cycle').onclick=()=>{climate.animate=!climate.animate;update()}
   el('quality').addEventListener('change',settings)
   spot.onchange=()=>{
@@ -180,6 +189,7 @@ export function controls(f:Flight,walk:Explorer,audio:Ambience,canvas:HTMLCanvas
     let held=''
     b.onpointerdown=e=>{
       if(id==='actionBtn'&&walk.guitar){act('KeyJ');return}
+      if(id==='upBtn'&&walk.active){act('Space');return}
       held=id==='actionBtn'&&walk.riding?'Space':key
       b.setPointerCapture(e.pointerId)
       keys.add(held)
@@ -191,20 +201,22 @@ export function controls(f:Flight,walk:Explorer,audio:Ambience,canvas:HTMLCanvas
     if(!walking||riding||(wasPlaying&&!guitar))letter.hidden=true
     wasPlaying=guitar
     el('switchBtn').textContent=walking?'无人机':'步行'
-    el('upBtn').hidden=el('downBtn').hidden=walking
+    el('upBtn').hidden=walking&&(riding||guitar||walk.guiding)
+    el('upBtn').textContent=walking?'跳跃':'升高'
+    el('downBtn').hidden=walking
     el('rideBtn').hidden=!walking||guitar
     el('umbrellaBtn').hidden=!walking||riding||guitar
     el('guideBtn').hidden=!walking||riding
     el('actionBtn').hidden=!walking
     el('umbrellaBtn').textContent=walk.umbrella?'收伞':'撑伞'
     el('rideBtn').textContent=riding?'停车':'骑车'
-    el('actionBtn').textContent=riding?'刹车':guitar?'收琴':'快走'
+    el('actionBtn').textContent=riding?'刹车':guitar?'收琴':'跑步'
     el('guideBtn').textContent=guitar?'留言':walk.guideLabel
     const focus=el('focus')
     focus.textContent=walk.directions;focus.hidden=!focus.textContent
     el('prompt').textContent=riding?'E 停车　空格 刹车　F 车铃':
       guitar?'H 留言　J 收起吉他':walking?
-        (walk.fleet.closest(walk.p)?'E 骑车　':'')+'G '+walk.guideLabel+'　J 吉他　U 雨伞　Tab 飞行':'Tab 步行　C 视角　L 降落'
+        (walk.fleet.closest(walk.p)?'E 骑车　':'')+'G '+walk.guideLabel+'　空格 跳跃　J 吉他　U 雨伞　Tab 飞行':'Tab 步行　C 视角　L 降落'
     el('skyLabel').textContent=climate.time+'　'+conditions[climate.weather]
   }
   function ready(){

@@ -114,26 +114,28 @@ export class Ambience{
       this.ring(5817,5790,.17,.007,offset)
     }
   }
-  tick(dt:number,p:Vector3,speed:number,ground:string,walking:boolean,riding:boolean,umbrella:boolean){
+  tick(dt:number,p:Vector3,speed:number,ground:string,walking:boolean,riding:boolean,umbrella:number|boolean=false){
     if(!this.active||!this.ctx||!this.ambient||!this.volume)return
-    const t=this.ctx.currentTime,storm=climate.weather==='storm',wet=climate.wet
+    const t=this.ctx.currentTime,{wet,rainRate,wetness,wind}=climate
+    const guard=MathUtils.clamp(Number(umbrella),0,1)
     const exposed=climate.cover?.17:1
     const edge=Math.min(Math.hypot((p.x+556)*.92,(p.z-298)*.47),Math.hypot(p.x+615,p.z-88))
     const water=(1-MathUtils.smoothstep(edge,16,58))*exposed
     const set=(k:string,v:number)=>this.layers.get(k)!.gain.setTargetAtTime(v,t,.26)
-    set('wind',(.114+.039*Math.sin(t*.533)+(storm?.14:0))*exposed)
+    set('wind',(.114+.039*Math.sin(t*.533)+wind*.14)*exposed)
     set('lake',water*(.025+.007*Math.sin(t*2.14)+.005*Math.sin(t*4.33)))
-    set('rain',wet?(storm?.307:.192)*exposed:0)
-    set('drizzle',wet?(storm?.071:.031)*exposed*(umbrella?.67:1):0)
-    set('umbrella',wet&&umbrella?.117*exposed:0)
-    set('tyre',riding?Math.min(.065,speed*.008)* (wet?1.47:1):0)
+    set('rain',rainRate*.307*exposed)
+    set('drizzle',rainRate*.071*exposed*(1-guard*.33))
+    set('umbrella',climate.cover?0:rainRate*guard*.117)
+    set('tyre',riding?Math.min(.065,speed*.008)* (1+wetness*.47):0)
     if(climate.thunder!==this.thunder){
       this.thunder=climate.thunder
       this.burst(358,1.12,1.23)
       this.burst(146,4.36,2.31,.08)
       this.burst(95,5.16,1.878,.53)
     }
-    if(umbrella&&wet&&!climate.cover&&Math.random()<dt*13)this.burst(1493,.056,.034+Math.random()*.092)
+    if(guard&&wet&&!climate.cover&&Math.random()<dt*13*rainRate*guard)
+      this.burst(1493,.056,(.034+Math.random()*.092)*guard)
     if(!wet&&!climate.cover){
       this.bird-=dt;this.insect-=dt
       if(climate.night<.29&&this.bird<0){
@@ -152,7 +154,7 @@ export class Ambience{
         this.steps%=.712
         const surface:Surface=/board|木|timber/.test(ground)?'wood':/Grass|草/.test(ground)?'grass':'paving'
         this.burst(surface==='grass'?2656:674,.176,surface==='grass'?.09:.184)
-        this.burst(wet?4100:1933,.172,wet?.051:.028,.024)
+        this.burst(1933+2167*wetness,.172,.028+.023*wetness,.024)
         if(surface==='wood')this.ring(163+Math.random()*21,87,.191,.05)
       }
     }

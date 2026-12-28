@@ -1,5 +1,7 @@
 # 南京信息工程大学南京本部 · E12 网页参考资料
 
+[漫游设置与全图覆盖](data/realism/README.md) · [同机位前后对照](data/realism/views.md) · [性能复核](data/realism/performance.md) · [资源说明](data/realism/CREDITS.md)。新增动态天气、第一人称骨骼动作、灯光和表面细节。基准场景与碰撞网格沿用原 E12，近景窗框单独加载。旧机位表保留历史版本，新对照见 index.json 的 realismViews。
+
 这里对应 [campus-lite 轻量版](../campus-lite/README.md)，目标年代为 2024–2025 年。该版本的模型源摘要以 cdfe78f4 开头。仓库根目录保留早期工程，核对当前漫游请优先使用本目录和 campus-lite。
 
 [网页读取入口](index.json) · [清单与校验值](files.json) · [区域和机位](views/README.md) · [公开实景出处](sources.md) · [材质检索](model/README.md) · [网页源码](web/src/main.ts)

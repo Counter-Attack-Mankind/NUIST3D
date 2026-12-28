@@ -1,6 +1,9 @@
 import * as T from 'three'
 import {accessories} from './props'
-import {EYES} from './motion'
+import {EYES,type Footing} from './motion'
+import {loadStudent} from '../player/rig'
+import type {Umbrella} from '../player/umbrella'
+import {SHADOW,MIRROR} from '../lod/grove'
 import type {Ride} from './fleet'
 import {Form,V} from './form'
 const up=V(0,1,0),v=V(),unit=V()
@@ -100,6 +103,30 @@ export class Student{
   private clock=0
   private power=0
   private friend:boolean
+  private rig?:Awaited<ReturnType<typeof loadStudent>>
+  private pending?:Promise<boolean>
+  private walking=false
+  private third=false
+  private air=0
+  private forward=1
+  private side=0
+  get loaded(){return !!this.rig}
+  get ready(){
+    if(this.friend)return Promise.resolve(false)
+    return this.pending??=loadStudent().then(rig=>{
+      this.rig=rig
+      rig.root.visible=rig.prop.root.visible=false
+      this.root.add(rig.root,rig.prop.root)
+      return true
+    }).catch(error=>{
+      console.warn('Student asset unavailable',error)
+      return false
+    })
+  }
+  rest(){
+    this.air=this.step=this.power=0
+    if(this.rig)this.rig.prop.root.visible=false
+  }
   eye=V()
   constructor(scene:T.Scene,friend=false){
     this.friend=friend
@@ -109,15 +136,33 @@ export class Student{
     this.root.add(this.body,this.shadow)
     this.shadow.position.y=.009
     this.parts=outfit(this.body,friend)
+    // Retain the existing head for third-person, mirror and shadow passes.
+    this.root.add(this.parts.head)
     if(friend)this.root.scale.setScalar(.948)
     this.props=accessories(this.root,friend)
   }
   view(third:boolean){
-    this.body.visible=third||this.friend
+    this.third=third
+    this.body.visible=this.friend||(!this.walking&&third)
+    const layers=this.parts.head.layers
+    layers.set(SHADOW)
+    layers.enable(MIRROR)
+    if(third||this.friend)layers.enable(0)
   }
-  pose(p:T.Vector3,yaw:number,speed:number,dt:number,mode?:Ride,phase=0,rain=false,guitar=false){
+  pose(p:T.Vector3,yaw:number,speed:number,dt:number,mode?:Ride,phase=0,rain=false,guitar=false,
+    umbrella?:Umbrella,foot?:Footing,velocity?:T.Vector3){
     this.root.visible=true
     this.root.position.copy(p)
+    const onFoot=!this.friend&&!mode&&!guitar
+    if(onFoot&&!this.pending)void this.ready
+    const rig=onFoot?this.rig:undefined
+    this.walking=!!(rig&&umbrella&&foot&&velocity)
+    if(this.rig){
+      this.rig.root.visible=this.walking
+      if(!this.walking)this.rig.prop.root.visible=false
+    }
+    this.view(this.third)
+    this.shadow.visible=foot?.grounded??true
     this.shadow.scale.z=mode?2.35:1
     this.shadow.position.z=mode?.1:-.031
     this.root.rotation.y=yaw
@@ -144,10 +189,27 @@ export class Student{
     this.eye.set(0,EYES,-.104).applyQuaternion(head.quaternion).add(head.position)
     this.eye.y-=bob*.69
     if(this.props){
-      this.props.umbrella.visible=rain
+      this.props.umbrella.visible=rain&&!this.walking
       this.props.instrument.visible=guitar
       this.props.umbrella.position.set(.156,1.202+bob,-.211)
       this.props.umbrella.rotation.z=(this.friend?-.018:.203)+sway*.44
+    }
+    if(rig&&umbrella&&foot&&velocity){
+      const c=Math.cos(yaw),sn=Math.sin(yaw)
+      if(speed>.001){
+        this.forward=-(velocity.x*sn+velocity.z*c)/speed
+        this.side=(velocity.x*c-velocity.z*sn)/speed
+      }
+      this.air=T.MathUtils.damp(this.air,foot.grounded?0:1,15,dt)
+      const weight=u*(1-this.air)
+      const squat=-.058*Math.sin(foot.landing*Math.PI)
+      const hip=squat-.01-(.024+.023*run)*weight+bob*.61
+      head.position.set(0,hip+.041,-.047)
+      this.eye.set(0,EYES,-.126)
+      rig.pose({phase:this.step,weight,run,air:this.air,bob:hip,sway,
+        forward:this.forward,side:this.side,umbrella,
+        floor:foot.grounded?(x,z)=>foot.floor(p.x+c*x+sn*z,p.z-sn*x+c*z):undefined})
+      return
     }
     for(const {s,thigh,calf,shoe,arm,fore,hand} of limbs){
       const f=this.step+(s<0?Math.PI:0)

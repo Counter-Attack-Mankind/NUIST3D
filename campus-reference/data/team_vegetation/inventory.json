@@ -1,0 +1,378 @@
+{
+  "nodes": 7809,
+  "prototypes": [
+    {
+      "mesh": 65,
+      "label": "Tevy · plane-tree",
+      "count": 1460,
+      "triangles": 3480,
+      "materials": [
+        "plane_bark_lod2",
+        "plane_leaves_lod2"
+      ]
+    },
+    {
+      "mesh": 76,
+      "label": "Tevy · plane-tree · R11",
+      "count": 168,
+      "triangles": 3508,
+      "materials": [
+        "plane_bark_lod2",
+        "plane_leaves_lod2",
+        "R11 lime bark"
+      ]
+    },
+    {
+      "mesh": 77,
+      "label": "Tevy · hazel-shrub",
+      "count": 2534,
+      "triangles": 706,
+      "materials": [
+        "hazel_leaves_2",
+        "hazel_bark_2"
+      ]
+    },
+    {
+      "mesh": 78,
+      "label": "D10 · 铜色叶篱",
+      "count": 63,
+      "triangles": 706,
+      "materials": [
+        "hazel_bark_2",
+        "D10 · 铜色叶篱 leaves"
+      ]
+    },
+    {
+      "mesh": 113,
+      "label": "Tevy · european-beech",
+      "count": 1230,
+      "triangles": 4498,
+      "materials": [
+        "beech_bark_lod2",
+        "beech_leaves_lod2"
+      ]
+    },
+    {
+      "mesh": 114,
+      "label": "Tevy · cherry-blossom-tree",
+      "count": 52,
+      "triangles": 5233,
+      "materials": [
+        "cherry_blossom_1",
+        "cherry_bark_1",
+        "cherry_twig_1"
+      ]
+    },
+    {
+      "mesh": 147,
+      "label": "E5 · 西岸 · 垂枝柳",
+      "count": 15,
+      "triangles": 73956,
+      "materials": [
+        "E5 · 柳枝",
+        "E5 · 柳梢",
+        "E5 · 柳叶"
+      ]
+    },
+    {
+      "mesh": 233,
+      "label": "Tevy · juniper-shrub",
+      "count": 416,
+      "triangles": 1102,
+      "materials": [
+        "juniper_needles_2",
+        "juniper_bark_2"
+      ]
+    },
+    {
+      "mesh": 294,
+      "label": "R11 · 湖畔 · 柳梢",
+      "count": 33,
+      "triangles": 16756,
+      "materials": [
+        "E5 · 柳枝",
+        "E5 · 柳梢",
+        "E5 · 柳叶"
+      ]
+    },
+    {
+      "mesh": 446,
+      "label": "OLD-COVER",
+      "count": 1,
+      "triangles": 3456,
+      "materials": [
+        "Trim",
+        "Stone",
+        "052 Glass",
+        "052 Frame",
+        "052 Ivory",
+        "052 Hedge",
+        "052 Roof52",
+        "V stair vine",
+        "V stair young leaves",
+        "052 Gold"
+      ]
+    },
+    {
+      "mesh": 492,
+      "label": "Kiln · London plane · near",
+      "count": 140,
+      "triangles": 7939,
+      "materials": [
+        "PlaneBark",
+        "PlaneLeaf"
+      ]
+    },
+    {
+      "mesh": 593,
+      "label": "Tevy · Ginkgo biloba v1",
+      "count": 54,
+      "triangles": 22586,
+      "materials": [
+        "R11 lime bark",
+        "ginkgo_bark_0",
+        "ginkgo_twig_0",
+        "ginkgo_leaves_0"
+      ]
+    },
+    {
+      "mesh": 625,
+      "label": "R11 · 水缘 · 叶丛",
+      "count": 104,
+      "triangles": 228,
+      "materials": [
+        "E5 · 柳梢",
+        "E5 · 柳叶"
+      ]
+    },
+    {
+      "mesh": 936,
+      "label": "Kiln · London plane · far",
+      "count": 1000,
+      "triangles": 674,
+      "materials": [
+        "PlaneBark",
+        "PlaneLeaf"
+      ]
+    },
+    {
+      "mesh": 937,
+      "label": "Tree 0",
+      "count": 4,
+      "triangles": 108,
+      "materials": [
+        "Tree",
+        "Bark"
+      ]
+    },
+    {
+      "mesh": 938,
+      "label": "Tree 1",
+      "count": 4,
+      "triangles": 108,
+      "materials": [
+        "Bark",
+        "Leaf"
+      ]
+    },
+    {
+      "mesh": 975,
+      "label": "V9 mature crown",
+      "count": 70,
+      "triangles": 3444,
+      "materials": [
+        "plane_bark_lod2",
+        "plane_leaves_lod2"
+      ]
+    },
+    {
+      "mesh": 981,
+      "label": "V9 dark-leaved cultivar",
+      "count": 10,
+      "triangles": 4498,
+      "materials": [
+        "beech_bark_lod2",
+        "V9 plum leaves"
+      ]
+    },
+    {
+      "mesh": 1105,
+      "label": "V9 V9.B service fans",
+      "count": 12,
+      "triangles": 130,
+      "materials": [
+        "V palm bark"
+      ]
+    },
+    {
+      "mesh": 1631,
+      "label": "秋色 · 橙红",
+      "count": 106,
+      "triangles": 4498,
+      "materials": [
+        "beech_bark_lod2",
+        "秋色 · 橙红 · 叶片"
+      ]
+    },
+    {
+      "mesh": 1632,
+      "label": "银杏 · 秋色阔叶代理",
+      "count": 111,
+      "triangles": 4498,
+      "materials": [
+        "beech_bark_lod2",
+        "银杏 · 秋色阔叶代理 · 叶片"
+      ]
+    },
+    {
+      "mesh": 1633,
+      "label": "Tevy · pruned-garden-pine",
+      "count": 184,
+      "triangles": 1616,
+      "materials": [
+        "bamboo_prop_lod2",
+        "garden_pine_needles_lod2",
+        "pine_bark_lod2"
+      ]
+    },
+    {
+      "mesh": 1653,
+      "label": "花坛原型",
+      "count": 11,
+      "triangles": 7832,
+      "materials": [
+        "中苑 · stone",
+        "Yellow11",
+        "中苑 · coffee",
+        "中苑 · olive",
+        "Rose11",
+        "Letter",
+        "Leaf11"
+      ]
+    },
+    {
+      "mesh": 1654,
+      "label": "花坛原型.001",
+      "count": 10,
+      "triangles": 7832,
+      "materials": [
+        "中苑 · chalk",
+        "中苑 · stone",
+        "Yellow11",
+        "中苑 · coffee",
+        "中苑 · olive",
+        "Letter",
+        "Leaf11"
+      ]
+    },
+    {
+      "mesh": 1655,
+      "label": "花坛原型.002",
+      "count": 7,
+      "triangles": 7832,
+      "materials": [
+        "中苑 · chalk",
+        "中苑 · stone",
+        "中苑 · coffee",
+        "中苑 · olive",
+        "Letter",
+        "Leaf11",
+        "Violet11"
+      ]
+    },
+    {
+      "mesh": 1656,
+      "label": "花坛原型.003",
+      "count": 10,
+      "triangles": 7832,
+      "materials": [
+        "中苑 · stone",
+        "中苑 · coffee",
+        "中苑 · olive",
+        "Rose11",
+        "Letter",
+        "Leaf11",
+        "Violet11"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "file": "plane_bark_lod2.png",
+      "sha256": "20c7303ce3f82ac800206ef433147f4d8f0210a76e82e4897a1e3e731048db88",
+      "bytes": 81461,
+      "width": 256,
+      "height": 256,
+      "channel": "normal",
+      "url": "https://tevy.dev/models/plane-tree/v1/lod2.glb",
+      "source_sha256": "76001c5667fb27e2e3da3d9b512ab33a2108dd67bb98231ec69f55f069158da2",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "plane_leaves_lod2.png",
+      "sha256": "67151d87cd2f86e13e7c8d4980135af64ef01f4ff0b7f5ac31bc1596a49336d6",
+      "bytes": 73193,
+      "width": 256,
+      "height": 256,
+      "channel": "normal",
+      "url": "https://tevy.dev/models/plane-tree/v1/lod2.glb",
+      "source_sha256": "76001c5667fb27e2e3da3d9b512ab33a2108dd67bb98231ec69f55f069158da2",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "hazel_bark_2.png",
+      "sha256": "11d6736c52f8c4749e73845963e630b5fd7c2f9ea16d5e4c0d0dd5bbefe68f89",
+      "bytes": 1157,
+      "width": 16,
+      "height": 64,
+      "channel": "normal",
+      "url": "https://tevy.dev/models/hazel-shrub/v1/lod2.glb",
+      "source_sha256": "64cae6a617c34e83efcd3db9d03976ca334c6327da91b7eb9817248747d2d789",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "hazel_leaves_2.png",
+      "sha256": "aaa69045859cd699ceb4550b7433d779227d7cbff08a2eb5953bac1f3b1599ff",
+      "bytes": 15516,
+      "width": 128,
+      "height": 128,
+      "channel": "normal",
+      "url": "https://tevy.dev/models/hazel-shrub/v1/lod2.glb",
+      "source_sha256": "64cae6a617c34e83efcd3db9d03976ca334c6327da91b7eb9817248747d2d789",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "ginkgo_bark_0.png",
+      "sha256": "4a0825e4da9ea24510aed4f6a84c410d607250b6c44338bdb10fa68dc3ceeb89",
+      "bytes": 138954,
+      "width": 256,
+      "height": 256,
+      "channel": "normal",
+      "url": "https://tevy.dev/models/ginkgo-tree/v1/lod0.glb",
+      "source_sha256": "90e12309f917844ca7b1ee3bdf9866527396650b5dd5baf963c8f88daa6114cd",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "ginkgo_leaves_0.png",
+      "sha256": "0ae0e8fcd61b1923ae4f0a60b73020f02adf7c0a741caade709e92bec9d59124",
+      "bytes": 46802,
+      "width": 256,
+      "height": 256,
+      "channel": "normal",
+      "url": "https://tevy.dev/models/ginkgo-tree/v1/lod0.glb",
+      "source_sha256": "90e12309f917844ca7b1ee3bdf9866527396650b5dd5baf963c8f88daa6114cd",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "sparse_grass_diff_1k.jpg",
+      "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+      "bytes": 955945,
+      "width": 1024,
+      "height": 1024,
+      "channel": "baseColor",
+      "url": "https://polyhaven.com/a/sparse_grass",
+      "source_sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+      "license": "CC0-1.0"
+    }
+  ]
+}

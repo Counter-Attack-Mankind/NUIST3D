@@ -1,0 +1,162 @@
+{
+  "road-axis": {
+    "all": {
+      "retained": 62,
+      "total": 184,
+      "review": 122
+    },
+    "east": {
+      "retained": 24,
+      "total": 85,
+      "review": 61
+    },
+    "central": {
+      "review": 34,
+      "total": 58,
+      "retained": 24
+    },
+    "west": {
+      "review": 27,
+      "total": 41,
+      "retained": 14
+    }
+  },
+  "building": {
+    "all": {
+      "changed": 110,
+      "total": 144,
+      "review": 34
+    },
+    "east": {
+      "changed": 22,
+      "total": 22
+    },
+    "west": {
+      "changed": 31,
+      "total": 32,
+      "review": 1
+    },
+    "central": {
+      "changed": 57,
+      "total": 90,
+      "review": 33
+    }
+  },
+  "lawn-node": {
+    "all": {
+      "changed": 65,
+      "total": 68,
+      "retained": 3
+    },
+    "west": {
+      "changed": 18,
+      "total": 18
+    },
+    "east": {
+      "changed": 23,
+      "total": 24,
+      "retained": 1
+    },
+    "central": {
+      "changed": 24,
+      "total": 26,
+      "retained": 2
+    }
+  },
+  "parking-surface": {
+    "all": {
+      "review": 2,
+      "total": 5,
+      "changed": 3
+    },
+    "west": {
+      "review": 1,
+      "total": 2,
+      "changed": 1
+    },
+    "east": {
+      "changed": 2,
+      "total": 3,
+      "review": 1
+    }
+  },
+  "parked-car": {
+    "all": {
+      "changed": 111,
+      "total": 111
+    },
+    "central": {
+      "changed": 34,
+      "total": 34
+    },
+    "east": {
+      "changed": 69,
+      "total": 69
+    },
+    "west": {
+      "changed": 8,
+      "total": 8
+    }
+  },
+  "light": {
+    "all": {
+      "changed": 214,
+      "total": 214
+    },
+    "west": {
+      "changed": 100,
+      "total": 100
+    },
+    "east": {
+      "changed": 83,
+      "total": 83
+    },
+    "central": {
+      "changed": 31,
+      "total": 31
+    }
+  },
+  "woody-node": {
+    "all": {
+      "changed": 4469,
+      "total": 4492,
+      "review": 23
+    },
+    "central": {
+      "changed": 1623,
+      "total": 1623
+    },
+    "east": {
+      "changed": 1181,
+      "total": 1188,
+      "review": 7
+    },
+    "west": {
+      "changed": 1665,
+      "total": 1681,
+      "review": 16
+    }
+  },
+  "other-plant": {
+    "all": {
+      "changed": 3129,
+      "total": 3317,
+      "review": 188
+    },
+    "east": {
+      "changed": 951,
+      "total": 960,
+      "review": 9
+    },
+    "central": {
+      "changed": 1139,
+      "total": 1175,
+      "review": 36
+    },
+    "west": {
+      "changed": 1039,
+      "total": 1182,
+      "review": 143
+    }
+  }
+}

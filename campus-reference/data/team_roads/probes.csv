@@ -1,0 +1,16 @@
+chainage,east,north,up,mesh_width,left_walk,right_walk,left_step,right_step,before,after,clear_width,reason,road_id,zone,source_width,evidence,grade,status,class
+140.0,-439.5084,-153.7744,0.0297,10.4,2.1,2.1,0.135,0.135,10.4,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+150.0,-430.4679,-149.5001,0.0297,8.55,1.4,1.35,0.135,0.135,8.55,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+156.326,-424.7488,-146.7962,0.0297,6.9,0.8,0.75,0.135,0.135,6.9,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+160.0,-421.4273,-145.2259,0.0297,5.9,0.45,0.45,0.135,0.135,5.9,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+164.0,-417.8004,-143.5408,0.0427,5.0,0.0,0.0,,,5.0,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+179.0,-403.8647,-137.9914,0.0336,,,,,,,,,window,R586028697_0,central,5,E12 mesh,model,review,service
+200.0,-384.2978,-130.3667,0.0427,5.0,0.0,0.0,,,5.0,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+236.789,-350.0193,-117.0094,0.0427,5.0,0.0,0.0,,,5.0,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+249.0,-338.6404,-112.5789,0.033,5.45,0.0,0.0,,,5.45,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+262.77,-325.8018,-107.6007,0.033,,,,,,,,,window,R586028697_0,central,5,E12 mesh,model,review,service
+280.0,-309.2044,-102.975,0.033,7.75,3.0,2.95,0.142,0.142,7.75,,,paving,R586028697_0,central,5,E12 mesh,model,review,service
+151.5022,-334.9571,-58.4505,0.0477,4.65,0.0,0.0,,,4.65,,,paving,R682188160_0,central,5,E12 mesh,model,review,service
+181.5022,-329.6147,-87.9672,0.0477,5.0,0.0,0.0,,,5.0,,,paving,R682188160_0,central,5,E12 mesh,model,review,service
+256.9076,-320.1181,-157.2689,0.0495,5.0,0.0,0.0,,,5.0,,,paving,R682188175_0,central,5,E12 mesh,model,review,service
+286.9076,-323.7803,-127.4978,0.0495,5.0,0.0,0.0,,,5.0,,,paving,R682188175_0,central,5,E12 mesh,model,review,service

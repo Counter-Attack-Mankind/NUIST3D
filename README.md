@@ -1,5 +1,7 @@
 # NUIST3D · 南京本部 2024–2025
 
+当前漫游请从 [E12 静态版](campus-lite/README.md) 打开。[参考源码与索引](campus-reference/README.md) · [同机位对照](campus-reference/data/realism/views.md) · [实机性能](campus-reference/data/realism/performance.md)。本版支持第一人称跑跳和开合雨伞、天气变化与湿路倒影，保留 E12 路网和高程基准。
+
 [六处建筑实景、修改前后](references/校园实景/六处建筑外观.html) · [本轮外观修订记录](data/environment/photo26.md)
 
 [实景与模型审核 · 首批 8 项](references/校园实景/打开审核.html) · [审核与导出说明](references/实景审核说明.md)

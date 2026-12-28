@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {cfg,type Flight} from '../flight'
 import {climate} from './weather'
+import {Umbrella} from '../player/umbrella'
 import {Student} from './figure'
 import {Fleet,type Ride} from './fleet'
 import {Footing,EYES,angle} from './motion'
@@ -21,7 +22,25 @@ export class Explorer{
   student:Student
   companion:Student
   active=false
-  umbrella=false
+  private readonly canopy=new Umbrella()
+  private spaceHeld=false
+  private jumpPressed=false
+  get umbrella(){return this.canopy.wanted}
+  get canopyOpen(){return this.canopy.open}
+  get coverage(){return this.canopy.coverage}
+  get umbrellaStage(){return this.canopy.stage}
+  get grounded(){return this.foot.grounded}
+  get verticalVelocity(){return this.foot.verticalVelocity}
+  requestJump(){
+    if(this.mode==='foot'&&!this.guitar&&!this.guiding&&this.grounded&&!this.spaceHeld)
+      this.jumpPressed=true
+  }
+  private clearPose(){
+    this.canopy.reset()
+    this.spaceHeld=this.jumpPressed=false
+    this.foot.stopJump()
+    this.student.rest()
+  }
   guitar=false
   together=false
   guiding=false
@@ -52,7 +71,7 @@ export class Explorer{
   private stand(p:T.Vector3,yaw:number){
     if(this.riding)this.fleet.park()
     this.active=true
-    if(!climate.wet)this.umbrella=false
+    this.clearPose()
     this.play(false)
     this.f.stop();this.f.hit=undefined;this.f.free=false;this.f.roll=0
     this.f.pitch=-.16
@@ -86,7 +105,8 @@ export class Explorer{
     if(this.riding)this.fleet.park()
     this.play(false)
     this.invite(false)
-    this.active=this.guiding=this.umbrella=this.student.root.visible=false
+    this.clearPose()
+    this.active=this.guiding=this.student.root.visible=false
     this.journey=undefined
     f.stop();f.hit=undefined;f.roll=0
     if(f.world.blocked(f.p)){
@@ -101,8 +121,9 @@ export class Explorer{
   }
   toggleUmbrella(){
     if(!this.active||this.riding||this.guitar){this.message('请先进入步行模式并收起吉他');return}
-    this.umbrella=!this.umbrella
-    this.message(this.umbrella?'已撑伞':'已收伞')
+    if(!this.umbrella&&!this.foot.canopyClear()){this.message('上方空间不足，请移至开阔处');return}
+    this.canopy.wanted=!this.umbrella
+    this.message(this.umbrella?'正在撑伞':'正在收伞')
   }
   invite(enable=!this.together){
     if(enable&&(!this.active||this.riding))return false
@@ -127,11 +148,11 @@ export class Explorer{
   }
   play(on=!this.guitar){
     if(on&&(!this.active||this.riding)){this.message('请先下车，步行到演奏的位置');return}
-    if(this.guitar===on)return
+    if(this.guitar===on||on&&!this.grounded)return
     this.guitar=on
     this.audio.playLocal(on)
     if(on){
-      this.umbrella=false;this.guiding=false;this.speed=0
+      this.clearPose();this.guiding=false;this.speed=0
       if(this.together){
         const p=this.other.p
         this.yaw=Math.atan2(this.p.x-p.x,this.p.z-p.z)
@@ -153,6 +174,7 @@ export class Explorer{
     return true
   }
   guide(){
+    if(!this.grounded)return
     if(this.guitar){this.play(false);return}
     if(this.guiding){this.guiding=false;return}
     if(this.riding||this.guitar){this.message('请先回到步行状态');return}
@@ -192,6 +214,7 @@ export class Explorer{
   // the front wheel ahead so the initial heading does not point at the next bike.
   mount(kind?:Ride,locate=false){
     if(this.riding)return this.dismount()
+    if(!this.grounded)return false
     if(this.guitar)this.play(false)
     const p=this.active?this.p:this.f.p
     const bike=locate?this.fleet.vehicles.filter(o=>(kind==='bike')===(o.model===0))
@@ -219,7 +242,6 @@ export class Explorer{
     if(!start){this.message('附近没有可起步的空位，请换辆车');return false}
     this.stand(start,yaw)
     this.fleet.take(this.scene,bike)
-    this.umbrella=false
     this.update(0,new Set())
     this.message(this.name+' · 前进加速，左右转向，空格刹车')
     return true
@@ -240,13 +262,13 @@ export class Explorer{
   private partner(dt:number,speed:number){
     const pos=this.other.p
     const previous=this.trail.at(-1)
-    if(!previous||previous.p.distanceTo(this.p)>.17)this.trail.push({p:this.p.clone(),yaw:this.yaw})
+    if((this.grounded||!previous)&&(!previous||previous.p.distanceTo(this.p)>.17))this.trail.push({p:this.p.clone(),yaw:this.yaw})
     const d=pos.distanceTo(this.p)
     const move=speed>.07||d>1.32
     let step=0
     if(move){
       const snap=this.trail[Math.max(0,this.trail.length-4)]
-      const side=this.umbrella?1.296:.929
+      const side=.929+.367*this.canopyOpen
       // Keep to the right except at narrow turns, then follow the traversed line.
       const ox=Math.cos(snap.yaw)*side,oz=-Math.sin(snap.yaw)*side
       const x=pos.x,z=pos.z
@@ -268,11 +290,18 @@ export class Explorer{
       this.followTime=0
     }
     if(this.trail.length>26)this.trail.shift()
-    this.companion.pose(pos,this.partnerYaw,step,dt,undefined,0,this.umbrella&&climate.wet)
+    this.companion.pose(pos,this.partnerYaw,step,dt,undefined,0,this.coverage>.5&&climate.wet)
   }
   update(dt:number,keys:Set<string>,mx=0,my=0){
     const {f,foot,p}=this
     const before=performance.now()
+    const held=keys.has('Space')
+    if(held)this.requestJump()
+    this.spaceHeld=held
+    const jump=this.jumpPressed
+    this.jumpPressed=false
+    if(this.umbrella&&!foot.canopyClear())this.canopy.wanted=false
+    this.canopy.update(dt)
     this.looking-=dt
     const has=(k:string)=>Number(keys.has(k))
     const dx=T.MathUtils.clamp(mx+has('KeyD')-has('KeyA'),-1,1)
@@ -317,28 +346,43 @@ export class Explorer{
       }
       if(moved&&l-delta(p,goal)>d*.18)this.stuck=0
       else if((this.stuck+=dt)>.67){this.guiding=false;this.message('前方有障碍，绕开后可继续漫步')}
-    }else if(magnitude){
+    }else if(!this.guitar){
       const a=f.yaw-Math.atan2(dx,dz)
       const d=(has('ShiftLeft')?3.59:has('ControlLeft')?.79:1.57)*dt*magnitude
-      this.yaw+=angle(this.yaw,a)*Math.min(1,dt*12)
-      foot.advance(-Math.sin(a)*d,-Math.cos(a)*d)
-    }else if(!this.guitar)this.yaw+=angle(this.yaw,f.yaw)*Math.min(1,dt*5.41)
+      // Keep side and reverse strides relative to the torso, not the camera pitch.
+      const turn=angle(this.yaw,f.yaw)
+      const lag=magnitude?0:.32
+      this.yaw+=(turn-T.MathUtils.clamp(turn,-lag,lag))*(1-Math.exp(-(magnitude?12:6)*dt))
+      foot.walk(dt,-Math.sin(a)*d,-Math.cos(a)*d,jump)
+    }
     f.velocity.subVectors(p,this.previous).multiplyScalar(dt?1/dt:0)
     f.velocity.y=0
     const speed=f.velocity.length()
     if(this.together)this.partner(dt,speed)
-    this.student.pose(p,this.yaw,speed,dt,mode,this.fleet.phase,this.umbrella,this.guitar)
+    this.student.pose(p,this.yaw,speed,dt,mode,this.fleet.phase,this.umbrella,this.guitar,this.canopy,foot,f.velocity)
     if(riding)this.student.root.rotation.copy(this.fleet.active!.body!.rotation)
-    this.smoothed=damping(this.smoothed,p.y,21,dt)
+    this.smoothed=this.grounded&&!foot.landing?damping(this.smoothed,p.y,21,dt):p.y
     const eye=this.student.eye
     f.p.copy(p)
     f.p.y=this.smoothed+(mode?eye.y:EYES)
     if(mode)f.p.addScaledVector(ahead(this.yaw),-eye.z)
+    else if(!this.guitar){
+      const lean=.193*T.MathUtils.smoothstep(-f.pitch,.47,1.16)
+      const dir=ahead(this.yaw)
+      f.p.addScaledVector(dir,.126)
+      if(lean>0){
+        const probe=f.p.clone()
+        for(let i=1;i<=4;i++){
+          probe.addScaledVector(dir,lean/4)
+          if(f.world.blocked(probe,.071))break
+          f.p.copy(probe)
+        }
+      }
+    }
     f.hit=foot.hit
     f.cost=performance.now()-before
   }
   camera(third:boolean){
     this.student.view(third)
-    if(!third&&this.umbrella)this.student.root.rotation.y=this.f.yaw
   }
 }

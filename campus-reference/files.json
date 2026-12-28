@@ -6,6 +6,16 @@
   ],
   "files": [
     [
+      "README.md",
+      7363,
+      "079c1145b427260fb70889be1940b547e1002cf67bb9f474ec4b40d6240ec3c0"
+    ],
+    [
+      "assets/central/LICENSE.md",
+      1371,
+      "a1a496a986e65f4cb20806cc2767dbf71e902eafdb2209c172b37e1944f7e12e"
+    ],
+    [
       "assets/central/cherry-blossom-tree.glb",
       525088,
       "8715dd53284df1e24449124060c6aa71649ad6816afe79359520cdafc507bdd9"
@@ -34,11 +44,6 @@
       "assets/central/leafy_grass.jpg",
       1195394,
       "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
-    ],
-    [
-      "assets/central/LICENSE.md",
-      1371,
-      "a1a496a986e65f4cb20806cc2767dbf71e902eafdb2209c172b37e1944f7e12e"
     ],
     [
       "assets/central/plane-tree.glb",
@@ -199,11 +204,6 @@
       "assets/materials/nuist/Kerbstone_orm.png",
       56996,
       "b07ac5a83ab88435dd6449008610b0f6cf8ac8655b0ab2fdf4c985db9275851c"
-    ],
-    [
-      "assets/materials/nuist/library.json",
-      4894,
-      "a6f8af43d63643ce31835d9fb56b1268d5abdd1224e2fb6ff99913d4fb553e67"
     ],
     [
       "assets/materials/nuist/Paving_Block_color.png",
@@ -376,9 +376,19 @@
       "de6dd33e66e3ebaf9ca894d2a998ab01217f5d1d0bffc494e5a63a9cd2f6c905"
     ],
     [
+      "assets/materials/nuist/library.json",
+      4894,
+      "a6f8af43d63643ce31835d9fb56b1268d5abdd1224e2fb6ff99913d4fb553e67"
+    ],
+    [
       "assets/third_party/README.md",
       4068,
       "7a92c53a230177d0b442e6bdef97891f61176ca6415c2a95a82f6ff1714e304b"
+    ],
+    [
+      "assets/west/LICENSE.md",
+      879,
+      "e0ac459af5b696592b9d3e199912f6003c2ceaea4d8e207404eb74ce11ff3e5c"
     ],
     [
       "assets/west/asphalt_01_diff_1k.jpg",
@@ -389,11 +399,6 @@
       "assets/west/asphalt_01_rough_1k.jpg",
       344964,
       "147891957807bb03cc565c9daa8a16a4af7713449a0f475c638f78f833ad0646"
-    ],
-    [
-      "assets/west/LICENSE.md",
-      879,
-      "e0ac459af5b696592b9d3e199912f6003c2ceaea4d8e207404eb74ce11ff3e5c"
     ],
     [
       "assets/west/pavement_01_diff_1k.jpg",
@@ -414,6 +419,11 @@
       "data/central/relief.json",
       2223,
       "4243774503c3643d65959d243b6e48400c0473865f544a1c94d8ed5854ce800a"
+    ],
+    [
+      "data/environment/README.md",
+      8025,
+      "908ce9256d7a6ea8bd2d9a1fa5b947f40aa0b677f61fc425873be8ad97302315"
     ],
     [
       "data/environment/cc7.md",
@@ -446,11 +456,6 @@
       "fa6962472a90777926f2597e1fc951fe9e2944483e38b800a75f2755ab05c875"
     ],
     [
-      "data/environment/README.md",
-      8025,
-      "908ce9256d7a6ea8bd2d9a1fa5b947f40aa0b677f61fc425873be8ad97302315"
-    ],
-    [
       "data/environment/routes.md",
       14781,
       "56aa74cc54b0cb710cf764fabf10189adb00d95fbf5e8a92d129421a6fb0dde0"
@@ -476,6 +481,131 @@
       "08c14f95412423cb0f966d77aed821d14b374540267c1c95165cc7ec771f69a4"
     ],
     [
+      "data/realism/CREDITS.md",
+      1390,
+      "09f8c14128768b62bdf80988d16cca5f73c1099e703b62eeccd03794825a99c5"
+    ],
+    [
+      "data/realism/README.md",
+      3332,
+      "63b0f0e886398bda2b4e2234c59cbd13e2c8d988fc40b5c43f5187d9c139a67b"
+    ],
+    [
+      "data/realism/comparison/car-final.jpg",
+      207910,
+      "b9fc79e20ad148655c346753cea4e4da9a9692746102c08a6eda70c7bbaf51b6"
+    ],
+    [
+      "data/realism/comparison/car-original.jpg",
+      224399,
+      "bca5d9a3335faf281b461908c5c5d8c72ed69fc1f12eb77cfdc2daef08099a8d"
+    ],
+    [
+      "data/realism/comparison/cloud-final.jpg",
+      564345,
+      "84e0a69bef05ddae31c0fb952abde4abe1cb360c9916aacf28f9ae46f1347f6e"
+    ],
+    [
+      "data/realism/comparison/cloud-original.jpg",
+      614148,
+      "86d0fdffc1bfe3b922fa02bfb2c184716fcb394508a1e1f661b8f62d904faeb1"
+    ],
+    [
+      "data/realism/comparison/dusk-final.jpg",
+      464195,
+      "f6adfda18f61adfbc44a63192d743189df64aefa6eb10ec6a73b9aede033f7ce"
+    ],
+    [
+      "data/realism/comparison/dusk-original.jpg",
+      555390,
+      "dbf65f94e0f874c9fc5f9048c007bc4f628de1c908d3e9ebdd85e766a64b138c"
+    ],
+    [
+      "data/realism/comparison/east-air-final.jpg",
+      744251,
+      "52f542a458de23896267b89b6af51b7742c5ebd9593851413d5b4af034bdbc74"
+    ],
+    [
+      "data/realism/comparison/east-air-original.jpg",
+      777484,
+      "9cc6d209c53e8260dc008f57ff81e81aff90f53ceae28260dd5d4ab030ccca8c"
+    ],
+    [
+      "data/realism/comparison/night-final.jpg",
+      230155,
+      "ec891bfbc5a29d20109a6cc2cd46b3d2374a4005cf70cf21ea1876ed883ca2d7"
+    ],
+    [
+      "data/realism/comparison/night-original.jpg",
+      276641,
+      "70b07f4ac2d53e39b0272f9080c3b4355eea9cfc8455b179980e94afc058627b"
+    ],
+    [
+      "data/realism/comparison/rain-final.jpg",
+      506251,
+      "93b0fd25fe118c40bafa47c12e5f96ff0ac3715349844a2b2599cc056df83b38"
+    ],
+    [
+      "data/realism/comparison/rain-original.jpg",
+      577345,
+      "4b4b112ffe85acdb45eb56e0cb6b9bf6594682d1c61cf0bb26c7fccb5987923c"
+    ],
+    [
+      "data/realism/comparison/sun-final.jpg",
+      592934,
+      "7806befc5cf392c70ab9818772cdc2724c7f602f2121f573f28839b178f6c2b4"
+    ],
+    [
+      "data/realism/comparison/sun-original.jpg",
+      638850,
+      "fa7e89f67ab9386961b45882db7f64baa3e471661bb3121a5b96e7a8a63d56ec"
+    ],
+    [
+      "data/realism/comparison/west-entry-final.jpg",
+      420036,
+      "41db80c14470f09abb0b047219bdf98b1cb0e1d90c72a45af16a1cf2c03bd7c2"
+    ],
+    [
+      "data/realism/comparison/west-entry-original.jpg",
+      489015,
+      "320e882a4a1e14c24b0fff31656d6c463378167a4f684f4661c98bff594f9531"
+    ],
+    [
+      "data/realism/coverage.csv",
+      458563,
+      "e24b6b3a48642b809b9eaf7191d6976c89b960db77baae635cd9eb0682c289f5"
+    ],
+    [
+      "data/realism/coverage.json",
+      2484,
+      "3ac6d662d001318d7724d4eef9f777eaf93caa8ce170f6b610449b95ba075085"
+    ],
+    [
+      "data/realism/metrics.csv",
+      17108,
+      "6c9f7322a16ccce2693360980be7114865daf1d984be85b181e3c624bc4c02e7"
+    ],
+    [
+      "data/realism/performance.md",
+      8117,
+      "d832972aa4f2d80e59834a800aff9f27e193240fdf79f393ebf0d31640f60cb1"
+    ],
+    [
+      "data/realism/views.json",
+      6253,
+      "f555b01d2cb6ab42467246ce47a449ba3e07d071689f65e52e8ba86c14ad31d7"
+    ],
+    [
+      "data/realism/views.md",
+      1050,
+      "4d04ca5d975cd40652dbd1165aaedc24046743a8ce5bd102109b662f9103263f"
+    ],
+    [
+      "data/reconstruction/dual/README.md",
+      31196,
+      "604da07f0f4e5608a52ad4dab33683c055ba223087d4cde02fe98f61cdce7c6e"
+    ],
+    [
       "data/reconstruction/dual/a.json",
       84180,
       "6d3cba2efddddafd07851c9827c31748c6209487ac549f95c950441340ff7973"
@@ -491,11 +621,6 @@
       "6ab5afb4455b3bbee2d97ba0fb8a44d36af71c73a7d832c13ca62a07e26ca236"
     ],
     [
-      "data/reconstruction/dual/README.md",
-      31196,
-      "604da07f0f4e5608a52ad4dab33683c055ba223087d4cde02fe98f61cdce7c6e"
-    ],
-    [
       "data/reconstruction/dual/seconds.csv",
       129944,
       "f5fe2f45e3c7890a8e3fd55cd91391e9c322c71c6861008c71b6296d3d5c77e7"
@@ -504,6 +629,11 @@
       "data/reconstruction/dual/w.json",
       415197,
       "917ab179102d1f8c9b11b36eda62f27e0c2e2fb802a2fd209ed02a152bd39981"
+    ],
+    [
+      "data/reconstruction/evening/README.md",
+      6038,
+      "84f419e635d2d3ed1c24d0f7d8bce9684a6254e82d77f7b14b1db8eb9b510a2d"
     ],
     [
       "data/reconstruction/evening/changes.json.gz",
@@ -561,11 +691,6 @@
       "c5fc7553013f462da6678491a8bc4869b68c9238b2d156e351c142a05456e53c"
     ],
     [
-      "data/reconstruction/evening/README.md",
-      6038,
-      "84f419e635d2d3ed1c24d0f7d8bce9684a6254e82d77f7b14b1db8eb9b510a2d"
-    ],
-    [
       "data/reconstruction/evening/small.json",
       3212,
       "5aac25156d943ebb702f2127f4e041b153998d8cb55b18af7d313124639f11af"
@@ -584,6 +709,11 @@
       "data/reconstruction/evening/wx.json",
       2013,
       "ca353bbb04d90d5f806fbbdddd04049bc12d031e4e2d34ddc322d74e420c18b1"
+    ],
+    [
+      "data/reconstruction/routes/README.md",
+      27252,
+      "b7ba2967fb7d342298c5b8cb990432b296d43302d0dd600eeea79af1d26b7b8a"
     ],
     [
       "data/reconstruction/routes/chrome.csv",
@@ -696,11 +826,6 @@
       "3ffa5f6e476817f1b61a499c803b591788ea180647e17d9ded954b5312428428"
     ],
     [
-      "data/reconstruction/routes/README.md",
-      27252,
-      "b7ba2967fb7d342298c5b8cb990432b296d43302d0dd600eeea79af1d26b7b8a"
-    ],
-    [
       "data/reconstruction/routes/roads.csv",
       28635,
       "68d24eacdb6df61766d0e45c9b9cdc2bf8d4bafb45031348bd6acedacce9a266"
@@ -731,6 +856,11 @@
       "579ff657659c561fcdfd5fa830d815a6f42190b0f7325fbbf277ea4518b6cf0a"
     ],
     [
+      "data/reconstruction/west/README.md",
+      6595,
+      "500a321ffa9ddd6ef8b20343ba5aeb86b073fd316ec3e3ac21cb410f9d18093c"
+    ],
+    [
       "data/reconstruction/west/areas.json",
       411,
       "3a8676af2f0549a0d410eb2595a6c2b6827695bb11d7e68fce6dc55581e3f1aa"
@@ -751,14 +881,14 @@
       "e362981d99a45b179689545618ee1a479af7c1ff109b777f0c2cbe1420ab1907"
     ],
     [
-      "data/reconstruction/west/README.md",
-      6595,
-      "500a321ffa9ddd6ef8b20343ba5aeb86b073fd316ec3e3ac21cb410f9d18093c"
-    ],
-    [
       "data/reconstruction/west/views.json",
       528,
       "3850a8e90ca5a61d2c0c1a2f2c865378a4f137dc16eaf8887c2a8ebb18639bf9"
+    ],
+    [
+      "data/reconstruction/west_video/README.md",
+      12270,
+      "5e4c6e7291f42a505b3f4fe71ab96b0143cbe14be7fe5ab2b90b5bcad2d13067"
     ],
     [
       "data/reconstruction/west_video/comparison.csv",
@@ -776,11 +906,6 @@
       "933397fb5c8e16ecd818329e803ce72667555f875d7812f4d5d27be75d3cbfb3"
     ],
     [
-      "data/reconstruction/west_video/README.md",
-      12270,
-      "5e4c6e7291f42a505b3f4fe71ab96b0143cbe14be7fe5ab2b90b5bcad2d13067"
-    ],
-    [
       "data/reconstruction/west_video/segment-fits.json",
       8129,
       "5b919a686659706eb31bd3afb4739c1ab7df524307d47ce8de95ea586a4d5fd8"
@@ -791,14 +916,49 @@
       "ce0695de9e0da1a0f1cea56cda32a22d94d0a4efdcfac1f5d85b259bf6f3788d"
     ],
     [
+      "data/team_roads/probes.csv",
+      1909,
+      "cf2f94bf92bcc001db04c83174bf2f0b7403dfecd246378832e5c66b6cc30076"
+    ],
+    [
+      "data/team_roads/summary.csv",
+      8299,
+      "1c83d75568658c332014a0c0217905cb358aedcef2ea04776dc86639cef4fe28"
+    ],
+    [
+      "data/team_surfaces/returns.json",
+      52731,
+      "14e3b31bc12d4678b37a6c23eb85139bcae07af765a39e203b22bcc58e214842"
+    ],
+    [
+      "data/team_surfaces/traverse.json",
+      1324,
+      "b17d134cd96394bfea1683c533e4c8a5dfc97f8f952085b1f240a2c8324124de"
+    ],
+    [
+      "data/team_vegetation/instances.csv",
+      241033,
+      "8369d3a2c23794f5e1e0566530c208285316542eecce52407b0d9d54ab715107"
+    ],
+    [
+      "data/team_vegetation/inventory.json",
+      8716,
+      "783f2aeecec99d42bd3b4a4d7afaebe8bf3f498069a9efc7e66cde0c1dd6df62"
+    ],
+    [
       "data/verification-current.json",
       1230,
       "4ae55d7ff69262feb688b2bea0b4bef5de5c31b03932c6edc99f5dbf25899db3"
     ],
     [
       "index.json",
-      7201,
-      "62c4ea153c691f7ca6719438fef659503ed9fd4b82f48a871efd9fa80f33bbec"
+      8672,
+      "b63bd44144a82318b2d762c72ff94cbdd3aa4c4513fe0e25f4050d4efc8c0047"
+    ],
+    [
+      "model/README.md",
+      29274,
+      "7d6ac36a10aa896588d458ae8e2cee6b2291e38e79ca96612e3b1f4e002c9f60"
     ],
     [
       "model/buildings.csv",
@@ -834,6 +994,11 @@
       "model/meshes.csv",
       84265,
       "a3d07eea46483404a74df26829b255402289d07299c2b007cf9699a2f72ae6ba"
+    ],
+    [
+      "model/objects.csv",
+      1055952,
+      "47000db4e048e2c05e9bd8a3b5ff8edf40fa21c0e36ec940451c10f4f0e740bc"
     ],
     [
       "model/objects/00000.csv",
@@ -956,24 +1121,9 @@
       "0198874b2c8dd14cc5e539c69c2453b65fd415882231e004190c6476e85729ba"
     ],
     [
-      "model/objects.csv",
-      1055952,
-      "47000db4e048e2c05e9bd8a3b5ff8edf40fa21c0e36ec940451c10f4f0e740bc"
-    ],
-    [
-      "model/README.md",
-      29274,
-      "7d6ac36a10aa896588d458ae8e2cee6b2291e38e79ca96612e3b1f4e002c9f60"
-    ],
-    [
       "model/textures.json",
       11166,
       "50440b93bcca47aa87d21ea866502444a6763ba67cb4b8a001fa3292d0a54e97"
-    ],
-    [
-      "README.md",
-      6947,
-      "6c555d5d90d46a8a27a60d7aebd25f800ef58d876a229f80b6edaaea3e4d5653"
     ],
     [
       "references/2025.md",
@@ -999,6 +1149,11 @@
       "scripts/check_scene.py",
       19617,
       "92acfd4f27f730687ace72d49db528f2b30412dc80ef4284141aea505c192b73"
+    ],
+    [
+      "scripts/dual/README.md",
+      5898,
+      "a9904949e19cb0860f04fb6ad3a7dca319a80d85ae9d16357863ceba432ccae8"
     ],
     [
       "scripts/dual/ac_fit.py",
@@ -1446,11 +1601,6 @@
       "f4d129b1ec4f6c69c13c6063f117a492ccad671e8d93e057d1130df22b4fa864"
     ],
     [
-      "scripts/dual/README.md",
-      5898,
-      "a9904949e19cb0860f04fb6ad3a7dca319a80d85ae9d16357863ceba432ccae8"
-    ],
-    [
       "scripts/dual/refit.py",
       1027,
       "093e46c532b75c27aa18ae184e90ae02d261de206948e2a6d36ea58609c9e576"
@@ -1641,6 +1791,11 @@
       "953c25c39e111adb4b5c5c6241082790d7479cdee08385b5ba989db1cec01ed6"
     ],
     [
+      "scripts/evening/README.md",
+      4726,
+      "8f1f89800292e0b967d8f75ffe4e86742ade9cf81eddb9e7f979d03eea22d60e"
+    ],
+    [
       "scripts/evening/branches.py",
       6956,
       "37e84a11c80dc9432c6ec84ab2011bc9a04f9dc365ba8c6e2e3ca25c739c3a00"
@@ -1704,11 +1859,6 @@
       "scripts/evening/paving_plan.py",
       6297,
       "217c8ac8133690174bb61743c33550d5fb32b2088c3738a83e5d8e580193561e"
-    ],
-    [
-      "scripts/evening/README.md",
-      4726,
-      "8f1f89800292e0b967d8f75ffe4e86742ade9cf81eddb9e7f979d03eea22d60e"
     ],
     [
       "scripts/evening/seams.py",
@@ -1799,6 +1949,11 @@
       "scripts/road_profile/west.py",
       6631,
       "7a577be18e3974af39df3db8bc9c349d5f57e6da5703cb3f307112f8fcc6cf8b"
+    ],
+    [
+      "scripts/routes/README.md",
+      6269,
+      "d694aaa1b6008a263a80e415fd151c8e166155a84b482140f99a745af4f99f97"
     ],
     [
       "scripts/routes/alignment.py",
@@ -2061,11 +2216,6 @@
       "6bd17f7eb240db283e8deca7bf868be4803e478c2377a679c95789caf451fb81"
     ],
     [
-      "scripts/routes/README.md",
-      6269,
-      "d694aaa1b6008a263a80e415fd151c8e166155a84b482140f99a745af4f99f97"
-    ],
-    [
       "scripts/routes/report.py",
       4137,
       "66d83a5a4218bd2ae493217ff93ed859a8a9260ae94d1e62df767d3170e301c5"
@@ -2159,6 +2309,86 @@
       "scripts/routes/wheelpaths.py",
       1880,
       "c5004909358c8020dab2f58ebbd0c954ac97bad3ec13504173a558103fd78658"
+    ],
+    [
+      "scripts/team_control/coverage.py",
+      4214,
+      "c806ffa872f638bb518e69b0110b4a352cbcc2b7a76ed6d32a6dc198f21fcf21"
+    ],
+    [
+      "scripts/team_control/player_assets.py",
+      1443,
+      "45bee99acad0219049fddefbbec3c64851792d3389dd488f477b07bf0e324c13"
+    ],
+    [
+      "scripts/team_control/profiles.py",
+      903,
+      "269844811f21f9efe4a173307d4791532754f7e9862e136796cb6b22de7a0b51"
+    ],
+    [
+      "scripts/team_control/summarize.py",
+      4003,
+      "effb330ed425ba083500ac56ceb0e455017b8b986d3ab5b314c9a2270f938c5a"
+    ],
+    [
+      "scripts/team_control/window.py",
+      2043,
+      "4e9a3422cbc1d58162f31c3fdbcb786364271ed3a1dab8d899b81afb1841cfe6"
+    ],
+    [
+      "scripts/team_renderperf/sample_hdr.py",
+      3859,
+      "f7f6963fc8088e5ed2ad214fab772c70affbd3d2b1e19486fbc9b9c89ca9ee45"
+    ],
+    [
+      "scripts/team_roads/glb.py",
+      2307,
+      "53f2fa8989c3fa04d56b1ca8ff5a68897f313df399c4e0ff670f0997e23d51e9"
+    ],
+    [
+      "scripts/team_roads/plan.py",
+      11874,
+      "3136ee9a701d3e078172fe300dea7d9f528484821bb6e9c969bf259e767a178b"
+    ],
+    [
+      "scripts/team_roads/screen.py",
+      7588,
+      "7b7378393bb965c1af5a909ad2bcbe471a46f8f765621e66f1a5058eee604224"
+    ],
+    [
+      "scripts/team_roads/trial.py",
+      4565,
+      "c16cfb69edc6892db980ef9346a683e7950d6245c2018d2a77c54c159c26bce8"
+    ],
+    [
+      "scripts/team_surfaces/audit.py",
+      7397,
+      "00c35e09b33d49ba5d84c772e727608be689c18f7bf49a0bff415d5c08f4c359"
+    ],
+    [
+      "scripts/team_surfaces/reveals.py",
+      5799,
+      "1db544a8cc114bbe866baefdf7ec7c46e34f8765d3d4fbd944320f91dbea934c"
+    ],
+    [
+      "scripts/team_vegetation/inventory.py",
+      3402,
+      "5ef6bae7c3f80df0d8d78960f527b2265d4e879b2cbb53a36be0b1844f21343c"
+    ],
+    [
+      "scripts/team_vegetation/rollback.js",
+      218,
+      "107873e08497a2b473e8ca99c7cfc8c970caf3b5bec00804737e90d7106ba6a4"
+    ],
+    [
+      "scripts/team_vegetation/textures.mjs",
+      3043,
+      "520a75af78030646551ce81b43e75f5e3623e29ef1aef3b0970206ca6f61bc60"
+    ],
+    [
+      "scripts/west_video/README.md",
+      7997,
+      "6415f89ffc8142e4e9a8c3afbffebdb3d102be47e0ef408087414b9d749563d3"
     ],
     [
       "scripts/west_video/alignment.py",
@@ -2364,11 +2594,6 @@
       "scripts/west_video/readback.py",
       2388,
       "2fa3e35348e92a823766a5b6ccc77c1de54be260ee5d17da0b84d98166921935"
-    ],
-    [
-      "scripts/west_video/README.md",
-      7997,
-      "6415f89ffc8142e4e9a8c3afbffebdb3d102be47e0ef408087414b9d749563d3"
     ],
     [
       "scripts/west_video/registration.py",
@@ -3506,6 +3731,11 @@
       "bd1f63a136ae649ca681a97102553bcda5221f15bd17d02ad2bd21c98b493893"
     ],
     [
+      "views/README.md",
+      7056,
+      "bcfe9c6f6bbd52c6b8be77cb71b7ca89419affe47749f747664c516fe5875f2b"
+    ],
+    [
       "views/current/back3.webp",
       104108,
       "0a1b5cecab36eff42052da8631b6fcff0fca727183be80396692dfbcbd63e2af"
@@ -4131,11 +4361,6 @@
       "9528a6fbf69ae3c5f72922d0403394b2e39f6f5110a6a11b0fb177146e44cbe6"
     ],
     [
-      "views/README.md",
-      7056,
-      "bcfe9c6f6bbd52c6b8be77cb71b7ca89419affe47749f747664c516fe5875f2b"
-    ],
-    [
       "views/review/road1.webp",
       301300,
       "decfc3a2a2daddbb49fe64de94f053902473a163f9ba5495ed1b0c316559d2e7"
@@ -4207,13 +4432,23 @@
     ],
     [
       "web/index.html",
-      9053,
-      "ead6ae8da71b08602deef0dcdc57cc2d9d144cfdc4da4c6f80e88174e1a2000c"
+      9923,
+      "af52da304ca67f08519dc5f656d41fcb3192fb468588341b1a8a68ae1ca69ae4"
     ],
     [
       "web/landing-test.mjs",
       1597,
       "22736c9410b1f6b74badad1086f9dd654f07a647f110688452e5bf2404e8703d"
+    ],
+    [
+      "web/lite/CREDITS.md",
+      3202,
+      "d9c20a4ba2dfc50e54fe6c0f8abcb5d6d26f699e3d27bdc1b86b27ba7ead60e0"
+    ],
+    [
+      "web/lite/README.md",
+      2487,
+      "1b34e63c552522dc004a9d52525febcd8560b24437251f4d378f1dd9c80c6a72"
     ],
     [
       "web/lite/archive.py",
@@ -4224,11 +4459,6 @@
       "web/lite/build.mjs",
       2307,
       "3290f68245051c8058cac7acf6fdad8d4eb3f99df9f5131fd8d1e9f54dd14471"
-    ],
-    [
-      "web/lite/CREDITS.md",
-      1813,
-      "40d89880be148978835fb67f8d90b6b455440587492bc201f75a7532b4241fc5"
     ],
     [
       "web/lite/journey.mjs",
@@ -4244,11 +4474,6 @@
       "web/lite/prepare.mjs",
       5448,
       "1167dbf479e0c34869fc7dc52d8b62cb5f62d7d01980295ebf9dfa8b9fac408a"
-    ],
-    [
-      "web/lite/README.md",
-      1826,
-      "f254408dda828db5e8c145ce050f22b6e295414607e0e176350ec9eaf75ac0f8"
     ],
     [
       "web/lite/serve.mjs",
@@ -4301,14 +4526,34 @@
       "b7209e1a1c5e458578d05236d662804d243aea2c78daeedc4928a82478e92e9e"
     ],
     [
+      "web/src/assets-local/student-0.bin",
+      5242880,
+      "93ce7db9c49ad08bd7d8dbd12e852c7bd036536b34f24b3ecc2ba08be97dbb05"
+    ],
+    [
+      "web/src/assets-local/student-1.bin",
+      5242880,
+      "617a60844e414b504a65173d17786b8a4ce22f16ddce97efc4b694ccbe2a1d95"
+    ],
+    [
+      "web/src/assets-local/student-2.bin",
+      2924884,
+      "4b6b3a62ed84d7e4cfffcd3f132b843946840bcaa752d957bd58e601de42b7b5"
+    ],
+    [
+      "web/src/assets-local/umbrella.bin",
+      1598904,
+      "016a506f9586658095c6f44ccb71c3cc286064ce5e2c889085750e569d8cffe2"
+    ],
+    [
       "web/src/basin.ts",
       4429,
       "ce3134d8d1fc6f83fbef911d77805ddc61b045682d3af2ccbc5ad101712767b1"
     ],
     [
       "web/src/campus.ts",
-      8206,
-      "8e2f902342c9cac63ba32f1f8f1ea4858511a3306c2edfa37258388cdb453eac"
+      10142,
+      "ef4fcdf6613bbbdf07b620f369616b3eb7eba02b62252a0cb2f5d1522610deee"
     ],
     [
       "web/src/east.json",
@@ -4317,8 +4562,8 @@
     ],
     [
       "web/src/explore/audio.ts",
-      6636,
-      "321809b4cbb89ad55f343954f5b51a0ee4ad71e7d6ab362053ee38020327527f"
+      6710,
+      "d25d314718dc5ff17abf712de35c2ec1ff6da7ad3425398496edb3030d4566a9"
     ],
     [
       "web/src/explore/compact.ts",
@@ -4327,13 +4572,13 @@
     ],
     [
       "web/src/explore/controls.ts",
-      9888,
-      "facb637541831732c707af597be74a75b2352ec99ae98a47c81e4233860dd15c"
+      10649,
+      "05f095f5c436f55ec28338c3bcad6d7fdde5759668f41730bccc44e782bf002e"
     ],
     [
       "web/src/explore/figure.ts",
-      8608,
-      "618f983c2e89c7da7659948c4dc6b2af3693e28b41b7e17b663e0352ea6d1946"
+      10961,
+      "68f050dd044d62cd8182f8d5ccc460e66c0959db50ab43386f15026f0ada1441"
     ],
     [
       "web/src/explore/fleet.ts",
@@ -4352,13 +4597,13 @@
     ],
     [
       "web/src/explore/light.ts",
-      10812,
-      "d27df2a9cac9cee6ee39282280f3aac4af28f492f86beab0c4ace69a47b9fdc5"
+      15429,
+      "790b155f1d1b8ffdb2171c227085c8326475b2fb0aa1cbd42aab1bc3fe72c167"
     ],
     [
       "web/src/explore/motion.ts",
-      3788,
-      "67d03efd02ad9405e6f539fce99204067ce33807f63e755f0d420aac418f8d9d"
+      6709,
+      "29d1ee20ad10cc471d23fd15624b606f8a717be21f127c94976eb1abb37122fe"
     ],
     [
       "web/src/explore/path.ts",
@@ -4372,18 +4617,18 @@
     ],
     [
       "web/src/explore/screen.css",
-      10157,
-      "3c6de2dc4b082a7341db1bfc0a432e928deca0fb3f84da3e4c2ae0a4f2bca4af"
+      10286,
+      "16f7bc168c493112ca04001b51658c678f18d572eee741dce51a70ac65ac3d00"
     ],
     [
       "web/src/explore/walk.ts",
-      14422,
-      "9533b7e82b7a65e2f0a8a51efef7c4a7b06abef85cb459e177569513daf33390"
+      16100,
+      "60a97a670cb39128b90901da74f8453170adaea56c24511a72afe0a918b6883a"
     ],
     [
       "web/src/explore/weather.ts",
-      10889,
-      "64a0b3ce6182fa977f2796232fcf01444d37307d8f115906a21d52edd4a6a987"
+      10906,
+      "05e2f3d5d1f20df96aed48c8059307aa75dbc55b7bd8f3463220fdbccb4bb521"
     ],
     [
       "web/src/flight.ts",
@@ -4391,24 +4636,49 @@
       "48ea080f6e51a753131d699ee999b6d6fa5bec4ecb5b94326e2e3fd85a9b4a25"
     ],
     [
+      "web/src/frame-returns.ts",
+      1801,
+      "16fd7209b390137f0b304167c3beedf70a9300a8abb0db9f59e9c16ecc3d776a"
+    ],
+    [
       "web/src/grass.ts",
-      3424,
-      "ece655218a80d6f176f0b67d2989a64ed7625c5049954d3c2e90236fd1f92f6e"
+      566,
+      "5547cf5aff155a950302784cc85e528600c60bc0f6de19e1d686019046aa934c"
+    ],
+    [
+      "web/src/lighting/pair.ts",
+      1647,
+      "349ea2556dd7a8c9bdccc4c9c4d4cf8b18c04a36e633d243f0281d98f9f7e166"
+    ],
+    [
+      "web/src/lighting/parked.ts",
+      1752,
+      "fae715aaa419add73dfa5e6a32525815c860205a514f53120e2ce44767ea6718"
+    ],
+    [
+      "web/src/lighting/surfaces.ts",
+      1148,
+      "0ce17cf7a5225a650f500008a422847faa3ff8fe2c8d01066bd8d82a387e4ec0"
     ],
     [
       "web/src/lod/geometry.ts",
-      3103,
-      "75d5e85c6a4d6c95f76ce26777bae2c893e3c19ba4fd371094addf6924af71c6"
+      3144,
+      "4450273903cdac0521bd0a18c337dd9903538ca6a3822099f9c6a38393a83a5e"
     ],
     [
       "web/src/lod/grove.ts",
-      4730,
-      "950dce0e94a228056d307c3260caf77027bdd05d46d174aa7e8f9faca6543e3c"
+      5243,
+      "da4d6018edc85b981f6f8b52d75b00677162bc3da4cbd15e1b2059a68cc6ab48"
+    ],
+    [
+      "web/src/lod/horizon.ts",
+      2345,
+      "0421f78336ac741b5eee003252a30662862d4c348b6d344f4dca8f448fde9d9a"
     ],
     [
       "web/src/lod/index.ts",
-      6736,
-      "e8bae2f98b8ce9dc1006438ddb3918b88d80faae4be211fbb926615eb9a6eca4"
+      7200,
+      "5ef481bd2172665fdafd89f6e9de3f2fdcb3e2873e9e858ab859c2d6ccf32808"
     ],
     [
       "web/src/lod/meshopt.d.ts",
@@ -4427,8 +4697,8 @@
     ],
     [
       "web/src/main.ts",
-      14982,
-      "0f9b8e61a5f9712c61e5a3b428194deca0687fd9bc571b54b027f73728a32f5f"
+      17784,
+      "ce735e7708640c11c827327d336ef33b1b3be8e269e492fcdac0b7775549cfcc"
     ],
     [
       "web/src/navigation.json",
@@ -4437,8 +4707,8 @@
     ],
     [
       "web/src/navigation.ts",
-      8820,
-      "2311377aa791623f7e3b4a2c226225cbfa3a7275bf792f93f0814ce0b6483fe4"
+      9081,
+      "20fd74e9411f0757886c72e4ce526bfb7554ec4080f1a48faa8dc5f4af00dbe6"
     ],
     [
       "web/src/photo.ts",
@@ -4446,19 +4716,129 @@
       "4be3e3690d50403c2452c77b5c111f98947f850d4222bbf16187890f1e71be92"
     ],
     [
+      "web/src/player/rig.ts",
+      8153,
+      "a6dff84f0b03bec8fa9f94657048c06bcdb70299e385c30b77dcc402a7c015b9"
+    ],
+    [
+      "web/src/player/umbrella.ts",
+      3797,
+      "f78e830aaf51cbad7f615d9464b28b8bd562cfffd158984c3ed5077e02c69643"
+    ],
+    [
       "web/src/render.ts",
-      10716,
-      "237f3e3c383304f6b09933456401558015e06366eebae47b2cf3e97621f39d0a"
+      12396,
+      "cf365ea08295dd7ed3675a488024fdee94a7db35430de0012a87ed70ba0a5466"
+    ],
+    [
+      "web/src/renderperf/acceptance.ts",
+      2496,
+      "9ea6b889b6b68c55b53001c9cc09d4545e4ecd213e535392b6da70437ef786dc"
+    ],
+    [
+      "web/src/renderperf/budget.ts",
+      2997,
+      "396c8667c9604785351536448e9d9c75e8c18ec3c47ea27f0ffa8d3f25b73a19"
+    ],
+    [
+      "web/src/renderperf/environment.ts",
+      2221,
+      "cc12d8109b9ce5cb5c2f2538776f7740bd74b611048ed6a7ea532c193dcd8a9d"
+    ],
+    [
+      "web/src/renderperf/frame-meter.ts",
+      1793,
+      "cbd164448708e38cb54933f6d8799499334cdb6de1b60f271c81c3f22395557f"
+    ],
+    [
+      "web/src/renderperf/light.ts",
+      4073,
+      "49e2b79e5a23af181c322536a17b0ace1a1faabf3cca458c954a623a020eae95"
+    ],
+    [
+      "web/src/renderperf/probe.ts",
+      3398,
+      "987e6ff4a3d03cbb5ce42b10c8dc03dded925232041533657fcea435e5703f90"
+    ],
+    [
+      "web/src/renderperf/sky.ts",
+      5574,
+      "ec0613f545f97fe706bb64d6c489ce72117787bc73ef3d5defaa878c3a7c1700"
+    ],
+    [
+      "web/src/surfaces/index.ts",
+      7915,
+      "43a0e45ad0cc057a229b05029807d1b5807874ca9807257304f61598e79ea79f"
+    ],
+    [
+      "web/src/vegetation/ginkgo_bark_0.png",
+      138954,
+      "4a0825e4da9ea24510aed4f6a84c410d607250b6c44338bdb10fa68dc3ceeb89"
+    ],
+    [
+      "web/src/vegetation/ginkgo_leaves_0.png",
+      46802,
+      "0ae0e8fcd61b1923ae4f0a60b73020f02adf7c0a741caade709e92bec9d59124"
+    ],
+    [
+      "web/src/vegetation/ground.ts",
+      5892,
+      "787ec259b1f046407c8633937827f1fa084f4bc3538efe72e4edccf816558714"
+    ],
+    [
+      "web/src/vegetation/hazel_bark_2.png",
+      1157,
+      "11d6736c52f8c4749e73845963e630b5fd7c2f9ea16d5e4c0d0dd5bbefe68f89"
+    ],
+    [
+      "web/src/vegetation/hazel_leaves_2.png",
+      15516,
+      "aaa69045859cd699ceb4550b7433d779227d7cbff08a2eb5953bac1f3b1599ff"
+    ],
+    [
+      "web/src/vegetation/legacy.ts",
+      3280,
+      "1bf094ddc468fa246b1093a2ee187f57b00a391aee214289bf5f2ce556acb9df"
+    ],
+    [
+      "web/src/vegetation/materials.ts",
+      4963,
+      "d71230276090c9f37b11d90ed1af49b381404774f3384b724f70bedbcbfa9743"
+    ],
+    [
+      "web/src/vegetation/plane_bark_lod2.png",
+      81461,
+      "20c7303ce3f82ac800206ef433147f4d8f0210a76e82e4897a1e3e731048db88"
+    ],
+    [
+      "web/src/vegetation/plane_leaves_lod2.png",
+      73193,
+      "67151d87cd2f86e13e7c8d4980135af64ef01f4ff0b7f5ac31bc1596a49336d6"
+    ],
+    [
+      "web/src/vegetation/sparse_grass_diff_1k.jpg",
+      955945,
+      "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617"
     ],
     [
       "web/src/water.ts",
-      10068,
-      "d8ea005eba954dbb05f844ce51d0f5612e7560e8a726cc0be8be1ef29c6316e5"
+      11539,
+      "e6368dcf71791b545b74a17a93c59169117c97b8dff4af78c3309f1b9881b4fc"
+    ],
+    [
+      "web/src/weather/drops.ts",
+      3482,
+      "9f5a81983f8d8e15ee2d858e5e04999d7900a8079179ec68f365f7a7473e3a58"
+    ],
+    [
+      "web/src/weather/simulation.ts",
+      5522,
+      "6dbeee2ad896bd8f112838e9c3b14d9d8dd4c94da781edef1d1bc7dc9ecf8a1c"
     ],
     [
       "web/src/west-light.ts",
-      16426,
-      "e5e68f050d3441e1e3ddc3e413e65b4cd48b182d18e9f3467cef61ecdd84d859"
+      16470,
+      "2b4de00b8773acbe6972a446a0e8b30bdf993295714222d63ed3b7e71caff57b"
     ],
     [
       "web/src/west.json",
@@ -4481,6 +4861,91 @@
       "ffb35b92ded1f5b555f3b85a06706b74445011f17788ad2e4a66959b6c0ed510"
     ],
     [
+      "web/team-tests/control/compare.mjs",
+      5061,
+      "5375a2a18e3c630c17b334766ffd5611425882d8e2f741748ac9fa2b384f6cf7"
+    ],
+    [
+      "web/team-tests/control/cost.mjs",
+      3105,
+      "433ea9be5d3bfad9dcc5a93445c44e108803b7305543cdfd66def290056132cb"
+    ],
+    [
+      "web/team-tests/control/diagnose.mjs",
+      3161,
+      "20c0149025565065d2c34dca6b1094eeb73221fe19c3c05151b5dfc56ad55e23"
+    ],
+    [
+      "web/team-tests/control/joint.mjs",
+      5996,
+      "1fd0c7ead4b786aae5e194a3ccaa26f475b0344399a21c46136f901a190f5664"
+    ],
+    [
+      "web/team-tests/control/lamps.mjs",
+      4321,
+      "a36d11a664da8f177faa98ed00a36456c30efcc424747e0a24ca261997efa53f"
+    ],
+    [
+      "web/team-tests/control/lite.mjs",
+      2237,
+      "21661aee151ce5fb82d6d2e9335bb9237829f5a80f4cfee6581dd07a6b3499e9"
+    ],
+    [
+      "web/team-tests/control/meter.mjs",
+      8990,
+      "8098617d7e9769d5c25928f11de40eb27b9d89e3b87cc8b8ccb35da9d297cafd"
+    ],
+    [
+      "web/team-tests/control/review-w01.mjs",
+      4701,
+      "1ad9591c6f346fc2268fc1fc73f2062594c04a2a603382c411624495633d01e9"
+    ],
+    [
+      "web/team-tests/lights/night.mjs",
+      6587,
+      "ba4531bc499dcc542ad9d0ab5d829a0bbd8104c9fbeae85595faca722bbf403d"
+    ],
+    [
+      "web/team-tests/player/preview.mjs",
+      2832,
+      "313f45fd3bb9fb907b22c231f3bfd0b8065b4fa85dc7c26dd51e41014755db8f"
+    ],
+    [
+      "web/team-tests/player/walk.mjs",
+      7058,
+      "934db298170aba0d8c1c90d19aac9057c66945dcc6fbe5e7b1f2c66110c40dfa"
+    ],
+    [
+      "web/team-tests/renderperf/check.mjs",
+      13884,
+      "c9ed9c2ea91d2b04f53ed774408a354214c229bfed759085cd6269179c1ba264"
+    ],
+    [
+      "web/team-tests/roads/check.py",
+      3510,
+      "12d28f5235620f17484caafdadc80ff02459ce90566d32ecea46941391ba0225"
+    ],
+    [
+      "web/team-tests/roads/seams.py",
+      1814,
+      "8d96e73db38da34401c66862102cad31583a32389a9fc645a9dd3ff4b9e1603a"
+    ],
+    [
+      "web/team-tests/surfaces/check.mjs",
+      4375,
+      "20224ca73e562c77d389073287dbbcbe1c5fd8f909c1014d377f79eac191c5bd"
+    ],
+    [
+      "web/team-tests/vegetation/check.mjs",
+      7152,
+      "46b05f8333e32cd47f274047b49e02585a0a2b6719dbbe8296d45f06aa24538f"
+    ],
+    [
+      "web/team-tests/weather/simulation.mjs",
+      3419,
+      "f292934c39388aed66de88ee03936543aeba310a957d0d425ea455b6179cbdcc"
+    ],
+    [
       "web/test.mjs",
       1993,
       "5886c9a19b3dd16cabfbd105485a8f56f598c626097a1723e3ba26a484e8e99a"
@@ -4497,13 +4962,13 @@
     ],
     [
       "web/vite.config.mjs",
-      1680,
-      "617acd459358c50acc86a731276e2968881c08571bd6d03fa873e611f67794a2"
+      2021,
+      "4b78fbba34c44c9ddbcdad3a866d351b35eb60f3c928e9a255a0f0dd5c7335c4"
     ],
     [
       "web/weather-test.mjs",
-      1800,
-      "29d48bb99ec5fea347e363efc7702d4a7e2ceec85e62fe36b3bad2c8cc347907"
+      1937,
+      "258b4e24fd6348d568786a75b99dd36c6239cb8e283d9a8032747613c78c8d9d"
     ]
   ]
 }

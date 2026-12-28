@@ -10,6 +10,8 @@ import {MathUtils} from 'three'
 import {Flight,cfg} from './flight'
 import {campus} from './campus'
 import {graphics} from './render'
+import type {Target} from './renderperf/budget'
+import {FrameMeter} from './renderperf/frame-meter'
 import {clearMirror,warmMirror} from './water'
 import east from './east.json'
 import walk from '../../data/reconstruction/west/views.json'
@@ -22,7 +24,7 @@ const value=(id:string)=>Number((el(id) as HTMLInputElement).value)
 async function init(){
   const params=new URLSearchParams(location.search)
   if(compact){el('switchMode')?.remove();params.delete('evac')}
-  const {renderer,scene,draw,quality,camera,climate}=graphics()
+  const {renderer,scene,draw,quality,camera,climate,budget,applyBudget}=graphics()
   const {root,world,lod,source,fleet}=await campus(n=>{
     bar.value=n
     title.textContent=n>=1?'正在准备场景':'载入校园 '+Math.round(n*100)+'%'
@@ -80,7 +82,62 @@ async function init(){
   if(selected&&['low','medium','high'].includes(selected)){
     (el('quality') as HTMLSelectElement).value=selected==='low'?'.72':selected==='high'?'1.5':'1'
   }
-  el('quality').onchange=()=>{quality(String(value('quality')));dirty=true}
+  const target=el('target') as HTMLSelectElement
+  const adaptive=el('adaptive') as HTMLInputElement
+  const chosen=params.get('target')
+  if(chosen&&['60','90','120'].includes(chosen))target.value=chosen
+  adaptive.checked=params.get('adaptive')==='1'
+  let meter:FrameMeter|undefined
+  const sampling=params.has('measure')
+  const resizes:number[][]=[]
+  function interrupt(reason:string){
+    budget.resetClock()
+    if(!meter)return
+    meter.invalidate()
+    meter=undefined
+    console.info('Frame sample invalid',reason)
+  }
+  function apply(){
+    const {scale,level}=budget.profile
+    applyBudget()
+    el('scaleNote').textContent=adaptive.checked?'比例 '+Math.round(scale*100)+'% · '+level+' 级':'锁定'
+    if(meter)resizes.push([performance.now(),renderer.domElement.width,renderer.domElement.height,level])
+    dirty=true
+  }
+  function setTarget(){
+    interrupt('settings')
+    budget.configure(target.value==='auto'?'auto':Number(target.value) as Target,adaptive.checked)
+    apply()
+  }
+  target.onchange=adaptive.onchange=setTarget
+  setTarget()
+  el('quality').onchange=()=>{interrupt('quality');quality(String(value('quality')));dirty=true}
+  document.addEventListener('visibilitychange',()=>interrupt('visibility'))
+  addEventListener('resize',()=>interrupt('viewport'))
+  let measured=false
+  const canvasSize=()=>[renderer.domElement.width,renderer.domElement.height]
+  function submitted(now:number){
+    if(document.hidden){interrupt('hidden');return}
+    if(sampling&&!measured){
+      if(!meter){
+        meter=new FrameMeter()
+        resizes.length=0
+        resizes.push([now,...canvasSize(),budget.profile.level])
+      }
+      const lastSize=resizes[resizes.length-1]
+      if(lastSize[1]!==renderer.domElement.width||lastSize[2]!==renderer.domElement.height){
+        interrupt('drawing buffer changed')
+        return
+      }
+      const result=meter.tick(now)
+      if(result){
+        measured=true
+        meter=undefined
+        console.info('Frame sample',JSON.stringify({...result,resizes,target:target.value,adaptive:adaptive.checked}))
+      }
+    }
+    if(budget.tick(now))apply()
+  }
   quality(String(value('quality')))
   // Wait for the actual direct-view shader variants, including transparent
   // walls and instances first seen after turning a corner. The renderer uses
@@ -93,6 +150,9 @@ async function init(){
   const canvas=renderer.domElement
   const audio=new Ambience()
   const walker=new Explorer(f,scene,fleet,audio,message)
+  // Manual walking keeps its own preference across map, flight and vehicle changes.
+  let walkThird=false
+  const preferredView=()=>walker.active&&(walker.riding||walker.guitar||walker.guiding||walker.together||walkThird)
   const ui=controls(f,walker,audio,canvas,keys,action,()=>dirty=true)
   const photo=photos(f,camera,canvas,source)
   let capture=false,reading=0
@@ -124,7 +184,7 @@ async function init(){
         return
       }
       if(place===places.north)f.pitch=.072
-      view=-1;third=true;lens(cfg.fov)
+      view=-1;third=preferredView();lens(cfg.fov)
       closeMap(true)
       return
     }
@@ -172,12 +232,12 @@ async function init(){
     if(document.pointerLockElement)document.exitPointerLock()
     title.textContent=nearby(f.p.x,f.p.z)
   }
-  function resume(){running=true;panel.hidden=true;radar.hidden=false;ui.show(true);dirty=true}
+  function resume(){last=performance.now();running=true;panel.hidden=true;radar.hidden=false;ui.show(true);dirty=true}
   start.onclick=async()=>{
     const changed=ui.changed
     if(!ui.commit())return
     if(changed){
-      third=walker.active;view=-1;replay=false;lens(cfg.fov)
+      third=preferredView();view=-1;replay=false;lens(cfg.fov)
     }
     if(ui.touch){resume();return}
     try{
@@ -203,16 +263,20 @@ async function init(){
   }
   function action(code:string){
     if(!running)return
-    if(code==='KeyC')third=!third
+    if(code==='KeyC'){
+      third=!third
+      if(walker.active&&!walker.riding&&!walker.guitar)walkThird=third
+    }
     if(code==='Tab'){
       if(walker.active)walker.fly()
       else if(!walker.land())return
-      view=-1;third=walker.active;replay=false;lens(cfg.fov);keys.clear()
+      view=-1;third=preferredView();replay=false;lens(cfg.fov);keys.clear()
       message(walker.name+'模式')
     }
     if(!walker.active)return
-    if(code==='KeyE'&&walker.mount())third=true
-    if(code==='KeyJ'){walker.play();third=true}
+    if(code==='Space'&&!walker.riding&&!walker.guiding&&!walker.guitar)walker.requestJump()
+    if(code==='KeyE'&&walker.mount())third=preferredView()
+    if(code==='KeyJ'){walker.play();third=preferredView()}
     if(code==='KeyH')ui.note()
     if(code==='KeyG'){
       if(!walker.guiding&&!walker.directions&&!walker.nearMeet&&!walker.nearLake&&walker.p.distanceToSquared(walker.p.clone().set(-851.76,walker.p.y,-272.12))>16){
@@ -220,7 +284,7 @@ async function init(){
         ;(el('journey') as HTMLDetailsElement).open=true
         el('journey').scrollIntoView({block:'nearest'})
       }else walker.guide()
-      if(walker.guitar)third=true
+      if(walker.guitar||walker.guiding)third=true
     }
     if(code==='KeyU')walker.toggleUmbrella()
     if(code==='KeyF'&&walker.riding)audio.bell()
@@ -274,6 +338,7 @@ async function init(){
     const elapsed=Math.max(0,(now-last)/1000)
     const dt=Math.min(.25,elapsed)
     last=now
+    if(!running)interrupt('pause')
     if(!running&&!dirty){since=now;count=0;return}
     dirty=false
     if(running&&replay&&samples){
@@ -304,7 +369,8 @@ async function init(){
       }
     }
     draw(f,third,running?dt:0,lod,walker.active?walker:undefined)
-    if(running)audio.tick(dt,f.p,f.velocity.length(),walker.foot.surface,walker.active&&!walker.riding,walker.riding,walker.umbrella)
+    if(running)submitted(performance.now())
+    if(running)audio.tick(dt,f.p,f.velocity.length(),walker.foot.surface,walker.active&&!walker.riding&&walker.grounded,walker.riding,walker.coverage)
     if(capture){capture=false;void photo.shoot(third).catch(()=>title.textContent='拍照失败')}
     if(now>=reading){
       document.body.classList.toggle('follow',third)
@@ -318,7 +384,7 @@ async function init(){
     el('height').textContent=Number.isFinite(altitude)?altitude.toFixed(1):'—'
     el('speed').textContent=(f.velocity.length()*3.6).toFixed(1)
     el('mode').textContent=(third?'第三人称':'第一人称')+' · '+(f.landing?'降落':Math.round(f.speed*3.6)+' km/h')
-    if(walker.active)el('mode').textContent=walker.name+(walker.together?' · 同行':'')+(walker.guiding?' · 漫步中':'')
+    if(walker.active)el('mode').textContent=walker.name+(third?' · 第三人称':' · 第一人称')+(walker.together?' · 同行':'')+(walker.guiding?' · 漫步中':'')
     if(replay)el('mode').textContent='路线播放 · V 暂停'
     if(view>=0)el('mode').textContent='[ '+views[view].name+' ]　'+el('mode').textContent
     const info=el('info'),hit=f.hit
@@ -335,7 +401,7 @@ async function init(){
   }
   frame(performance.now())
   console.info('Campus',performance.now(),renderer.info.render,renderer.info.memory)
-  if(import.meta.env.DEV)Object.assign(window,{flight:f,renderer,lod,scene,walker,audio,camera,climate})
+  if(import.meta.env.DEV)Object.assign(window,{flight:f,renderer,lod,scene,walker,audio,camera,climate,budget})
   bar.hidden=true;title.textContent=params.has('pose')?'已载入机位':view>=0?views[view].name:'图书馆南广场'
   start.disabled=false;ui.ready()
 }

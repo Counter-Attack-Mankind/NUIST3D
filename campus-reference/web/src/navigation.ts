@@ -61,6 +61,9 @@ function cartography(resolution:number){
     c.strokeStyle=edge?'#c5cfc4':'#fffef8'
     c.stroke()
   }
+  // Only the local D trial supplies the actual sidewalk faces. Keep baseline navigation intact.
+  const walks=import.meta.env.VITE_TRIAL_WALKS as unknown as number[][][]|undefined
+  if(Array.isArray(walks))for(const polygon of walks)fill(polygon,'#d4c5ae')
   for(const p of data.water)fill(p,'#78c6df')
   for(const b of data.buildings){
     fill(b.pts,'#b0bdc6')

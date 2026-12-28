@@ -25,7 +25,7 @@ function cards(g:T.BufferGeometry,index:Uint32Array,positions:Float32Array){
     parts.get(k)!.push(i)
   }
   if(parts.size<12)return
-  return [2,6].map(stride=>{
+  return (parts.size>=48?[2,6,12]:[2,6]).map(stride=>{
     const ids:number[]=[],xyz:number[]=[],normals:number[]=[],uv:number[]=[]
     const normal=g.getAttribute('normal'),tex=g.getAttribute('uv')
     let n=0
@@ -40,7 +40,7 @@ function cards(g:T.BufferGeometry,index:Uint32Array,positions:Float32Array){
         if(!used.has(i)){
           used.set(i,xyz.length/3)
           const v=new T.Vector3().fromArray(positions,3*i).sub(center)
-          v.multiplyScalar(stride===2?1.19:1.55).add(center)
+          v.multiplyScalar(stride===2?1.19:stride===6?1.55:2.1).add(center)
           xyz.push(v.x,v.y,v.z)
           normals.push(normal.getX(i),normal.getY(i),normal.getZ(i))
           if(tex)uv.push(tex.getX(i),tex.getY(i))

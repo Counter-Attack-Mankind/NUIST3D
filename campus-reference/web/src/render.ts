@@ -1,4 +1,8 @@
 import type {Explorer} from './explore/walk'
+import {Daylight} from './renderperf/light'
+import {RenderBudget} from './renderperf/budget'
+import {prepareEnvironment} from './renderperf/environment'
+import {setSurface} from './explore/light'
 import {climate as skySettings,weather} from './explore/weather'
 import {MIRROR,SHADOW} from './lod/grove'
 import type {createLod} from './lod'
@@ -76,12 +80,20 @@ export function graphics(){
       gl_FragColor=vec4(visible,1.);
     `)
   }
-  const pm=new T.PMREMGenerator(renderer)
-  const env=new T.Scene()
-  env.add(sky)
-  scene.environment=pm.fromScene(env,.02,1,3000).texture
-  scene.environmentIntensity=.035
-  pm.dispose()
+  const budget=new RenderBudget()
+  const lighting=new Daylight(params)
+  function originalSky(){
+    const pm=new T.PMREMGenerator(renderer)
+    const env=new T.Scene()
+    env.add(sky)
+    const target=pm.fromScene(env,.02,1,3000)
+    scene.environment=target.texture
+    scene.environmentIntensity=.035
+    pm.dispose()
+    return {select:(_cloud:number)=>{},dispose:()=>target.dispose()}
+  }
+  const environment=params.get('probes')==='off'?originalSky():prepareEnvironment(renderer,scene,overcast)
+  addEventListener('pagehide',event=>{if(!event.persisted)environment.dispose()},{once:false})
   scene.add(sky)
   scene.fog=new T.FogExp2(0xd1e2eb,.00135)
   sun.shadow.camera.layers.enable(SHADOW)
@@ -108,6 +120,12 @@ export function graphics(){
     renderer.setSize(innerWidth,innerHeight)
   }
   addEventListener('resize',resize)
+  let ratio=1
+  function applyBudget(){
+    const next=ratio*budget.profile.scale
+    if(renderer.getPixelRatio()!==next)renderer.setPixelRatio(next)
+    clearMirror()
+  }
   let detail=1
   let wasThird=false,lastPose=-Infinity,lastAngle=0,lastPlaying=false,lastUmbrella=false
   const anchor=new T.Vector3(Infinity,0,0)
@@ -123,7 +141,8 @@ export function graphics(){
     anchor.setScalar(Infinity)
     renderer.shadowMap.autoUpdate=false
     sun.shadow.normalBias=detail>1?.045:.072
-    renderer.setPixelRatio(Math.min(devicePixelRatio,Number(level)))
+    ratio=Math.min(devicePixelRatio,Number(level))
+    applyBudget()
     renderer.shadowMap.enabled=Number(level)>=1
     scene.traverse(o=>{if(o instanceof T.Mesh)o.material.needsUpdate=true})
     resize()
@@ -184,40 +203,53 @@ export function graphics(){
         camera.position.copy(probe)
       }
     }
+    // During the narrow-screen turn past the dorm steps the wall shortens
+    // the boom. Keep the nearer companion's shoes inside the lower edge
+    // without changing the collision-tested eye or the player's movement.
+    if(pair&&portrait>0&&!player.guitar)camera.rotation.x-=.064*portrait
     const chase=third&&camera.position.distanceTo(f.p)>.6
     drone.visible=chase&&!player
+    const near=player&&!chase&&!player.riding ? .05 : cfg.near
+    if(camera.near!==near){
+      camera.near=near
+      camera.updateProjectionMatrix()
+    }
     player?.camera(chase)
     sky.position.copy(camera.position)
     camera.updateMatrixWorld()
     const depth=f.world.water(camera.position.x,camera.position.z)-camera.position.y
-    const light=climate(camera,dt,f.world,detail,depth,!!player?.umbrella&&!chase)
+    const light=climate(camera,dt,f.world,detail,depth,chase?0:player?.coverage??0)
+    lighting.apply(scene,renderer,sun,hemi,skySettings)
+    environment.select(skySettings.cloud)
+    const policy=budget.profile
+    setSurface(skySettings.rainRate,skySettings.wetness,skySettings.puddleDepth,skySettings.impacts,skySettings.hour)
     const street=!!player&&detail<=1
     const scale=street?detail*.84:detail
     const changed=lod.update(camera,scale,scene.fog instanceof T.FogExp2?scene.fog.density:0)
     const poseElapsed=waterTime.value-lastPose
-    const refresh=player?third&&(
+    const refresh=player?(
       lastPlaying!==player.guitar||lastUmbrella!==player.umbrella||
       poseElapsed>(detail>1?.033:.124)&&(anchor.distanceToSquared(f.p)>.0016||Math.abs(lastAngle-player.yaw)>.018||
-        player.guitar||player.together||poseElapsed>1)):third
+        player.guitar||player.together||!player.grounded||
+        (player.umbrellaStage!=='held'&&player.umbrellaStage!=='stowed')||poseElapsed>1)):third
     const range=street?56:85
     if(sun.shadow.camera.right!==range){
       Object.assign(sun.shadow.camera,{left:-range,right:range,top:range,bottom:-range})
       sun.shadow.camera.updateProjectionMatrix()
       anchor.setScalar(Infinity)
     }
-    if(changed||light||refresh||third!==wasThird||anchor.distanceToSquared(f.p)>25){
+    if(lighting.refresh(waterTime.value,policy.shadowSeconds,changed,light||refresh||third!==wasThird||anchor.distanceToSquared(f.p)>25)){
       lastAngle=player?.yaw??0
       lastPlaying=!!player?.guitar;lastUmbrella=!!player?.umbrella
       lastPose=waterTime.value
       anchor.copy(f.p)
-      sun.target.position.copy(anchor)
-      sun.position.copy(sunVector).add(anchor)
+      lighting.place(sun,sunVector,anchor)
       renderer.shadowMap.needsUpdate=true
     }
     wasThird=third
-    if(depth<=0&&detail>=1)reflect(renderer,scene,camera,f.world,lod.prepare)
+    if(depth<=0&&detail>=1)reflect(renderer,scene,camera,f.world,lod.prepare,policy,skySettings.wetness)
     else clearMirror()
-    lod.prepare(camera)
+    lod.prepare(camera,undefined,policy.foliage)
     // The reflection camera has a different view. Cull only for the direct pass.
     // Keep full detail through elevated curtain walls and in high quality captures.
     if((!third||player)&&altitude<5&&detail<=1){
@@ -225,6 +257,6 @@ export function graphics(){
       try{renderer.render(scene,camera)}finally{lod.visibility.restore()}
     }else renderer.render(scene,camera)
   }
-  return {renderer,scene,draw,quality,camera,climate:skySettings}
+  return {renderer,scene,draw,quality,camera,climate:skySettings,budget,applyBudget}
 }
 

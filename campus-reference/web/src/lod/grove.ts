@@ -71,12 +71,14 @@ export function grove(root:T.Object3D,blocks:Block[],near:number,middle:number){
   const projection=new T.Matrix4(),frustum=new T.Frustum()
   const prev=new T.Matrix4().makeScale(0,0,0)
   let last=0
-  function update(camera:T.PerspectiveCamera,scale:number,level?:number){
+  let lastFoliage=1
+  function update(camera:T.PerspectiveCamera,scale:number,level?:number,foliage=1){
     const mirror=level!==undefined,p=camera.position
     const outputs=mirror?image:eye
     projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     if(!mirror){
-      if(prev.equals(projection)&&last===scale)return
+      if(prev.equals(projection)&&last===scale&&lastFoliage===foliage)return
+      lastFoliage=foliage
       prev.copy(projection);last=scale
     }
     const height=level??0
@@ -99,10 +101,14 @@ export function grove(root:T.Object3D,blocks:Block[],near:number,middle:number){
         const d=sphere.distanceToPoint(p)
         if(d>cutoff)continue
         const u=d/(scale*b.size[i]),previous=b.tiers[i]
-        const tier=u<near*(previous===0?1.1:1)?0:u<middle*(previous<=1?1.1:1)?1:2
+        const tier=u<near*(previous===0?1.1:1)?0:u<middle*foliage*(previous<=1?1.1:1)?1:2
         if(!mirror)b.tiers[i]=tier
         if(tier>b.limit)continue
-        const m=mirror?b.mirror:b.out[tier]
+        // Retain the middle-distance silhouette through the original 120 m
+        // split. Only nested whole cards beyond 300 m can enter a fourth level.
+        const distant=!mirror&&tier===2&&b.out.length>3&&d>Math.max(290,scale*(previous===3?345:385))
+        if(distant)b.tiers[i]=3
+        const m=mirror?b.mirror:b.out[distant?3:tier]
         const idx=m.count++*16,dest=m.instanceMatrix.array
         for(let j=0;j<16;j++)dest[idx+j]=array[i*16+j]
       }

@@ -88,7 +88,7 @@ export async function westLight(materials:T.MeshStandardMaterial[]){
   for(const mat of materials){
     const leaves=/^(plane_leaves|beech_leaves|hazel_leaves|PlaneLeaf|juniper_needles|V9 plum leaves)/.test(mat.name)
     const bark=/^(plane_bark|PlaneBark|beech_bark)/.test(mat.name)
-    const campusGlass=withFilm&&/^D10 (pane|blue|shade|aqua|frost|roofglass|green pane|gym screen|smoke(\.001)?|copper|pool glass|met glass|reefgreen|coolglass|sxglass|pine glass|lan green|ac (tint|blue|teal|mid)|lin (slate|teal|sky|blue|grey))$/.test(mat.name)
+    const campusGlass=withFilm&&(mat.userData.surfaceRole==='parked-pane'||/^D10 (pane|blue|shade|aqua|frost|roofglass|green pane|gym screen|smoke(\.001)?|copper|pool glass|met glass|reefgreen|coolglass|sxglass|pine glass|lan green|ac (tint|blue|teal|mid)|lin (slate|teal|sky|blue|grey))$/.test(mat.name))
     const windowPane=(campusGlass||/^(NUIST_Glass|V pane|V night|052 Glass)/.test(mat.name))&&params.get('probes')!=='off'
     const local=withFilm&&/^(D10 |P6 · |中苑 · |E5 · |Stone|Asphalt|Walk|Pitch|Lawn|Track|Trim)/.test(mat.name)
     const wear=params.get('weather')==='off'?'':

@@ -1,5 +1,6 @@
 import * as T from 'three'
-import {skyMix,flash} from './explore/light'
+import {isPaving} from './lighting/surfaces'
+import {skyMix,flash,roadMirror} from './explore/light'
 import {pumps} from './aerators'
 import {MIRROR} from './lod/grove'
 import {Reflector} from 'three/addons/objects/Reflector.js'
@@ -23,38 +24,62 @@ export async function warmMirror(renderer:T.WebGLRenderer,scene:T.Scene,camera:T
     await renderer.compileAsync(scene,camera)
   }finally{renderer.setRenderTarget(previous)}
 }
+const streets=new URLSearchParams(location.search).get('roadMirror')!=='off'
 export function clearMirror(){
+  roadMirror.eWetImage.value=null
+  roadMirror.eWetLevel.value=-999
   last=-Infinity
   level.value=-999
   lastPosition.setScalar(Infinity)
 }
 let materialRef:MeshStandardMaterial
-export function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,world:World,prepare:(camera:T.PerspectiveCamera,level:number)=>void){
+const rippleRange={value:54}
+export function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,world:World,prepare:(camera:T.PerspectiveCamera,level:number,foliage?:number,street?:boolean)=>void,policy:import("./renderperf/budget").Profile,wetness:number){
+  rippleRange.value=54*policy.ripples
   const p=camera.position,move=lastPosition.distanceToSquared(p)
   const angle=1-Math.abs(lastView.dot(camera.quaternion))
   const lens=camera.fov!==lastFov||camera.aspect!==lastRatio
   if(!lens&&move<.0004&&angle<1.25e-7)return
   // Reproject during ordinary movement and refresh immediately after a jump
   // (including switching presets, turning around or teleporting via the map).
-  if(!lens&&move<5&&angle<.0024&&waterTime.value-last<.102)return
+  // Reproject the previous wet street pass in world space. Fast turns and
+  // teleports still refresh immediately, and lake cadence stays unchanged.
+  const wetStreet=roadMirror.eWetImage.value!==null
+  const refresh=wetStreet?Math.max(.186,policy.reflectionSeconds*1.58):policy.reflectionSeconds
+  if(!lens&&move<5&&angle<.0024&&waterTime.value-last<refresh)return
   lastPosition.copy(p);lastView.copy(camera.quaternion)
   lastFov=camera.fov;lastRatio=camera.aspect
   dir.set(0,0,-1).applyQuaternion(camera.quaternion)
   side.set(1,0,0).applyQuaternion(camera.quaternion)
   last=waterTime.value
+  roadMirror.eWetImage.value=null
+  roadMirror.eWetLevel.value=-999
   level.value=-999
   if(p.y>58||!materialRef||dir.y>Math.sin(camera.fov*Math.PI/360)+.09)return
   // Include both flanks of the view. The centre ray alone repeatedly lost
   // narrow watercourses while driving on the bank.
   const span=Math.min(.84,Math.tan(camera.fov*Math.PI/360)*camera.aspect*.51)
-  for(const offset of [0,span,-span])for(const d of [0,4,9,15,22,31,45,62,82,106]){
+  let y=-Infinity
+  waterSearch: for(const offset of [0,span,-span])for(const d of [0,4,9,15,22,31,45,62,82,106]){
+    if(d>policy.reflectionDistance)break
     if(offset&&d<4)continue
-    const y=world.water(p.x+d*(dir.x+offset*side.x),p.z+d*(dir.z+offset*side.z))
-    if(!Number.isFinite(y)||p.y<=y)continue
-    level.value=y
+    const waterY=world.water(p.x+d*(dir.x+offset*side.x),p.z+d*(dir.z+offset*side.z))
+    if(!Number.isFinite(waterY)||p.y<=waterY)continue
+    y=level.value=waterY
+    break waterSearch
+  }
+  if(!Number.isFinite(y)&&streets&&wetness>.24&&p.y<10){
+    for(const d of [3,7,0]){
+      const hit=world.surface(p.x+dir.x*d,p.z+dir.z*d,p.y)
+      if(!isPaving(hit.material)||p.y-hit.height>10||p.y<=hit.height+.12)continue
+      y=hit.height
+      break
+    }
+  }
+  if(Number.isFinite(y)){
     mirror.position.y=y
     mirror.updateMatrixWorld()
-    prepare(camera,y)
+    prepare(camera,y,policy.foliage,level.value===-999)
     mirror.getReflectionCamera(camera).layers.set(MIRROR)
     const update=renderer.shadowMap.needsUpdate
     renderer.shadowMap.needsUpdate=false
@@ -67,7 +92,11 @@ export function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Perspect
       materialRef.visible=true
       renderer.shadowMap.needsUpdate=update
     }
-    return
+    if(level.value===-999){
+      roadMirror.eWetImage.value=mirror.getRenderTarget().texture
+      roadMirror.eWetMatrix.value.copy(reflection.value)
+      roadMirror.eWetLevel.value=y
+    }
   }
 }
 export const waterTime={value:0}
@@ -115,6 +144,7 @@ export function inlandWater(material:MeshStandardMaterial){
     shader.uniforms.eSky=skyMix
     shader.uniforms.eFlash=flash
     shader.uniforms.uWaterTime=waterTime
+    shader.uniforms.eRippleRange=rippleRange
     shader.uniforms.uPumpA={value:pumps[0]}
     shader.uniforms.uPumpB={value:pumps[1]}
     shader.uniforms.uSlopes={value:slopes}
@@ -126,7 +156,7 @@ export function inlandWater(material:MeshStandardMaterial){
       #include <worldpos_vertex>
       vDepth=waterDepth;vWaterPoint=(modelMatrix*vec4(transformed,1.)).xyz;
     `)
-    shader.fragmentShader=varying+'uniform vec4 eSky; uniform float eFlash; uniform sampler2D uMirror; uniform mat4 uReflect; uniform float uLevel; uniform float uWaterTime; uniform vec2 uPumpA; uniform vec2 uPumpB; uniform sampler2D uSlopes;\n'+shader.fragmentShader
+    shader.fragmentShader=varying+'uniform vec4 eSky; uniform float eFlash; uniform sampler2D uMirror; uniform mat4 uReflect; uniform float uLevel; uniform float uWaterTime; uniform float eRippleRange; uniform vec2 uPumpA; uniform vec2 uPumpB; uniform sampler2D uSlopes;\n'+shader.fragmentShader
       .replace('#include <normal_fragment_maps>',`
         #include <normal_fragment_maps>
         vec3 waterView=cameraPosition-vWaterPoint;
@@ -158,7 +188,7 @@ export function inlandWater(material:MeshStandardMaterial){
           slope+=delta/max(.01,r)*(.034*spray+.29*crown*swell.y)*fall;
           mist=fall*crown*(.12+.16*max(0.,fine+.55*spray))*(.71+.29*wave);
         }
-        if(eSky.z>.0 && span<54.){
+        if(eSky.z>.0 && span<eRippleRange){
           vec2 cell=floor(p*3.4);
           vec2 at=fract(p*3.4)-.5;
           float age=fract(t*2.387+fract(dot(fract(cell*.571),vec2(79.31,17.817))));
